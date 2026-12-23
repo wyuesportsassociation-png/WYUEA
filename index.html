@@ -71,14 +71,14 @@
         <button type="button" data-page="home" class="nav-btn active px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_home">ပင်မ</button>
         <button type="button" data-page="ec" class="nav-btn px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_ec">အမှုဆောင်အဖွဲ့</button>
 
-        <!-- Activities with Sub Menu -->
+        <!-- Activities / Live with Sub Menu -->
         <div class="act-dropdown relative">
           <button
             type="button"
             data-page="activities"
             class="nav-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition"
           >
-            <span data-i18n="nav_activities">လှုပ်ရှားမှုများ</span>
+            <span data-i18n="nav_activities">ကျွန်ုပ်တို့၏ Live</span>
             <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
@@ -91,8 +91,8 @@
                 data-page="activities"
                 class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition flex items-center justify-between"
               >
-                <span data-i18n="sub_gallery">ပုံမှတ်တမ်းများ</span>
-                <span class="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">6</span>
+                <span data-i18n="sub_live">ကျွန်ုပ်တို့၏ Live</span>
+                <span class="text-[11px] font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">LIVE</span>
               </button>
               <button
                 type="button"
@@ -144,7 +144,7 @@
     <div class="md:hidden border-t border-emerald-100/80 bg-white px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-xs font-semibold text-gray-700">
       <button type="button" data-page="home" class="nav-btn active px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_home">ပင်မ</button>
       <button type="button" data-page="ec" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_ec">အမှုဆောင်အဖွဲ့</button>
-      <button type="button" data-page="activities" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_activities">လှုပ်ရှားမှုများ</button>
+      <button type="button" data-page="activities" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_activities">ကျွန်ုပ်တို့၏ Live</button>
       <button type="button" data-page="joined-teams" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="sub_joined_teams">ပါဝင်ခဲ့သော အသင်းများ</button>
       <button type="button" data-page="tournaments" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_tournaments">ပြိုင်ပွဲများ</button>
       <button type="button" data-page="recruit" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_recruit">မန်ဘာခေါ်ယူခြင်း</button>
@@ -227,26 +227,30 @@
       </div>
     </section>
 
-    <!-- PAGE 3: ACTIVITIES GALLERY -->
+    <!-- PAGE 3: ကျွန်ုပ်တို့၏ LIVE -->
     <section id="page-activities" class="page-section py-12 bg-gradient-to-b from-emerald-50/50 via-white to-emerald-50/30">
-      <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-5xl mx-auto px-4">
         <div class="text-center mb-6">
           <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
-            ACTIVITIES &amp; GALLERY
+            LIVE BROADCAST CHANNELS
           </span>
-          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="act_title">လှုပ်ရှားမှုများ</h2>
-          <p class="mt-2 text-sm text-gray-600" data-i18n="act_desc">ပုံကို နှိပ်လိုက်မှ အသေးစိတ် မှတ်တမ်း (Description) ပေါ်လာပါမည်။</p>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="live_page_title">
+            ကျွန်ုပ်တို့၏ Live
+          </h2>
+          <p class="mt-2 text-sm text-gray-600" data-i18n="live_page_desc">
+            လွှင့်နေသော Platform ဘေးတွင် Live ဟု ပြသထားပြီး သက်ဆိုင်ရာ Channel ကို နှိပ်၍ ကြည့်ရှုနိုင်ပါသည်။
+          </p>
         </div>
 
-        <!-- Sub Menu Switcher Bar inside Activities -->
+        <!-- Sub Menu Switcher Bar -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
           <button
             type="button"
             data-page="activities"
             class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-xs"
-            data-i18n="sub_gallery"
+            data-i18n="sub_live"
           >
-            ပုံမှတ်တမ်းများ
+            ကျွန်ုပ်တို့၏ Live
           </button>
           <button
             type="button"
@@ -258,54 +262,137 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <button type="button" data-activity-index="0" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <img id="ps1" src="PS-1.jpg" alt="Activity-1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
-            </div>
-          </button>
+        <!-- 4 Live Platform Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-          <button type="button" data-activity-index="1" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <img id="ps2" src="PS-2.jpg" alt="Activity-2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+          <!-- 1. YouTube -->
+          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600 border border-red-100 shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="text-lg font-black text-gray-900">YouTube</h3>
+                  <p class="text-xs text-gray-500">WYU E-Sports Live</p>
+                </div>
+              </div>
+              <span id="status-youtube" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+                <span class="status-text">Offline</span>
+              </span>
             </div>
-          </button>
 
-          <button type="button" data-activity-index="2" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <img id="ps3" src="PS-3.jpg" alt="Activity-3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
-            </div>
-          </button>
+            <a
+              id="youtubeLiveLink"
+              href="REPLACE_WITH_YOUTUBE_LIVE_LINK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              data-i18n="watch_live_btn"
+            >
+              Live ကြည့်ရန်နှိပ်ပါ
+            </a>
+          </div>
 
-          <button type="button" data-activity-index="3" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <img id="ps4" src="PS-4.jpg" alt="Activity-4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+          <!-- 2. TikTok -->
+          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-900 border border-gray-200 shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="text-lg font-black text-gray-900">TikTok</h3>
+                  <p class="text-xs text-gray-500">@wyuea2026</p>
+                </div>
+              </div>
+              <span id="status-tiktok" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+                <span class="status-text">Offline</span>
+              </span>
             </div>
-          </button>
 
-          <button type="button" data-activity-index="4" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <img id="ps5" src="PS-5.jpg" alt="Activity-5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
-            </div>
-          </button>
+            <a
+              id="tiktokLiveLink"
+              href="REPLACE_WITH_TIKTOK_LIVE_LINK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              data-i18n="watch_live_btn"
+            >
+              Live ကြည့်ရန်နှိပ်ပါ
+            </a>
+          </div>
 
-          <button type="button" data-activity-index="5" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <img id="ps6" src="PS-6.jpg" alt="Activity-6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+          <!-- 3. Twitch -->
+          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="text-lg font-black text-gray-900">Twitch</h3>
+                  <p class="text-xs text-gray-500">WYU E-Sports Stream</p>
+                </div>
+              </div>
+              <span id="status-twitch" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+                <span class="status-text">Offline</span>
+              </span>
             </div>
-          </button>
+
+            <a
+              id="twitchLiveLink"
+              href="REPLACE_WITH_TWITCH_LIVE_LINK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              data-i18n="watch_live_btn"
+            >
+              Live ကြည့်ရန်နှိပ်ပါ
+            </a>
+          </div>
+
+          <!-- 4. Telegram -->
+          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-[#26A5E4] border border-sky-100 shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="text-lg font-black text-gray-900">Telegram</h3>
+                  <p class="text-xs text-gray-500">@wyuesports</p>
+                </div>
+              </div>
+              <span id="status-telegram" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+                <span class="status-text">Offline</span>
+              </span>
+            </div>
+
+            <a
+              id="telegramLiveLink"
+              href="REPLACE_WITH_TELEGRAM_LIVE_LINK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              data-i18n="watch_live_btn"
+            >
+              Live ကြည့်ရန်နှိပ်ပါ
+            </a>
+          </div>
+
         </div>
       </div>
     </section>
@@ -315,7 +402,7 @@
       <div class="max-w-4xl mx-auto px-4">
         <div class="text-center mb-6">
           <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
-            ACTIVITIES • JOINED TEAMS
+            LIVE • JOINED TEAMS
           </span>
           <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="joined_page_title">
             ပါဝင်ခဲ့သော အသင်းများ
@@ -328,9 +415,9 @@
             type="button"
             data-page="activities"
             class="px-4 py-2 rounded-xl bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50 text-xs sm:text-sm font-extrabold transition"
-            data-i18n="sub_gallery"
+            data-i18n="sub_live"
           >
-            ပုံမှတ်တမ်းများ
+            ကျွန်ုပ်တို့၏ Live
           </button>
           <button
             type="button"
@@ -588,22 +675,6 @@
 
   </main>
 
-  <!-- Activity Modal -->
-  <div id="activityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
-    <div class="relative w-full max-w-2xl rounded-3xl bg-white overflow-hidden shadow-2xl border border-emerald-100">
-      <button id="closeModalBtn" type="button" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-      </button>
-      <div class="aspect-video w-full bg-gray-950 overflow-hidden">
-        <img id="modalImg" src="" alt="" class="w-full h-full object-contain" />
-      </div>
-      <div class="p-6 bg-white border-t border-emerald-100">
-        <span id="modalBadge" class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Activity-1</span>
-        <p id="modalDescText" class="mt-3 text-sm sm:text-base font-medium text-gray-800 leading-relaxed"></p>
-      </div>
-    </div>
-  </div>
-
   <!-- Footer -->
   <footer class="bg-white border-t border-emerald-100 py-8 mt-auto">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-600">
@@ -625,7 +696,25 @@
 
   <script>
     // =========================================================================
-    // EDITABLE COUNT: Change this value anytime to update joined teams count
+    // 1. LIVE STATUS CONTROL: Write "Live" or "Offline" for each platform
+    // =========================================================================
+    const LIVE_CHANNELS = {
+      youtube: "Live",
+      tiktok: "Offline",
+      twitch: "Offline",
+      telegram: "Offline"
+    };
+
+    // =========================================================================
+    // 2. REPLACE LIVE LINKS: Paste your actual Live stream URLs below
+    // =========================================================================
+    const YOUTUBE_LIVE_LINK = "REPLACE_WITH_YOUTUBE_LIVE_LINK";
+    const TIKTOK_LIVE_LINK = "REPLACE_WITH_TIKTOK_LIVE_LINK";
+    const TWITCH_LIVE_LINK = "REPLACE_WITH_TWITCH_LIVE_LINK";
+    const TELEGRAM_LIVE_LINK = "REPLACE_WITH_TELEGRAM_LIVE_LINK";
+
+    // =========================================================================
+    // 3. JOINED TEAMS COUNT: Change this value anytime
     // =========================================================================
     const JOINED_TEAMS_COUNT = "30+";
 
@@ -637,11 +726,36 @@
     const EFOOTBALL_FORM_URL = "REPLACE_WITH_EFOOTBALL_FORM_LINK";
     const HOK_FORM_URL = "REPLACE_WITH_HOK_FORM_LINK";
 
+    document.getElementById("youtubeLiveLink").href = YOUTUBE_LIVE_LINK;
+    document.getElementById("tiktokLiveLink").href = TIKTOK_LIVE_LINK;
+    document.getElementById("twitchLiveLink").href = TWITCH_LIVE_LINK;
+    document.getElementById("telegramLiveLink").href = TELEGRAM_LIVE_LINK;
+
     document.getElementById("mlbbFormLink").href = MLBB_FORM_URL;
     document.getElementById("pubgFormLink").href = PUBG_FORM_URL;
     document.getElementById("mcggFormLink").href = MAGIC_CHESS_FORM_URL;
     document.getElementById("efootballFormLink").href = EFOOTBALL_FORM_URL;
     document.getElementById("hokFormLink").href = HOK_FORM_URL;
+
+    function syncLiveStatuses() {
+      Object.entries(LIVE_CHANNELS).forEach(([key, rawStatus]) => {
+        const badge = document.getElementById(`status-${key}`);
+        if (!badge) return;
+        const dot = badge.querySelector(".status-dot");
+        const textEl = badge.querySelector(".status-text");
+        const isLive = String(rawStatus).trim().toLowerCase() === "live";
+
+        if (isLive) {
+          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white shadow-xs shrink-0";
+          if (dot) dot.className = "status-dot w-2 h-2 rounded-full bg-white animate-pulse";
+          if (textEl) textEl.textContent = "Live";
+        } else {
+          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0";
+          if (dot) dot.className = "status-dot w-2 h-2 rounded-full bg-gray-500";
+          if (textEl) textEl.textContent = "Offline";
+        }
+      });
+    }
 
     function syncJoinedTeamsCount() {
       const val = String(JOINED_TEAMS_COUNT);
@@ -655,15 +769,15 @@
 
     // Executive Committee Data
     const EC_MEMBERS = [
-      { role: "Patron", roleMm: "နာယက", name: "Pending", photo: "patron.jpg", initials: "PT" },
-      { role: "President", roleMm: "ဥက္ကဋ္ဌ", name: "Mya Thidar Aung", photo: "president.jpg", initials: "PR" },
-      { role: "Vice President", roleMm: "ဒုတိယဥက္ကဋ္ဌ", name: "Myat Min Thaw", photo: "vice-president.jpg", initials: "VP" },
-      { role: "Secretary", roleMm: "အတွင်းရေးမှူး", name: "May Thara Phu", photo: "secretary.jpg", initials: "SC" },
-      { role: "Treasurer", roleMm: "ဘဏ္ဍာရေးမှူး", name: "Poe Theingi Kyaw", photo: "treasurer.jpg", initials: "TR" },
-      { role: "Event Coordinator", roleMm: "ပွဲစီစဉ်သူ", name: "OG,KADE", photo: "event-coordinator.jpg", initials: "EC" },
-      { role: "Graphic Designer", roleMm: "ဂရပ်ဖစ်ဒီဇိုင်းနာ", name: "Pyae Phyo Kyaw", photo: "graphic-designer.jpg", initials: "GD" },
-      { role: "Club Captain", roleMm: "ကလပ်အားကစားမှူး", name: "Pending", photo: "club-captain.jpg", initials: "CC" },
-      { role: "Arena Manager", roleMm: "အားကစားခန်းမမန်နေဂျာ", name: "Pending", photo: "arena-manager.jpg", initials: "AM" }
+      { role: "Patron", roleMm: "နာယက", name: "Name Here", photo: "patron.jpg", initials: "PT" },
+      { role: "President", roleMm: "ဥက္ကဋ္ဌ", name: "Name Here", photo: "president.jpg", initials: "PR" },
+      { role: "Vice President", roleMm: "ဒုတိယဥက္ကဋ္ဌ", name: "Name Here", photo: "vice-president.jpg", initials: "VP" },
+      { role: "Secretary", roleMm: "အတွင်းရေးမှူး", name: "Name Here", photo: "secretary.jpg", initials: "SC" },
+      { role: "Treasurer", roleMm: "ဘဏ္ဍာရေးမှူး", name: "Name Here", photo: "treasurer.jpg", initials: "TR" },
+      { role: "Event Coordinator", roleMm: "ပွဲစီစဉ်သူ", name: "Name Here", photo: "event-coordinator.jpg", initials: "EC" },
+      { role: "Graphic Designer", roleMm: "ဂရပ်ဖစ်ဒီဇိုင်းနာ", name: "Name Here", photo: "graphic-designer.jpg", initials: "GD" },
+      { role: "Club Captain", roleMm: "ကလပ်အားကစားမှူး", name: "Name Here", photo: "club-captain.jpg", initials: "CC" },
+      { role: "Arena Manager", roleMm: "အားကစားခန်းမမန်နေဂျာ", name: "Name Here", photo: "arena-manager.jpg", initials: "AM" }
     ];
 
     function renderEC() {
@@ -701,43 +815,6 @@
     document.querySelectorAll("[data-page]").forEach((el) => {
       el.addEventListener("click", () => showPage(el.getAttribute("data-page")));
     });
-
-    // Activities & Modal
-    const ACTIVITY_ITEMS = [
-      { label: "Activity-1", photo: "PS-1.jpg", desc: "WYU CAMPUS CLASH WINNER TEAM" },
-      { label: "Activity-2", photo: "PS-2.jpg", desc: "WYU CAMPUS CLASH Playing In Canteen" },
-      { label: "Activity-3", photo: "PS-3.jpg", desc: "DP-3" },
-      { label: "Activity-4", photo: "PS-4.jpg", desc: "DP-4" },
-      { label: "Activity-5", photo: "PS-5.jpg", desc: "DP-5" },
-      { label: "Activity-6", photo: "PS-6.jpg", desc: "DP-6" }
-    ];
-
-    const activityModal = document.getElementById("activityModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const modalImg = document.getElementById("modalImg");
-    const modalBadge = document.getElementById("modalBadge");
-    const modalDescText = document.getElementById("modalDescText");
-
-    document.querySelectorAll(".activity-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        const item = ACTIVITY_ITEMS[Number(card.getAttribute("data-activity-index"))];
-        if (!item) return;
-        modalImg.src = item.photo;
-        modalImg.alt = item.label;
-        modalBadge.textContent = item.label;
-        modalDescText.textContent = item.desc;
-        activityModal.classList.remove("hidden");
-        activityModal.classList.add("flex");
-      });
-    });
-
-    function closeActivityModal() {
-      activityModal.classList.add("hidden");
-      activityModal.classList.remove("flex");
-    }
-    closeModalBtn.addEventListener("click", closeActivityModal);
-    activityModal.addEventListener("click", (e) => { if (e.target === activityModal) closeActivityModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeActivityModal(); });
 
     // Role Chips Sync with Select
     const roleSelect = document.getElementById("roleSelect");
@@ -808,8 +885,8 @@
       en: {
         nav_home: "Home",
         nav_ec: "Executive Committee",
-        nav_activities: "Activities",
-        sub_gallery: "Activity Gallery",
+        nav_activities: "Our Live",
+        sub_live: "Our Live",
         sub_joined_teams: "Joined Teams",
         nav_tournaments: "Tournaments",
         nav_recruit: "Recruitment",
@@ -828,9 +905,9 @@
         val_respect_desc: "Upholding mutual respect toward teammates, opponents, officials, and fans.",
         ec_title: "Executive Committee",
         ec_desc: "Executive members leading the WYU E-Sports Association.",
-        act_title: "Activities",
-        act_desc: "Click any photo to view its description.",
-        view_detail: "View",
+        live_page_title: "Our Live Streams",
+        live_page_desc: "Channels currently broadcasting show Live; tap a platform to watch.",
+        watch_live_btn: "Tap to Watch Live",
         joined_page_title: "Joined Teams & Campus Recruitment",
         joined_label: "TOTAL JOINED TEAMS",
         teams_unit: "Teams",
@@ -858,8 +935,8 @@
       my: {
         nav_home: "ပင်မ",
         nav_ec: "အမှုဆောင်အဖွဲ့",
-        nav_activities: "လှုပ်ရှားမှုများ",
-        sub_gallery: "ပုံမှတ်တမ်းများ",
+        nav_activities: "ကျွန်ုပ်တို့၏ Live",
+        sub_live: "ကျွန်ုပ်တို့၏ Live",
         sub_joined_teams: "ပါဝင်ခဲ့သော အသင်းများ",
         nav_tournaments: "ပြိုင်ပွဲများ",
         nav_recruit: "မန်ဘာခေါ်ယူခြင်း",
@@ -878,9 +955,9 @@
         val_respect_desc: "ပြိုင်ဘက်များ၊ ဒိုင်လူကြီးများ၊ ပရိသတ်များနှင့် အသင်းဖော်များအပေါ် အပြန်အလှန် လေးစားမှု ထားရှိခြင်း။",
         ec_title: "အမှုဆောင်အဖွဲ့",
         ec_desc: "WYU E-Sports Association ကို ဦးဆောင်တာဝန်ယူနေသော အမှုဆောင်အဖွဲ့ဝင်များ။",
-        act_title: "လှုပ်ရှားမှုများ",
-        act_desc: "ပုံကို နှိပ်လိုက်မှ အသေးစိတ် မှတ်တမ်း (Description) ပေါ်လာပါမည်။",
-        view_detail: "ကြည့်ရန်",
+        live_page_title: "ကျွန်ုပ်တို့၏ Live",
+        live_page_desc: "လွှင့်နေသော Platform ဘေးတွင် Live ဟု ပြသထားပြီး သက်ဆိုင်ရာ Channel ကို နှိပ်၍ ကြည့်ရှုနိုင်ပါသည်။",
+        watch_live_btn: "Live ကြည့်ရန်နှိပ်ပါ",
         joined_page_title: "ပါဝင်ခဲ့သော အသင်းများ",
         joined_label: "TOTAL JOINED TEAMS",
         teams_unit: "သင်း",
@@ -929,6 +1006,7 @@
     });
 
     updateFlagState();
+    syncLiveStatuses();
     syncJoinedTeamsCount();
     renderEC();
   </script>
