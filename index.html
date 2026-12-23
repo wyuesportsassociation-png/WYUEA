@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WYU E-Sports Association | West Yangon University</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+    }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(5, 150, 105, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <img src="wyu-logo.png" alt="WYU E-Sports Logo" class="h-11 w-11 object-contain rounded-xl border border-emerald-200 p-0.5 bg-white shadow-sm group-hover:scale-105 transition" />
+        <div>
+          <div class="font-extrabold text-emerald-900 tracking-wide text-sm sm:text-base leading-tight">WYU ESPORTS</div>
+          <div class="text-[11px] sm:text-xs font-semibold text-emerald-600 tracking-wider">WEST YANGON UNIVERSITY</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-700">
+        <a href="#about" class="hover:text-emerald-700 transition" data-i18n="nav_about">ကျွန်တော်တို့အကြောင်း</a>
+        <a href="#values" class="hover:text-emerald-700 transition" data-i18n="nav_values">စံတန်ဖိုးများ</a>
+        <a href="#games-hub" class="hover:text-emerald-700 transition" data-i18n="nav_games">MLBB & PUBG</a>
+        <a href="#member-role" class="hover:text-emerald-700 transition" data-i18n="nav_role">မန်ဘာ Role</a>
+        <a href="#contact" class="hover:text-emerald-700 transition" data-i18n="nav_contact">ဆက်သွယ်ရန်</a>
+      </nav>
+
+      <!-- Language Toggle -->
+      <div class="flex items-center rounded-full border border-emerald-700 overflow-hidden text-xs font-bold shrink-0 shadow-sm">
+        <button type="button" id="btn-en" onclick="setLang('en')" class="px-3.5 py-1.5 text-emerald-800 bg-white hover:bg-emerald-50 transition">EN</button>
+        <button type="button" id="btn-my" onclick="setLang('my')" class="px-3.5 py-1.5 bg-emerald-700 text-white transition">မြန်မာ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-emerald-50/90 via-white to-white hero-pattern border-b border-emerald-100">
+    <div class="max-w-6xl mx-auto px-4 py-16 sm:py-24 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-emerald-200 text-emerald-800 text-xs font-extrabold tracking-widest uppercase shadow-sm mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+        <span>EST. 2025 • WEST YANGON UNIVERSITY</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-tight max-w-4xl mx-auto">
+        <span class="text-emerald-700">Unity.</span>
+        <span class="text-gray-900"> Strength.</span>
+        <span class="block sm:inline text-emerald-800"> Victory.</span>
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed font-medium" data-i18n="hero_desc">
+        စည်းလုံးမှု၊ ခွန်အားနှင့် အားကစားစိတ်ဓာတ်တို့ဖြင့် အနောက်ရန်ကုန်တက္ကသိုလ် E-Sports ယဉ်ကျေးမှုကို အတူတူတည်ဆောက်ကြမည်။ ၂၀၂၅ ခုနှစ်မှစတင်ဖွဲ့စည်းခဲ့သော ကျောင်းသားအဖွဲ့အစည်း။
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="#member-role" class="px-8 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg shadow-emerald-700/20 hover:-translate-y-0.5 transition" data-i18n="cta_role">
+          အဖွဲ့ဝင် Role လျှောက်ထားရန်
+        </a>
+        <a href="#games-hub" class="px-8 py-3.5 rounded-xl bg-white border-2 border-emerald-700 text-emerald-800 hover:bg-emerald-50 font-bold text-sm hover:-translate-y-0.5 transition" data-i18n="cta_games">
+          MLBB & PUBG Forms
+        </a>
+      </div>
+
+      <!-- Quick Social Pills -->
+      <div class="mt-10 flex items-center justify-center gap-4">
+        <a href="https://t.me/wyuesports" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-emerald-200 hover:border-emerald-500 text-emerald-900 text-xs font-bold shadow-sm transition">
+          <svg class="w-4 h-4 fill-[#229ED9]" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+        <a href="https://www.tiktok.com/@wyuea2026" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-emerald-200 hover:border-emerald-500 text-emerald-900 text-xs font-bold shadow-sm transition">
+          <svg class="w-4 h-4 fill-gray-900" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+          <span>TikTok</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values Banner (Unity, Strength, Passion) -->
+  <section id="values" class="bg-emerald-900 text-white py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
+        <div class="p-6 rounded-2xl bg-white/10 backdrop-blur border border-white/15">
+          <div class="text-xs font-extrabold tracking-widest text-emerald-300 uppercase mb-1">01 • UNITY</div>
+          <h3 class="text-xl font-extrabold mb-2" data-i18n="val1_title">စည်းလုံးညီညွတ်မှု</h3>
+          <p class="text-sm text-emerald-50/90 leading-relaxed" data-i18n="val1_desc">
+            မေဂျာအသီးသီးမှ ကျောင်းသားများ တစ်စိတ်တစ်ဝမ်းတည်း လက်တွဲပြီး အသင်းအဖွဲ့စိတ်ဓာတ်ဖြင့် ရှေ့ဆက်ကြသည်။
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white/10 backdrop-blur border border-white/15">
+          <div class="text-xs font-extrabold tracking-widest text-emerald-300 uppercase mb-1">02 • STRENGTH</div>
+          <h3 class="text-xl font-extrabold mb-2" data-i18n="val2_title">ခွန်အားနှင့် စွမ်းရည်</h3>
+          <p class="text-sm text-emerald-50/90 leading-relaxed" data-i18n="val2_desc">
+            ပွဲစီစဉ်မှု၊ Media၊ Casting နှင့် ပြိုင်ပွဲစွမ်းရည်များကို စနစ်တကျ မြှင့်တင်ကာ အကောင်းဆုံး စွမ်းဆောင်ရည်ပြသသည်။
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white/10 backdrop-blur border border-white/15">
+          <div class="text-xs font-extrabold tracking-widest text-emerald-300 uppercase mb-1">03 • RESPECT</div>
+          <h3 class="text-xl font-extrabold mb-2" data-i18n="val3_title">အားကစားစိတ်ဓာတ်</h3>
+          <p class="text-sm text-emerald-50/90 leading-relaxed" data-i18n="val3_desc">
+            တရားမျှတမှု၊ စည်းကမ်းလိုက်နာမှုနှင့် အပြန်အလှန် လေးစားမှုတို့ဖြင့် ပရော်ဖက်ရှင်နယ်ပီသသော E-Sports ပတ်ဝန်းကျင်ကို ဖန်တီးသည်။
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative p-6 rounded-3xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-200 shadow-sm text-center max-w-sm w-full">
+          <img src="wyu-logo.png" alt="WYU E-Sports Association Logo" class="h-36 w-36 mx-auto object-contain mb-4 drop-shadow-sm" />
+          <div class="text-lg font-black text-emerald-900 tracking-wide">WYU E-SPORTS ASSOCIATION</div>
+          <div class="text-xs font-bold text-emerald-700 mt-1 uppercase tracking-widest">Founded in 2025</div>
+          <div class="mt-4 pt-4 border-t border-emerald-100 grid grid-cols-2 gap-4 text-center">
+            <div>
+              <div class="text-2xl font-black text-emerald-700">2025</div>
+              <div class="text-[11px] font-semibold text-gray-500 uppercase" data-i18n="stat_founded">စတင်ဖွဲ့စည်း</div>
+            </div>
+            <div>
+              <div class="text-2xl font-black text-emerald-700">WYU</div>
+              <div class="text-[11px] font-semibold text-gray-500 uppercase" data-i18n="stat_campus">ထန်းတပင်</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full" data-i18n="about_tag">
+          ABOUT US • ကျွန်တော်တို့အကြောင်း
+        </span>
+        <h2 class="mt-4 text-2xl sm:text-3xl font-black text-gray-900 leading-snug" data-i18n="about_title">
+          ၂၀၂၅ ခုနှစ်မှစတင်ဖွဲ့စည်းခဲ့သော ကျောင်းသား E-Sports အဖွဲ့အစည်း
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed" data-i18n="about_p1">
+          <strong>WYU E-Sports Association</strong> သည် အနောက်ရန်ကုန်တက္ကသိုလ် (West Yangon University) မှ E-Sports ကို ချစ်မြတ်နိုးကြသော ကျောင်းသားများဖြင့် <strong>၂၀၂၅ ခုနှစ်</strong> တွင် စတင်ဖွဲ့စည်းခဲ့သည့် ကျောင်းသားအဖွဲ့အစည်းတစ်ခု ဖြစ်ပါသည်။
+        </p>
+        <p class="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed" data-i18n="about_p2">
+          ကျွန်တော်တို့သည် ကျောင်းတွင်းနှင့် တက္ကသိုလ်အဆင့် MLBB နှင့် PUBG Mobile ပြိုင်ပွဲများ စီစဉ်ကျင်းပခြင်း၊ ကျောင်းသားများ၏ အရည်အသွေးနှင့် စည်းလုံးမှုကို မြှင့်တင်ခြင်း၊ Media, Casting နှင့် Event Management ကဲ့သို့သော ကဏ္ဍများတွင် လက်တွေ့အတွေ့အကြုံ ရရှိစေရန် အတူတကွ လုပ်ဆောင်လျက်ရှိပါသည်။
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">#Unity</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">#Strength</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">#StudentLed</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">#Since2025</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Dedicated MLBB & PUBG Mobile Google Form Buttons -->
+  <section id="games-hub" class="bg-gray-50/70 border-y border-emerald-100 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="mb-8 text-center sm:text-left">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-full">
+          TOURNAMENT REGISTRATION
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="sec1_title">
+          MLBB & PUBG Mobile သီးသန့် Google Form နေရာ
+        </h2>
+        <p class="mt-1.5 text-sm text-gray-600" data-i18n="sec1_desc">
+          ပြိုင်ပွဲဝင်ရန်အတွက် သက်ဆိုင်ရာ ဂိမ်း၏ Google Form ခလုတ်ကို နှိပ်ပြီး ဖြည့်သွင်းနိုင်ပါသည်။
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- MLBB Card -->
+        <div class="rounded-2xl border border-emerald-200 bg-white p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-extrabold tracking-wide">MLBB</span>
+              <span class="text-xs font-semibold text-emerald-700">Mobile Legends: Bang Bang</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900" data-i18n="mlbb_heading">MLBB ပြိုင်ပွဲစာရင်းသွင်းရန်</h3>
+            <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="mlbb_desc">
+              Mobile Legends: Bang Bang အတွက် သီးသန့် Google Form ဖြစ်ပါသည်။ အသင်းအမည်၊ Player ID/IGN နှင့် ဆက်သွယ်ရန် အချက်အလက်များကို ဖြည့်သွင်းနိုင်ပါသည်။
+            </p>
+          </div>
+          <div class="mt-6">
+            <!-- TODO: သင့်ရဲ့ MLBB Google Form link အစစ်ကို ဒီမှာ အစားထိုးထည့်ပါ -->
+            <a href="https://forms.gle/REPLACE_WITH_MLBB_FORM_LINK"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition"
+               data-i18n="mlbb_btn">
+              MLBB Google Form ဖွင့်ရန် ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- PUBG Mobile Card -->
+        <div class="rounded-2xl border border-emerald-200 bg-white p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3.5 py-1 rounded-lg bg-emerald-900 text-white text-xs font-extrabold tracking-wide">PUBG MOBILE</span>
+              <span class="text-xs font-semibold text-emerald-700">PUBG Mobile</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900" data-i18n="pubg_heading">PUBG Mobile ပြိုင်ပွဲစာရင်းသွင်းရန်</h3>
+            <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="pubg_desc">
+              PUBG Mobile အတွက် သီးသန့် Google Form ဖြစ်ပါသည်။ Squad/Player အချက်အလက်များနှင့် ဆက်သွယ်ရန် Telegram/ဖုန်း တို့ကို ဖြည့်သွင်းနိုင်ပါသည်။
+            </p>
+          </div>
+          <div class="mt-6">
+            <!-- TODO: သင့်ရဲ့ PUBG Mobile Google Form link အစစ်ကို ဒီမှာ အစားထိုးထည့်ပါ -->
+            <a href="https://forms.gle/REPLACE_WITH_PUBG_FORM_LINK"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-white border-2 border-emerald-700 hover:bg-emerald-50 text-emerald-800 font-bold text-sm transition"
+               data-i18n="pubg_btn">
+              PUBG Mobile Google Form ဖွင့်ရန် ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Member Role Recruitment (Auto-fills Google Sheet via Apps Script) -->
+  <section id="member-role" class="bg-emerald-50/70 py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-full">
+          JOIN OUR TEAM • STAFF RECRUITMENT
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="sec2_title">
+          မန်ဘာ Role လျှောက်ထားရန်
+        </h2>
+        <p class="mt-2 text-sm text-gray-600 max-w-xl mx-auto leading-relaxed" data-i18n="sec2_desc">
+          ပြိုင်ပွဲဝင်မဟုတ်ဘဲ WYU E-Sports အသင်းရဲ့ ပွဲစီစဉ်ရေး၊ Media၊ Admin စတဲ့ Role တွေမှာ ပါဝင်ချင်သူများ အောက်ပါ Form တွင် ဖြည့်သွင်းနိုင်ပါသည်။ Submit နှိပ်လိုက်သည်နှင့် Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းဝင်သွားပါမည်။
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-emerald-200 shadow-sm p-6 sm:p-9">
+        <form id="member-form" class="space-y-5">
+          <div>
+            <label class="block text-sm font-bold text-gray-800 mb-1.5" data-i18n="lbl_name">အမည် (Full Name) *</label>
+            <input type="text" name="name" required placeholder="ဥပမာ - Oak Soe Khant"
+                   class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-gray-800 mb-1.5" data-i18n="lbl_major">မေဂျာ နှင့် အတန်း/နှစ် *</label>
+              <input type="text" name="major" required placeholder="ဥပမာ - Chemistry (2nd Year)"
+                     class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gray-800 mb-1.5" data-i18n="lbl_contact">Telegram Username / ဖုန်းနံပါတ် *</label>
+              <input type="text" name="contact" required placeholder="ဥပမာ - @username / 09xxxxxxxxx"
+                     class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-800 mb-1.5" data-i18n="lbl_role">လျှောက်ထားလိုသော Role *</label>
+            <select name="role" required
+                    class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none text-sm bg-white">
+              <option value="" disabled selected>Role တစ်ခု ရွေးချယ်ပါ...</option>
+              <option value="Event Management">Event Management / ပွဲစီစဉ်ရေး</option>
+              <option value="Media & Design">Media & Design (Poster / Video)</option>
+              <option value="Casting & Streaming">Casting & Streaming (Live)</option>
+              <option value="Referee & Match Admin">Referee / Match Admin</option>
+              <option value="PR & Content">PR / Social Media & Content</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-800 mb-1.5" data-i18n="lbl_exp">အတွေ့အကြုံ (ရှိလျှင်)</label>
+            <textarea name="experience" rows="3" placeholder="အရင်က လုပ်ခဲ့ဖူးတဲ့ အတွေ့အကြုံ သို့မဟုတ် စိတ်ဝင်စားတဲ့ အကြောင်းအရာလေး ရေးပေးနိုင်ပါသည်..."
+                      class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none text-sm"></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn"
+                  class="w-full py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:bg-emerald-400 text-white font-bold text-sm shadow-lg shadow-emerald-700/15 transition cursor-pointer"
+                  data-i18n="btn_submit">
+            လျှောက်လွှာတင်သွင်းမည် (Submit)
+          </button>
+
+          <p id="form-error" class="hidden text-center text-sm font-semibold text-red-600"></p>
+        </form>
+
+        <!-- Success Message -->
+        <div id="form-success" class="hidden text-center py-6">
+          <div class="mx-auto w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold mb-4">
+            ✓
+          </div>
+          <h3 class="text-xl font-extrabold text-gray-900" data-i18n="success_title">လျှောက်လွှာလက်ခံရရှိပါပြီ!</h3>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="success_desc">
+            သင့်အချက်အလက်များကို Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းတင်ပြီးပါပြီ။ Admin များမှ မကြာမီ ဆက်သွယ်ပေးပါမည်။
+          </p>
+          <button type="button" onclick="resetMemberForm()"
+                  class="mt-6 px-6 py-2.5 rounded-xl border-2 border-emerald-700 text-emerald-800 font-bold text-sm hover:bg-emerald-50 transition"
+                  data-i18n="btn_again">
+            နောက်ထပ်လျှောက်လွှာတင်မည်
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section & Footer -->
+  <footer id="contact" class="bg-white border-t border-emerald-100 py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-emerald-100">
+        <div class="flex items-center gap-4 text-center md:text-left">
+          <img src="wyu-logo.png" alt="WYU Logo" class="h-14 w-14 object-contain rounded-xl border border-emerald-200 p-1 bg-white shadow-sm" />
+          <div>
+            <div class="font-black text-emerald-900 text-lg tracking-wide">WYU E-SPORTS ASSOCIATION</div>
+            <div class="text-xs sm:text-sm text-gray-600 mt-0.5" data-i18n="footer_loc">အနောက်ရန်ကုန်တက္ကသိုလ် • ထန်းတပင်မြို့နယ်၊ ရန်ကုန်မြို့</div>
+            <div class="text-xs font-semibold text-emerald-700 mt-0.5">Student Organization • Est. 2025</div>
+          </div>
+        </div>
+
+        <!-- Contact Social Logos -->
+        <div class="flex flex-col items-center md:items-end gap-3">
+          <div class="text-xs font-extrabold uppercase tracking-widest text-gray-500" data-i18n="contact_title">ဆက်သွယ်ရန် (Connect With Us)</div>
+          <div class="flex items-center gap-3">
+            <!-- Telegram Button -->
+            <a href="https://t.me/wyuesports" target="_blank" rel="noopener noreferrer"
+               title="WYU E-Sports Telegram"
+               class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-[#229ED9] text-emerald-900 hover:text-white border border-emerald-200 hover:border-[#229ED9] font-bold text-sm transition group shadow-sm">
+              <svg class="w-5 h-5 fill-[#229ED9] group-hover:fill-white transition" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span>Telegram</span>
+            </a>
+
+            <!-- TikTok Button -->
+            <a href="https://www.tiktok.com/@wyuea2026" target="_blank" rel="noopener noreferrer"
+               title="WYU E-Sports TikTok"
+               class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-gray-900 text-emerald-900 hover:text-white border border-emerald-200 hover:border-gray-900 font-bold text-sm transition group shadow-sm">
+              <svg class="w-5 h-5 fill-gray-900 group-hover:fill-white transition" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-gray-500">
+        © 2025–2026 WYU E-Sports Association. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // TODO: အောက်ပါ link နေရာမှာ သင့်ရဲ့ Google Apps Script Web App URL အစစ်ကို အစားထိုးထည့်ပါ
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/REPLACE_WITH_YOUR_SCRIPT_ID/exec";
+
+    // Bilingual Text Dictionary
+    const i18n = {
+      my: {
+        nav_about: "ကျွန်တော်တို့အကြောင်း",
+        nav_values: "စံတန်ဖိုးများ",
+        nav_games: "MLBB & PUBG",
+        nav_role: "မန်ဘာ Role",
+        nav_contact: "ဆက်သွယ်ရန်",
+        hero_desc: "စည်းလုံးမှု၊ ခွန်အားနှင့် အားကစားစိတ်ဓာတ်တို့ဖြင့် အနောက်ရန်ကုန်တက္ကသိုလ် E-Sports ယဉ်ကျေးမှုကို အတူတူတည်ဆောက်ကြမည်။ ၂၀၂၅ ခုနှစ်မှစတင်ဖွဲ့စည်းခဲ့သော ကျောင်းသားအဖွဲ့အစည်း။",
+        cta_role: "အဖွဲ့ဝင် Role လျှောက်ထားရန်",
+        cta_games: "MLBB & PUBG Forms",
+        val1_title: "စည်းလုံးညီညွတ်မှု",
+        val1_desc: "မေဂျာအသီးသီးမှ ကျောင်းသားများ တစ်စိတ်တစ်ဝမ်းတည်း လက်တွဲပြီး အသင်းအဖွဲ့စိတ်ဓာတ်ဖြင့် ရှေ့ဆက်ကြသည်။",
+        val2_title: "ခွန်အားနှင့် စွမ်းရည်",
+        val2_desc: "ပွဲစီစဉ်မှု၊ Media၊ Casting နှင့် ပြိုင်ပွဲစွမ်းရည်များကို စနစ်တကျ မြှင့်တင်ကာ အကောင်းဆုံး စွမ်းဆောင်ရည်ပြသသည်။",
+        val3_title: "အားကစားစိတ်ဓာတ်",
+        val3_desc: "တရားမျှတမှု၊ စည်းကမ်းလိုက်နာမှုနှင့် အပြန်အလှန် လေးစားမှုတို့ဖြင့် ပရော်ဖက်ရှင်နယ်ပီသသော E-Sports ပတ်ဝန်းကျင်ကို ဖန်တီးသည်။",
+        stat_founded: "စတင်ဖွဲ့စည်း",
+        stat_campus: "ထန်းတပင်",
+        about_tag: "ABOUT US • ကျွန်တော်တို့အကြောင်း",
+        about_title: "၂၀၂၅ ခုနှစ်မှစတင်ဖွဲ့စည်းခဲ့သော ကျောင်းသား E-Sports အဖွဲ့အစည်း",
+        about_p1: "WYU E-Sports Association သည် အနောက်ရန်ကုန်တက္ကသိုလ် (West Yangon University) မှ E-Sports ကို ချစ်မြတ်နိုးကြသော ကျောင်းသားများဖြင့် ၂၀၂၅ ခုနှစ် တွင် စတင်ဖွဲ့စည်းခဲ့သည့် ကျောင်းသားအဖွဲ့အစည်းတစ်ခု ဖြစ်ပါသည်။",
+        about_p2: "ကျွန်တော်တို့သည် ကျောင်းတွင်းနှင့် တက္ကသိုလ်အဆင့် MLBB နှင့် PUBG Mobile ပြိုင်ပွဲများ စီစဉ်ကျင်းပခြင်း၊ ကျောင်းသားများ၏ အရည်အသွေးနှင့် စည်းလုံးမှုကို မြှင့်တင်ခြင်း၊ Media, Casting နှင့် Event Management ကဲ့သို့သော ကဏ္ဍများတွင် လက်တွေ့အတွေ့အကြုံ ရရှိစေရန် အတူတကွ လုပ်ဆောင်လျက်ရှိပါသည်။",
+        sec1_title: "MLBB & PUBG Mobile သီးသန့် Google Form နေရာ",
+        sec1_desc: "ပြိုင်ပွဲဝင်ရန်အတွက် သက်ဆိုင်ရာ ဂိမ်း၏ Google Form ခလုတ်ကို နှိပ်ပြီး ဖြည့်သွင်းနိုင်ပါသည်။",
+        mlbb_heading: "MLBB ပြိုင်ပွဲစာရင်းသွင်းရန်",
+        mlbb_desc: "Mobile Legends: Bang Bang အတွက် သီးသန့် Google Form ဖြစ်ပါသည်။ အသင်းအမည်၊ Player ID/IGN နှင့် ဆက်သွယ်ရန် အချက်အလက်များကို ဖြည့်သွင်းနိုင်ပါသည်။",
+        mlbb_btn: "MLBB Google Form ဖွင့်ရန် ↗",
+        pubg_heading: "PUBG Mobile ပြိုင်ပွဲစာရင်းသွင်းရန်",
+        pubg_desc: "PUBG Mobile အတွက် သီးသန့် Google Form ဖြစ်ပါသည်။ Squad/Player အချက်အလက်များနှင့် ဆက်သွယ်ရန် Telegram/ဖုန်း တို့ကို ဖြည့်သွင်းနိုင်ပါသည်။",
+        pubg_btn: "PUBG Mobile Google Form ဖွင့်ရန် ↗",
+        sec2_title: "မန်ဘာ Role လျှောက်ထားရန်",
+        sec2_desc: "ပြိုင်ပွဲဝင်မဟုတ်ဘဲ WYU E-Sports အသင်းရဲ့ ပွဲစီစဉ်ရေး၊ Media၊ Admin စတဲ့ Role တွေမှာ ပါဝင်ချင်သူများ အောက်ပါ Form တွင် ဖြည့်သွင်းနိုင်ပါသည်။ Submit နှိပ်လိုက်သည်နှင့် Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းဝင်သွားပါမည်။",
+        lbl_name: "အမည် (Full Name) *",
+        lbl_major: "မေဂျာ နှင့် အတန်း/နှစ် *",
+        lbl_contact: "Telegram Username / ဖုန်းနံပါတ် *",
+        lbl_role: "လျှောက်ထားလိုသော Role *",
+        lbl_exp: "အတွေ့အကြုံ (ရှိလျှင်)",
+        btn_submit: "လျှောက်လွှာတင်သွင်းမည် (Submit)",
+        success_title: "လျှောက်လွှာလက်ခံရရှိပါပြီ!",
+        success_desc: "သင့်အချက်အလက်များကို Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းတင်ပြီးပါပြီ။ Admin များမှ မကြာမီ ဆက်သွယ်ပေးပါမည်။",
+        btn_again: "နောက်ထပ်လျှောက်လွှာတင်မည်",
+        footer_loc: "အနောက်ရန်ကုန်တက္ကသိုလ် • ထန်းတပင်မြို့နယ်၊ ရန်ကုန်မြို့",
+        contact_title: "ဆက်သွယ်ရန် (Connect With Us)"
+      },
+      en: {
+        nav_about: "About Us",
+        nav_values: "Core Values",
+        nav_games: "MLBB & PUBG",
+        nav_role: "Member Roles",
+        nav_contact: "Contact",
+        hero_desc: "Building a stronger, unified E-Sports culture at West Yangon University through Unity, Strength, and sportsmanship. A student-led organization founded in 2025.",
+        cta_role: "Apply for Member Role",
+        cta_games: "MLBB & PUBG Forms",
+        val1_title: "Unity",
+        val1_desc: "Students from every major standing together as one team to build a welcoming, collaborative gaming community.",
+        val2_title: "Strength",
+        val2_desc: "Empowering talent across Event Management, Media, Casting, and competitive play with real campus experience.",
+        val3_title: "Respect",
+        val3_desc: "Championing fair play, discipline, and mutual respect to maintain a professional E-Sports environment.",
+        stat_founded: "Founded",
+        stat_campus: "Htantabin",
+        about_tag: "ABOUT US",
+        about_title: "A Student-Led E-Sports Organization Founded in 2025",
+        about_p1: "WYU E-Sports Association is a student organization at West Yangon University, founded in 2025 by passionate gamers and student leaders.",
+        about_p2: "We organize campus MLBB and PUBG Mobile tournaments, foster student teamwork and unity, and provide hands-on opportunities in Media, Casting, and Event Management.",
+        sec1_title: "Dedicated MLBB & PUBG Mobile Google Forms",
+        sec1_desc: "Click the button below to open the official Google Form for each game tournament.",
+        mlbb_heading: "MLBB Tournament Registration",
+        mlbb_desc: "Dedicated Google Form for Mobile Legends: Bang Bang. Submit your team name, Player IDs/IGNs, and contact details.",
+        mlbb_btn: "Open MLBB Google Form ↗",
+        pubg_heading: "PUBG Mobile Tournament Registration",
+        pubg_desc: "Dedicated Google Form for PUBG Mobile. Submit your squad/player details and Telegram/phone contact.",
+        pubg_btn: "Open PUBG Mobile Google Form ↗",
+        sec2_title: "Member Role Application",
+        sec2_desc: "Join the WYU E-Sports team in Event Management, Media, Admin, and more. Your submission automatically syncs to our Google Sheet.",
+        lbl_name: "Full Name *",
+        lbl_major: "Major & Year *",
+        lbl_contact: "Telegram Username / Phone *",
+        lbl_role: "Preferred Role *",
+        lbl_exp: "Experience (Optional)",
+        btn_submit: "Submit Application",
+        success_title: "Application Received!",
+        success_desc: "Your details have been automatically saved to our Google Sheet. Our admins will contact you soon.",
+        btn_again: "Submit Another Application",
+        footer_loc: "West Yangon University • Htantabin Township, Yangon",
+        contact_title: "Connect With Us"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      const btnEn = document.getElementById("btn-en");
+      const btnMy = document.getElementById("btn-my");
+      if (lang === "en") {
+        btnEn.className = "px-3.5 py-1.5 bg-emerald-700 text-white transition";
+        btnMy.className = "px-3.5 py-1.5 text-emerald-800 bg-white hover:bg-emerald-50 transition";
+      } else {
+        btnMy.className = "px-3.5 py-1.5 bg-emerald-700 text-white transition";
+        btnEn.className = "px-3.5 py-1.5 text-emerald-800 bg-white hover:bg-emerald-50 transition";
+      }
+    }
+
+    // Handle Member Form Submission -> Google Sheet
+    const memberForm = document.getElementById("member-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const formError = document.getElementById("form-error");
+    const formSuccess = document.getElementById("form-success");
+
+    memberForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formError.classList.add("hidden");
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = document.documentElement.lang === "en" ? "Submitting..." : "ပေးပို့နေပါသည်...";
+
+      const formData = new FormData(memberForm);
+      const payload = {
+        name: formData.get("name"),
+        major: formData.get("major"),
+        contact: formData.get("contact"),
+        role: formData.get("role"),
+        experience: formData.get("experience") || ""
+      };
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        memberForm.classList.add("hidden");
+        formSuccess.classList.remove("hidden");
+      } catch (err) {
+        formError.textContent = document.documentElement.lang === "en"
+          ? "Submission failed. Please check your connection and try again."
+          : "ပေးပို့မှု မအောင်မြင်ပါ။ အင်တာနက်လိုင်းကို စစ်ပြီး ပြန်လည်ကြိုးစားပေးပါ။";
+        formError.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+
+    function resetMemberForm() {
+      memberForm.reset();
+      formSuccess.classList.add("hidden");
+      memberForm.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
