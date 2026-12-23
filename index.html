@@ -32,6 +32,7 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-700">
         <a href="#about" class="hover:text-emerald-700 transition" data-i18n="nav_about">ကျွန်ုပ်တို့အကြောင်း</a>
+        <a href="#activities" class="hover:text-emerald-700 transition" data-i18n="nav_activities">လှုပ်ရှားမှုများ</a>
         <a href="#tournaments" class="hover:text-emerald-700 transition" data-i18n="nav_tournaments">ပြိုင်ပွဲများ</a>
         <a href="#member-role" class="hover:text-emerald-700 transition" data-i18n="nav_recruit">မန်ဘာခေါ်ယူခြင်း</a>
         <a href="#socials" class="hover:text-emerald-700 transition" data-i18n="nav_socials">ဆက်သွယ်ရန်</a>
@@ -108,6 +109,75 @@
           <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_respect_desc">
             ပြိုင်ဘက်များ၊ ဒိုင်လူကြီးများ၊ ပရိသတ်များနှင့် အသင်းဖော်များအပေါ် အပြန်အလှန် လေးစားမှု ထားရှိခြင်း။
           </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities Section: လှုပ်ရှားမှုများ (PS-1 to PS-5 & DP-1 to DP-5) -->
+  <section id="activities" class="py-16 bg-emerald-50/40 border-b border-emerald-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-full">
+          ACTIVITIES &amp; GALLERY
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="act_title">
+          လှုပ်ရှားမှုများ
+        </h2>
+        <p class="mt-2 max-w-2xl mx-auto text-sm text-gray-600" data-i18n="act_desc">
+          WYU E-Sports Association ၏ ပြိုင်ပွဲနှင့် အသင်းလှုပ်ရှားမှု မှတ်တမ်းပုံများ။
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Activity 1: PS-1 / DP-1 -->
+        <div class="rounded-2xl bg-white border border-emerald-100 overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-emerald-100/60 overflow-hidden">
+            <img id="ps1" src="PS-1" alt="PS-1" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4 flex-1 flex items-center">
+            <p id="dp1" class="text-sm font-semibold text-gray-700">DP-1</p>
+          </div>
+        </div>
+
+        <!-- Activity 2: PS-2 / DP-2 -->
+        <div class="rounded-2xl bg-white border border-emerald-100 overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-emerald-100/60 overflow-hidden">
+            <img id="ps2" src="PS-2" alt="PS-2" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4 flex-1 flex items-center">
+            <p id="dp2" class="text-sm font-semibold text-gray-700">DP-2</p>
+          </div>
+        </div>
+
+        <!-- Activity 3: PS-3 / DP-3 -->
+        <div class="rounded-2xl bg-white border border-emerald-100 overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-emerald-100/60 overflow-hidden">
+            <img id="ps3" src="PS-3" alt="PS-3" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4 flex-1 flex items-center">
+            <p id="dp3" class="text-sm font-semibold text-gray-700">DP-3</p>
+          </div>
+        </div>
+
+        <!-- Activity 4: PS-4 / DP-4 -->
+        <div class="rounded-2xl bg-white border border-emerald-100 overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-emerald-100/60 overflow-hidden">
+            <img id="ps4" src="PS-4" alt="PS-4" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4 flex-1 flex items-center">
+            <p id="dp4" class="text-sm font-semibold text-gray-700">DP-4</p>
+          </div>
+        </div>
+
+        <!-- Activity 5: PS-5 / DP-5 -->
+        <div class="rounded-2xl bg-white border border-emerald-100 overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-video bg-emerald-100/60 overflow-hidden">
+            <img id="ps5" src="PS-5" alt="PS-5" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4 flex-1 flex items-center">
+            <p id="dp5" class="text-sm font-semibold text-gray-700">DP-5</p>
+          </div>
         </div>
       </div>
     </div>
@@ -248,29 +318,75 @@
     </div>
   </section>
 
-  <!-- Footer / Socials -->
+  <!-- Footer / Socials with Telegram & TikTok Logos -->
   <footer id="socials" class="bg-white border-t border-emerald-100 py-10">
     <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-600">
       <div>
         <span class="font-black text-emerald-800">WYU E-Sports Association</span> • Unity, Strength, Respect
       </div>
-      <div class="flex items-center gap-4 font-semibold">
-        <a href="https://t.me/wyuesports" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 transition">Telegram</a>
-        <a href="https://www.tiktok.com/@wyuea2026" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 transition">TikTok</a>
+
+      <div class="flex items-center gap-5 font-semibold">
+        <!-- Telegram -->
+        <a
+          href="https://t.me/wyuesports"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-100 bg-emerald-50/50 text-gray-800 hover:text-emerald-700 hover:border-emerald-200 transition"
+        >
+          <svg class="w-5 h-5 text-[#26A5E4]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+          </svg>
+          <span>Telegram</span>
+        </a>
+
+        <!-- TikTok -->
+        <a
+          href="https://www.tiktok.com/@wyuea2026"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-100 bg-emerald-50/50 text-gray-800 hover:text-emerald-700 hover:border-emerald-200 transition"
+        >
+          <svg class="w-5 h-5 text-gray-900" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+          </svg>
+          <span>TikTok</span>
+        </a>
       </div>
     </div>
   </footer>
 
   <script>
     // Links & Logo Configuration
-    const WYU_LOGO_URL = "wyulogo.png"; // GitHub repo ထဲက logo ဖိုင်နာမည် သို့မဟုတ် direct URL ထည့်နိုင်ပါတယ်
+    const WYU_LOGO_URL = "wyulogo.png";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqcQ9T6nk9ioUMAdn0U9v0kD0_jjfi3ewPtbiED2QRkHq-HhMPZespvJoOLeTubs1N/exec";
     const MLBB_FORM_URL = "REPLACE_WITH_MLBB_FORM_LINK";
     const PUBG_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfmgA-rHylRKm98cQA7yuEaIVKHZx0PfQjtllB3vgE6dqFrfg/viewform?usp=dialog";
 
+    // Activities (PS-1 to PS-5 & DP-1 to DP-5)
+    const ACTIVITY_ITEMS = [
+      { photo: "PS-1", desc: "DP-1" },
+      { photo: "PS-2", desc: "DP-2" },
+      { photo: "PS-3", desc: "DP-3" },
+      { photo: "PS-4", desc: "DP-4" },
+      { photo: "PS-5", desc: "DP-5" }
+    ];
+
     document.getElementById("wyuLogo").src = WYU_LOGO_URL;
     document.getElementById("mlbbFormLink").href = MLBB_FORM_URL;
     document.getElementById("pubgFormLink").href = PUBG_FORM_URL;
+
+    ACTIVITY_ITEMS.forEach((item, idx) => {
+      const n = idx + 1;
+      const imgEl = document.getElementById(`ps${n}`);
+      const descEl = document.getElementById(`dp${n}`);
+      if (imgEl) {
+        imgEl.src = item.photo;
+        imgEl.alt = item.photo;
+      }
+      if (descEl) {
+        descEl.textContent = item.desc;
+      }
+    });
 
     // Member Role Form Submission to Google Apps Script
     const form = document.getElementById("memberRoleForm");
@@ -322,6 +438,7 @@
     const translations = {
       en: {
         nav_about: "About Us",
+        nav_activities: "Activities",
         nav_tournaments: "Tournaments",
         nav_recruit: "Recruitment",
         nav_socials: "Socials",
@@ -338,6 +455,8 @@
         val_strength_desc: "Competing at our best with strategy, skill, and discipline.",
         val_respect_title: "Respect",
         val_respect_desc: "Upholding mutual respect toward teammates, opponents, officials, and fans.",
+        act_title: "Activities",
+        act_desc: "Event highlights and team activity snapshots from WYU E-Sports Association.",
         sec1_title: "Tournament Registration",
         sec1_desc: "Register your team through the official Google Forms.",
         mlbb_desc: "MLBB registration form link will be added soon.",
@@ -354,6 +473,7 @@
       },
       my: {
         nav_about: "ကျွန်ုပ်တို့အကြောင်း",
+        nav_activities: "လှုပ်ရှားမှုများ",
         nav_tournaments: "ပြိုင်ပွဲများ",
         nav_recruit: "မန်ဘာခေါ်ယူခြင်း",
         nav_socials: "ဆက်သွယ်ရန်",
@@ -370,6 +490,8 @@
         val_strength_desc: "ဗျူဟာ၊ စွမ်းဆောင်ရည်နှင့် စည်းကမ်းကောင်းများဖြင့် ပြိုင်ပွဲများတွင် အကောင်းဆုံး ယှဉ်ပြိုင်ခြင်း။",
         val_respect_title: "Respect (လေးစားမှု)",
         val_respect_desc: "ပြိုင်ဘက်များ၊ ဒိုင်လူကြီးများ၊ ပရိသတ်များနှင့် အသင်းဖော်များအပေါ် အပြန်အလှန် လေးစားမှု ထားရှိခြင်း။",
+        act_title: "လှုပ်ရှားမှုများ",
+        act_desc: "WYU E-Sports Association ၏ ပြိုင်ပွဲနှင့် အသင်းလှုပ်ရှားမှု မှတ်တမ်းပုံများ။",
         sec1_title: "ပြိုင်ပွဲ စာရင်းသွင်းရန်",
         sec1_desc: "သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် အဖွဲ့လိုက် စာရင်းသွင်းနိုင်ပါသည်။",
         mlbb_desc: "MLBB ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။",
