@@ -92,7 +92,7 @@
                 class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition flex items-center justify-between"
               >
                 <span data-i18n="sub_live">ကျွန်ုပ်တို့၏ Live</span>
-                <span class="text-[11px] font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">LIVE</span>
+                <span id="navSubLiveBadge" class="text-[11px] font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Live</span>
               </button>
               <button
                 type="button"
@@ -523,22 +523,11 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-          <!-- 1. PUBG MOBILE (Active - Green) -->
+          <!-- 1. PUBG MOBILE -->
           <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="inline-flex items-center gap-2">
-                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500 text-white font-black text-xs shadow-2xs">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M6.3 6.3l2.1 2.1m7.2 7.2 2.1 2.1m0-11.4-2.1 2.1m-7.2 7.2-2.1 2.1" />
-                      <circle cx="12" cy="12" r="4" />
-                    </svg>
-                  </span>
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">PUBG</span>
-                </div>
-                <span id="badge-pubg" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white">Active</span>
-              </div>
-              <h3 class="mt-4 text-xl font-black text-gray-900">PUBG Mobile</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xl font-black text-gray-900">PUBG Mobile</h3>
+              <span id="badge-pubg" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white">Active</span>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -556,21 +545,11 @@
             </div>
           </div>
 
-          <!-- 2. MLBB (End - Red) -->
+          <!-- 2. MLBB -->
           <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="inline-flex items-center gap-2">
-                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-600 text-white font-black text-xs shadow-2xs">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2L4 6v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V6l-8-4zm0 4.2l4.5 2.3v3.5c0 3.1-1.9 6-4.5 7-2.6-1-4.5-3.9-4.5-7V8.5L12 6.2z" />
-                    </svg>
-                  </span>
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800 bg-sky-100 border border-sky-200 px-2.5 py-0.5 rounded-full">ML</span>
-                </div>
-                <span id="badge-mlbb" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white">End</span>
-              </div>
-              <h3 class="mt-4 text-xl font-black text-gray-900">Mobile Legends: Bang Bang</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xl font-black text-gray-900">Mobile Legends: Bang Bang</h3>
+              <span id="badge-mlbb" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white">End</span>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -588,21 +567,11 @@
             </div>
           </div>
 
-          <!-- 3. HONOR OF KINGS (Soon - Yellow) -->
+          <!-- 3. HONOR OF KINGS -->
           <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="inline-flex items-center gap-2">
-                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-600 text-white font-black text-xs shadow-2xs">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M4 18h16l1.5-9.5-5 3.5L12 6l-4.5 6-5-3.5L4 18zm0 2h16v1.5H4V20z" />
-                    </svg>
-                  </span>
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">HOK</span>
-                </div>
-                <span id="badge-hok" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
-              </div>
-              <h3 class="mt-4 text-xl font-black text-gray-900">Honor of Kings</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xl font-black text-gray-900">Honor of Kings</h3>
+              <span id="badge-hok" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -620,21 +589,11 @@
             </div>
           </div>
 
-          <!-- 4. MAGIC CHESS: GO GO (Soon - Yellow) -->
+          <!-- 4. MAGIC CHESS: GO GO -->
           <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="inline-flex items-center gap-2">
-                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-purple-600 text-white font-black text-xs shadow-2xs">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2l2.4 5.2L20 9.6l-4.2 4 1 5.8L12 16.6 7.2 19.4l1-5.8L4 9.6l5.6-2.4L12 2z" />
-                    </svg>
-                  </span>
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-purple-800 bg-purple-100 border border-purple-200 px-2.5 py-0.5 rounded-full">MCGG</span>
-                </div>
-                <span id="badge-mcgg" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
-              </div>
-              <h3 class="mt-4 text-xl font-black text-gray-900">Magic Chess: Go Go</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xl font-black text-gray-900">Magic Chess: Go Go</h3>
+              <span id="badge-mcgg" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -652,22 +611,11 @@
             </div>
           </div>
 
-          <!-- 5. EFOOTBALL (Soon - Yellow) -->
+          <!-- 5. EFOOTBALL -->
           <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="inline-flex items-center gap-2">
-                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white font-black text-xs shadow-2xs">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5l3 2.2-1.1 3.5h-3.8L9 10.7l3-2.2z" />
-                    </svg>
-                  </span>
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-100 border border-teal-200 px-2.5 py-0.5 rounded-full">EFB</span>
-                </div>
-                <span id="badge-efootball" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
-              </div>
-              <h3 class="mt-4 text-xl font-black text-gray-900">eFootball</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xl font-black text-gray-900">eFootball</h3>
+              <span id="badge-efootball" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -849,6 +797,8 @@
     // =========================================================================
     // 2. LIVE STATUS CONTROL: Write "Live" or "Offline"
     // =========================================================================
+    const NAV_LIVE_MENU_STATUS = "Live"; // Dropdown menu badge: "Live" or "Offline"
+
     const LIVE_CHANNELS = {
       youtube: "Offline",
       telegram: "Offline",
@@ -861,7 +811,7 @@
     // 3. REPLACE TOURNAMENT FORM LINKS HERE
     // =========================================================================
     const FORM_LINKS = {
-      pubg: "https://docs.google.com/forms/d/e/1FAIpQLSfmgA-rHylRKm98cQA7yuEaIVKHZx0PfQjtllB3vgE6dqFrfg/viewform?usp=publish-editor",
+      pubg: "REPLACE_PUBG_FORM_LINK",
       mlbb: "REPLACE_MLBB_FORM_LINK",
       hok: "REPLACE_HOK_FORM_LINK",
       mcgg: "REPLACE_MCGG_FORM_LINK",
@@ -899,6 +849,15 @@
         const el = document.getElementById(elId);
         if (el && LIVE_LINKS[key]) el.href = LIVE_LINKS[key];
       });
+
+      const menuBadge = document.getElementById("navSubLiveBadge");
+      if (menuBadge) {
+        const isMenuLive = String(NAV_LIVE_MENU_STATUS).trim().toLowerCase() === "live";
+        menuBadge.textContent = isMenuLive ? "Live" : "Offline";
+        menuBadge.className = isMenuLive
+          ? "text-[11px] font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full"
+          : "text-[11px] font-extrabold text-gray-600 bg-gray-200 px-2 py-0.5 rounded-full";
+      }
 
       Object.entries(LIVE_CHANNELS).forEach(([key, rawStatus]) => {
         const badge = document.getElementById(`status-${key}`);
@@ -968,15 +927,15 @@
 
     // Executive Committee Data
     const EC_MEMBERS = [
-      { role: "Patron", roleMm: "နာယက", name: "Pending", photo: "patron.jpg", initials: "PT" },
-      { role: "President", roleMm: "ဥက္ကဋ္ဌ", name: "Mya Thidar Aung", photo: "president.jpg", initials: "PR" },
-      { role: "Vice President", roleMm: "ဒုတိယဥက္ကဋ္ဌ", name: "Myat Min Thaw", photo: "vice-president.jpg", initials: "VP" },
-      { role: "Secretary", roleMm: "အတွင်းရေးမှူး", name: "May TharaPhu", photo: "secretary.jpg", initials: "SC" },
-      { role: "Treasurer", roleMm: "ဘဏ္ဍာရေးမှူး", name: "Poe Theingi Kyaw", photo: "treasurer.jpg", initials: "TR" },
-      { role: "Event Coordinator", roleMm: "ပွဲစီစဉ်သူ", name: "OG,KADE", photo: "event-coordinator.jpg", initials: "EC" },
-      { role: "Graphic Designer", roleMm: "ဂရပ်ဖစ်ဒီဇိုင်းနာ", name: "Pyae Phyo Kyaw", photo: "graphic-designer.jpg", initials: "GD" },
-      { role: "Club Captain", roleMm: "ကလပ်အားကစားမှူး", name: "Pending", photo: "club-captain.jpg", initials: "CC" },
-      { role: "Arena Manager", roleMm: "အားကစားခန်းမမန်နေဂျာ", name: "Pending", photo: "arena-manager.jpg", initials: "AM" }
+      { role: "Patron", roleMm: "နာယက", name: "Name Here", photo: "patron.jpg", initials: "PT" },
+      { role: "President", roleMm: "ဥက္ကဋ္ဌ", name: "Name Here", photo: "president.jpg", initials: "PR" },
+      { role: "Vice President", roleMm: "ဒုတိယဥက္ကဋ္ဌ", name: "Name Here", photo: "vice-president.jpg", initials: "VP" },
+      { role: "Secretary", roleMm: "အတွင်းရေးမှူး", name: "Name Here", photo: "secretary.jpg", initials: "SC" },
+      { role: "Treasurer", roleMm: "ဘဏ္ဍာရေးမှူး", name: "Name Here", photo: "treasurer.jpg", initials: "TR" },
+      { role: "Event Coordinator", roleMm: "ပွဲစီစဉ်သူ", name: "Name Here", photo: "event-coordinator.jpg", initials: "EC" },
+      { role: "Graphic Designer", roleMm: "ဂရပ်ဖစ်ဒီဇိုင်းနာ", name: "Name Here", photo: "graphic-designer.jpg", initials: "GD" },
+      { role: "Club Captain", roleMm: "ကလပ်အားကစားမှူး", name: "Name Here", photo: "club-captain.jpg", initials: "CC" },
+      { role: "Arena Manager", roleMm: "အားကစားခန်းမမန်နေဂျာ", name: "Name Here", photo: "arena-manager.jpg", initials: "AM" }
     ];
 
     function renderEC() {
