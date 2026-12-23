@@ -309,7 +309,7 @@
 
   <!-- Section 1: Tournament Registrations -->
   <section id="tournaments" class="py-16 bg-white">
-    <div class="max-w-5xl mx-auto px-4">
+    <div class="max-w-6xl mx-auto px-4">
       <div class="text-center mb-10">
         <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
           TOURNAMENT REGISTRATION
@@ -318,11 +318,11 @@
           ပြိုင်ပွဲ စာရင်းသွင်းရန်
         </h2>
         <p class="mt-2 text-sm text-gray-600" data-i18n="sec1_desc">
-          သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် အဖွဲ့လိုက် စာရင်းသွင်းနိုင်ပါသည်။
+          သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- MLBB Card -->
         <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
           <div>
@@ -363,6 +363,81 @@
             <a
               id="pubgFormLink"
               href="https://docs.google.com/forms/d/e/1FAIpQLSfmgA-rHylRKm98cQA7yuEaIVKHZx0PfQjtllB3vgE6dqFrfg/viewform?usp=dialog"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+              data-i18n="register_now"
+            >
+              စာရင်းသွင်းရန်
+            </a>
+          </div>
+        </div>
+
+        <!-- Magic Chess: Go Go Card -->
+        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              MAGIC CHESS: GO GO
+            </span>
+            <h3 class="mt-3 text-xl font-black text-gray-900">Magic Chess: Go Go</h3>
+            <p class="mt-1.5 text-sm text-gray-600" data-i18n="mcgg_desc">
+              Magic Chess: Go Go ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။
+            </p>
+          </div>
+          <div class="mt-6">
+            <a
+              id="mcggFormLink"
+              href="REPLACE_WITH_MAGIC_CHESS_FORM_LINK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+              data-i18n="register_now"
+            >
+              စာရင်းသွင်းရန်
+            </a>
+          </div>
+        </div>
+
+        <!-- eFootball Card -->
+        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              EFOOTBALL
+            </span>
+            <h3 class="mt-3 text-xl font-black text-gray-900">eFootball</h3>
+            <p class="mt-1.5 text-sm text-gray-600" data-i18n="efootball_desc">
+              eFootball ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။
+            </p>
+          </div>
+          <div class="mt-6">
+            <a
+              id="efootballFormLink"
+              href="REPLACE_WITH_EFOOTBALL_FORM_LINK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+              data-i18n="register_now"
+            >
+              စာရင်းသွင်းရန်
+            </a>
+          </div>
+        </div>
+
+        <!-- Honor of Kings Card -->
+        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              HONOR OF KINGS
+            </span>
+            <h3 class="mt-3 text-xl font-black text-gray-900">Honor of Kings</h3>
+            <p class="mt-1.5 text-sm text-gray-600" data-i18n="hok_desc">
+              Honor of Kings ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။
+            </p>
+          </div>
+          <div class="mt-6">
+            <a
+              id="hokFormLink"
+              href="REPLACE_WITH_HOK_FORM_LINK"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
@@ -485,6 +560,9 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqcQ9T6nk9ioUMAdn0U9v0kD0_jjfi3ewPtbiED2QRkHq-HhMPZespvJoOLeTubs1N/exec";
     const MLBB_FORM_URL = "REPLACE_WITH_MLBB_FORM_LINK";
     const PUBG_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfmgA-rHylRKm98cQA7yuEaIVKHZx0PfQjtllB3vgE6dqFrfg/viewform?usp=dialog";
+    const MAGIC_CHESS_FORM_URL = "REPLACE_WITH_MAGIC_CHESS_FORM_LINK";
+    const EFOOTBALL_FORM_URL = "REPLACE_WITH_EFOOTBALL_FORM_LINK";
+    const HOK_FORM_URL = "REPLACE_WITH_HOK_FORM_LINK";
 
     // Activities (PS-1 to PS-6 & DP-1 to DP-6)
     const ACTIVITY_ITEMS = [
@@ -499,6 +577,9 @@
     document.getElementById("wyuLogo").src = WYU_LOGO_URL;
     document.getElementById("mlbbFormLink").href = MLBB_FORM_URL;
     document.getElementById("pubgFormLink").href = PUBG_FORM_URL;
+    document.getElementById("mcggFormLink").href = MAGIC_CHESS_FORM_URL;
+    document.getElementById("efootballFormLink").href = EFOOTBALL_FORM_URL;
+    document.getElementById("hokFormLink").href = HOK_FORM_URL;
 
     ACTIVITY_ITEMS.forEach((item, idx) => {
       const imgEl = document.getElementById(`ps${idx + 1}`);
@@ -626,9 +707,12 @@
         act_desc: "Click any photo to view its description.",
         view_detail: "View",
         sec1_title: "Tournament Registration",
-        sec1_desc: "Register your team through the official Google Forms.",
+        sec1_desc: "Register for tournaments through the official Google Forms.",
         mlbb_desc: "MLBB registration form link will be added soon.",
         pubg_desc: "Register for the PUBG Mobile tournament via Google Form.",
+        mcgg_desc: "Magic Chess: Go Go registration form link will be added soon.",
+        efootball_desc: "eFootball registration form link will be added soon.",
+        hok_desc: "Honor of Kings registration form link will be added soon.",
         register_now: "Register Now",
         sec2_title: "Member Role Application",
         sec2_desc: "Submitted details are automatically recorded to Google Sheets.",
@@ -662,9 +746,12 @@
         act_desc: "ပုံကို နှိပ်လိုက်မှ အသေးစိတ် မှတ်တမ်း (Description) ပေါ်လာပါမည်။",
         view_detail: "ကြည့်ရန်",
         sec1_title: "ပြိုင်ပွဲ စာရင်းသွင်းရန်",
-        sec1_desc: "သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် အဖွဲ့လိုက် စာရင်းသွင်းနိုင်ပါသည်။",
+        sec1_desc: "သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။",
         mlbb_desc: "MLBB ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။",
         pubg_desc: "PUBG Mobile ပြိုင်ပွဲအတွက် Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။",
+        mcgg_desc: "Magic Chess: Go Go ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။",
+        efootball_desc: "eFootball ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။",
+        hok_desc: "Honor of Kings ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။",
         register_now: "စာရင်းသွင်းရန်",
         sec2_title: "မန်ဘာ Role လျှောက်ထားရန်",
         sec2_desc: "ဖြည့်သွင်းလိုက်သော အချက်အလက်များသည် Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းတင်သွားပါမည်။",
