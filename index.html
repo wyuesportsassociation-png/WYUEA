@@ -1,22 +1,53 @@
 <!DOCTYPE html>
-<html lang="my" class="scroll-smooth">
+<html lang="my">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WYU E-Sports Association</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+    }
+    .font-stylish-num {
+      font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-btn.active {
+      background-color: #d1fae5;
+      color: #065f46;
+      font-weight: 800;
+    }
+    /* Desktop Activities Submenu */
+    .act-dropdown:hover .act-submenu,
+    .act-dropdown:focus-within .act-submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
   </style>
 </head>
-<body class="bg-white text-gray-900 antialiased">
+<body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col">
 
   <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-100">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <a href="#top" class="flex items-center gap-2.5 font-black text-base sm:text-lg tracking-tight text-emerald-800">
+      <button type="button" data-page="home" class="flex items-center gap-2.5 font-black text-base sm:text-lg tracking-tight text-emerald-800 cursor-pointer">
         <img
           id="wyuLogo"
           src="wyulogo.png"
@@ -28,14 +59,50 @@
           WYU
         </span>
         <span class="truncate">WYU E-Sports Association</span>
-      </a>
+      </button>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-700">
-        <a href="#about" class="hover:text-emerald-700 transition" data-i18n="nav_about">ကျွန်ုပ်တို့အကြောင်း</a>
-        <a href="#activities" class="hover:text-emerald-700 transition" data-i18n="nav_activities">လှုပ်ရှားမှုများ</a>
-        <a href="#tournaments" class="hover:text-emerald-700 transition" data-i18n="nav_tournaments">ပြိုင်ပွဲများ</a>
-        <a href="#member-role" class="hover:text-emerald-700 transition" data-i18n="nav_recruit">မန်ဘာခေါ်ယူခြင်း</a>
-        <a href="#socials" class="hover:text-emerald-700 transition" data-i18n="nav_socials">ဆက်သွယ်ရန်</a>
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1.5 text-sm font-semibold text-gray-700">
+        <button type="button" data-page="home" class="nav-btn active px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_home">ပင်မ</button>
+        <button type="button" data-page="ec" class="nav-btn px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_ec">အမှုဆောင်အဖွဲ့</button>
+
+        <!-- Activities with Sub Menu -->
+        <div class="act-dropdown relative">
+          <button
+            type="button"
+            data-page="activities"
+            class="nav-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition"
+          >
+            <span data-i18n="nav_activities">လှုပ်ရှားမှုများ</span>
+            <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div class="act-submenu opacity-0 invisible translate-y-1 transition-all duration-200 absolute left-0 top-full pt-2 w-56 z-50">
+            <div class="rounded-2xl bg-white border border-emerald-100 shadow-xl p-1.5 space-y-1">
+              <button
+                type="button"
+                data-page="activities"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition flex items-center justify-between"
+              >
+                <span data-i18n="sub_gallery">ပုံမှတ်တမ်းများ</span>
+                <span class="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">6</span>
+              </button>
+              <button
+                type="button"
+                data-page="joined-teams"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition flex items-center justify-between"
+              >
+                <span data-i18n="sub_joined_teams">ပါဝင်ခဲ့သော အသင်းများ</span>
+                <span id="submenuTeamsBadge" class="font-stylish-num text-xs font-extrabold text-white bg-emerald-600 px-2 py-0.5 rounded-full">12</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" data-page="tournaments" class="nav-btn px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_tournaments">ပြိုင်ပွဲများ</button>
+        <button type="button" data-page="recruit" class="nav-btn px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_recruit">မန်ဘာခေါ်ယူခြင်း</button>
       </nav>
 
       <!-- Language Toggle with Myanmar & UK Flags -->
@@ -46,7 +113,6 @@
         class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100 transition shadow-2xs shrink-0"
       >
         <span id="flagMM" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-900">
-          <!-- Myanmar Flag SVG -->
           <svg class="w-5 h-3.5 rounded-[2px] shadow-2xs shrink-0" viewBox="0 0 30 20" aria-hidden="true">
             <rect width="30" height="6.67" y="0" fill="#FECB00" />
             <rect width="30" height="6.67" y="6.67" fill="#34B233" />
@@ -55,11 +121,8 @@
           </svg>
           <span>MM</span>
         </span>
-
         <span class="text-emerald-300 font-bold">/</span>
-
         <span id="flagEN" class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 opacity-60">
-          <!-- UK Flag SVG -->
           <svg class="w-5 h-3.5 rounded-[2px] shadow-2xs shrink-0" viewBox="0 0 30 20" aria-hidden="true">
             <rect width="30" height="20" fill="#012169" />
             <path d="M0,0 L30,20 M30,0 L0,20" stroke="#FFFFFF" stroke-width="3.6" />
@@ -71,483 +134,413 @@
         </span>
       </button>
     </div>
+
+    <!-- Mobile Nav -->
+    <div class="md:hidden border-t border-emerald-100/80 bg-white px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-xs font-semibold text-gray-700">
+      <button type="button" data-page="home" class="nav-btn active px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_home">ပင်မ</button>
+      <button type="button" data-page="ec" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_ec">အမှုဆောင်အဖွဲ့</button>
+      <button type="button" data-page="activities" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_activities">လှုပ်ရှားမှုများ</button>
+      <button type="button" data-page="joined-teams" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="sub_joined_teams">ပါဝင်ခဲ့သော အသင်းများ</button>
+      <button type="button" data-page="tournaments" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_tournaments">ပြိုင်ပွဲများ</button>
+      <button type="button" data-page="recruit" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_recruit">မန်ဘာခေါ်ယူခြင်း</button>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-emerald-50/80 to-white py-16 sm:py-20 border-b border-emerald-100/70">
-    <div class="max-w-5xl mx-auto px-4 text-center">
-      <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
-        EST. 2025 • WEST YANGON UNIVERSITY
-      </span>
-      <h1 class="mt-4 text-3xl sm:text-5xl font-black tracking-tight text-gray-900" data-i18n="hero_title">
-        WYU E-Sports Association
-      </h1>
-      <p class="mt-3 text-base sm:text-lg font-bold text-emerald-700" data-i18n="hero_motto">
-        Unity, Strength, Respect
-      </p>
-      <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-gray-600 leading-relaxed" data-i18n="hero_desc">
-        ကျောင်းတွင်း Esports ပြိုင်ပွဲများ ကျင်းပခြင်းနှင့် အသင်းသားသစ်များ ခေါ်ယူခြင်းများကို တရားဝင် ဆောင်ရွက်လျက်ရှိပါသည်။
-      </p>
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a href="#tournaments" class="px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition shadow-sm" data-i18n="cta_tournaments">
-          ပြိုင်ပွဲစာရင်းသွင်းရန်
-        </a>
-        <a href="#member-role" class="px-5 py-3 rounded-xl bg-white text-emerald-800 border border-emerald-200 text-sm font-bold hover:bg-emerald-50 transition" data-i18n="cta_recruit">
-          မန်ဘာ Role လျှောက်ရန်
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- Main Content Area -->
+  <main class="flex-1">
 
-  <!-- About Section: ကျွန်ုပ်တို့အကြောင်း -->
-  <section id="about" class="py-16 bg-emerald-50/30 border-b border-emerald-100/70">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-10">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-full">
-          ABOUT US
-        </span>
-        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="about_title">
-          ကျွန်ုပ်တို့အကြောင်း
-        </h2>
-        <p class="mt-2 max-w-2xl mx-auto text-sm text-gray-600 leading-relaxed" data-i18n="about_desc">
-          WYU E-Sports Association ကို ၂၀၂၅ ခုနှစ်တွင် တည်ထောင်ခဲ့ပြီး အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအကြား စည်းလုံးညီညွတ်မှု၊ အရည်အချင်းနှင့် အပြန်အလှန် လေးစားမှုတို့ဖြင့် Esports အသိုင်းအဝိုင်းတစ်ခု တည်ဆောက်ရန် ရည်ရွယ်ပါသည်။
-        </p>
+    <!-- PAGE 1: HOME & ABOUT -->
+    <section id="page-home" class="page-section active">
+      <div class="bg-gradient-to-b from-emerald-50/80 to-white py-14 sm:py-20 border-b border-emerald-100/70">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
+            EST. 2025 • WEST YANGON UNIVERSITY
+          </span>
+          <h1 class="mt-4 text-3xl sm:text-5xl font-black tracking-tight text-gray-900" data-i18n="hero_title">
+            WYU E-Sports Association
+          </h1>
+          <p class="mt-3 text-base sm:text-lg font-bold text-emerald-700" data-i18n="hero_motto">
+            Unity, Strength, Respect
+          </p>
+          <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-gray-600 leading-relaxed" data-i18n="hero_desc">
+            ကျောင်းတွင်း Esports ပြိုင်ပွဲများ ကျင်းပခြင်းနှင့် အသင်းသားသစ်များ ခေါ်ယူခြင်းများကို တရားဝင် ဆောင်ရွက်လျက်ရှိပါသည်။
+          </p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-page="tournaments" class="px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition shadow-sm" data-i18n="cta_tournaments">
+              ပြိုင်ပွဲစာရင်းသွင်းရန်
+            </button>
+            <button type="button" data-page="recruit" class="px-5 py-3 rounded-xl bg-white text-emerald-800 border border-emerald-200 text-sm font-bold hover:bg-emerald-50 transition" data-i18n="cta_recruit">
+              မန်ဘာ Role လျှောက်ရန်
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
-          <h3 class="text-lg font-black text-emerald-800" data-i18n="val_unity_title">Unity (စည်းလုံးညီညွတ်မှု)</h3>
-          <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_unity_desc">
-            အသင်းအဖွဲ့ စိတ်ဓာတ်ဖြင့် အချင်းချင်း ညီညီညွတ်ညွတ် ပူးပေါင်းဆောင်ရွက်ခြင်း။
+      <div class="py-12 bg-emerald-50/30">
+        <div class="max-w-5xl mx-auto px-4">
+          <div class="text-center mb-8">
+            <h2 class="text-2xl sm:text-3xl font-black text-gray-900" data-i18n="about_title">ကျွန်ုပ်တို့အကြောင်း</h2>
+            <p class="mt-2 max-w-2xl mx-auto text-sm text-gray-600 leading-relaxed" data-i18n="about_desc">
+              WYU E-Sports Association ကို ၂၀၂၅ ခုနှစ်တွင် တည်ထောင်ခဲ့ပြီး အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအကြား စည်းလုံးညီညွတ်မှု၊ အရည်အချင်းနှင့် အပြန်အလှန် လေးစားမှုတို့ဖြင့် Esports အသိုင်းအဝိုင်းတစ်ခု တည်ဆောက်ရန် ရည်ရွယ်ပါသည်။
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
+              <h3 class="text-lg font-black text-emerald-800" data-i18n="val_unity_title">Unity (စည်းလုံးညီညွတ်မှု)</h3>
+              <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_unity_desc">အသင်းအဖွဲ့ စိတ်ဓာတ်ဖြင့် အချင်းချင်း ညီညီညွတ်ညွတ် ပူးပေါင်းဆောင်ရွက်ခြင်း။</p>
+            </div>
+            <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
+              <h3 class="text-lg font-black text-emerald-800" data-i18n="val_strength_title">Strength (အင်အားနှင့် ကြံ့ခိုင်မှု)</h3>
+              <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_strength_desc">ဗျူဟာ၊ စွမ်းဆောင်ရည်နှင့် စည်းကမ်းကောင်းများဖြင့် ပြိုင်ပွဲများတွင် အကောင်းဆုံး ယှဉ်ပြိုင်ခြင်း။</p>
+            </div>
+            <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
+              <h3 class="text-lg font-black text-emerald-800" data-i18n="val_respect_title">Respect (လေးစားမှု)</h3>
+              <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_respect_desc">ပြိုင်ဘက်များ၊ ဒိုင်လူကြီးများ၊ ပရိသတ်များနှင့် အသင်းဖော်များအပေါ် အပြန်အလှန် လေးစားမှု ထားရှိခြင်း။</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: EXECUTIVE COMMITTEE -->
+    <section id="page-ec" class="page-section py-12 bg-gradient-to-b from-emerald-50/40 to-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
+            EXECUTIVE COMMITTEE
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="ec_title">
+            အမှုဆောင်အဖွဲ့
+          </h2>
+          <p class="mt-2 text-sm text-gray-600" data-i18n="ec_desc">
+            WYU E-Sports Association ကို ဦးဆောင်တာဝန်ယူနေသော အမှုဆောင်အဖွဲ့ဝင်များ။
           </p>
         </div>
 
-        <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
-          <h3 class="text-lg font-black text-emerald-800" data-i18n="val_strength_title">Strength (အင်အားနှင့် ကြံ့ခိုင်မှု)</h3>
-          <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_strength_desc">
-            ဗျူဟာ၊ စွမ်းဆောင်ရည်နှင့် စည်းကမ်းကောင်းများဖြင့် ပြိုင်ပွဲများတွင် အကောင်းဆုံး ယှဉ်ပြိုင်ခြင်း။
-          </p>
+        <div id="ecGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ACTIVITIES GALLERY -->
+    <section id="page-activities" class="page-section py-12 bg-gradient-to-b from-emerald-50/50 via-white to-emerald-50/30">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
+            ACTIVITIES &amp; GALLERY
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="act_title">လှုပ်ရှားမှုများ</h2>
+          <p class="mt-2 text-sm text-gray-600" data-i18n="act_desc">ပုံကို နှိပ်လိုက်မှ အသေးစိတ် မှတ်တမ်း (Description) ပေါ်လာပါမည်။</p>
         </div>
 
-        <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
-          <h3 class="text-lg font-black text-emerald-800" data-i18n="val_respect_title">Respect (လေးစားမှု)</h3>
-          <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_respect_desc">
-            ပြိုင်ဘက်များ၊ ဒိုင်လူကြီးများ၊ ပရိသတ်များနှင့် အသင်းဖော်များအပေါ် အပြန်အလှန် လေးစားမှု ထားရှိခြင်း။
-          </p>
+        <!-- Sub Menu Switcher Bar inside Activities -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+          <button
+            type="button"
+            data-page="activities"
+            class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-xs"
+            data-i18n="sub_gallery"
+          >
+            ပုံမှတ်တမ်းများ
+          </button>
+          <button
+            type="button"
+            data-page="joined-teams"
+            class="px-4 py-2 rounded-xl bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50 text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-2"
+          >
+            <span data-i18n="sub_joined_teams">ပါဝင်ခဲ့သော အသင်းများ</span>
+            <span id="actSubBtnCount" class="font-stylish-num px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-black">12</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <button type="button" data-activity-index="0" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <img id="ps1" src="PS-1.jpg" alt="Activity-1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+            </div>
+          </button>
+
+          <button type="button" data-activity-index="1" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <img id="ps2" src="PS-2.jpg" alt="Activity-2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+            </div>
+          </button>
+
+          <button type="button" data-activity-index="2" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <img id="ps3" src="PS-3.jpg" alt="Activity-3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+            </div>
+          </button>
+
+          <button type="button" data-activity-index="3" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <img id="ps4" src="PS-4.jpg" alt="Activity-4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+            </div>
+          </button>
+
+          <button type="button" data-activity-index="4" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <img id="ps5" src="PS-5.jpg" alt="Activity-5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+            </div>
+          </button>
+
+          <button type="button" data-activity-index="5" class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <img id="ps6" src="PS-6.jpg" alt="Activity-6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 flex justify-end">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white" data-i18n="view_detail">ကြည့်ရန်</span>
+            </div>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Activities Section: လှုပ်ရှားမှုများ (6 Photos; Description shown only when clicked) -->
-  <section id="activities" class="py-16 bg-gradient-to-b from-emerald-50/50 via-white to-emerald-50/30 border-b border-emerald-100">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-12">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full shadow-2xs">
-          ACTIVITIES &amp; GALLERY
-        </span>
-        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="act_title">
-          လှုပ်ရှားမှုများ
-        </h2>
-        <p class="mt-2 max-w-2xl mx-auto text-sm text-gray-600" data-i18n="act_desc">
-          ပုံကို နှိပ်လိုက်မှ အသေးစိတ် မှတ်တမ်း (Description) ပေါ်လာပါမည်။
-        </p>
+    <!-- PAGE 3B: SUB MENU — JOINED TEAMS & CAMPUS MEMBER NEED -->
+    <section id="page-joined-teams" class="page-section py-12 bg-gradient-to-b from-emerald-50/60 to-white">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
+            ACTIVITIES • JOINED TEAMS
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="joined_page_title">
+            ပါဝင်ခဲ့သော အသင်းများ
+          </h2>
+        </div>
+
+        <!-- Sub Menu Switcher Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+          <button
+            type="button"
+            data-page="activities"
+            class="px-4 py-2 rounded-xl bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50 text-xs sm:text-sm font-extrabold transition"
+            data-i18n="sub_gallery"
+          >
+            ပုံမှတ်တမ်းများ
+          </button>
+          <button
+            type="button"
+            data-page="joined-teams"
+            class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-xs"
+            data-i18n="sub_joined_teams"
+          >
+            ပါဝင်ခဲ့သော အသင်းများ
+          </button>
+        </div>
+
+        <!-- Stylish Counter Card -->
+        <div class="rounded-3xl bg-white border border-emerald-100 shadow-lg p-8 sm:p-10 text-center">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-600" data-i18n="joined_label">
+            TOTAL JOINED TEAMS
+          </p>
+
+          <div class="mt-3 inline-flex items-baseline justify-center gap-3">
+            <span
+              id="joinedTeamsCountDisplay"
+              class="font-stylish-num text-6xl sm:text-7xl font-black italic bg-gradient-to-r from-emerald-700 via-emerald-500 to-teal-600 bg-clip-text text-transparent"
+            >
+              12
+            </span>
+            <span class="text-xl sm:text-2xl font-extrabold text-gray-800" data-i18n="teams_unit">
+              သင်း
+            </span>
+          </div>
+
+          <p class="mt-3 text-base sm:text-lg font-bold text-gray-800" data-i18n="joined_sentence">
+            ကျွန်ုပ်တို့ WYU E-Sports Association ဆီသို့ ပြိုင်ပွဲ/လှုပ်ရှားမှုများတွင် ပါဝင် Join ခဲ့သော အသင်းပေါင်း ဖြစ်ပါသည်။
+          </p>
+
+          <!-- Campus Member Recruitment Callout -->
+          <div class="mt-8 rounded-2xl bg-emerald-50/90 border border-emerald-200 p-5 sm:p-6 text-left sm:flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                CAMPUS RECRUITMENT
+              </span>
+              <h3 class="text-base sm:text-lg font-black text-gray-900" data-i18n="campus_need_title">
+                ကျောင်းတော်အတွင်း မန်ဘာအင်အား လိုအပ်နေပါသည်
+              </h3>
+              <p class="text-sm text-gray-700 leading-relaxed" data-i18n="campus_need_desc">
+                အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအနေဖြင့် ပြိုင်ပွဲများ၊ Media/Design၊ Caster၊ Referee နှင့် စီမံခန့်ခွဲမှု ကဏ္ဍများတွင် အင်တိုက်အားတိုက် ပါဝင်အားဖြည့်ပေးကြရန် ဖိတ်ခေါ်အပ်ပါသည်။
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-page="recruit"
+              class="mt-4 sm:mt-0 shrink-0 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-extrabold hover:bg-emerald-700 transition shadow-sm"
+              data-i18n="cta_recruit"
+            >
+              မန်ဘာ Role လျှောက်ရန်
+            </button>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Activity 1 -->
-        <button
-          type="button"
-          data-activity-index="0"
-          class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        >
-          <img id="ps1" src="PS-1.jpg" alt="Activity-1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 flex items-center justify-end gap-2 text-white">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white shadow-xs group-hover:bg-emerald-400 transition shrink-0 whitespace-nowrap">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <span data-i18n="view_detail">ကြည့်ရန်</span>
-            </span>
-          </div>
-        </button>
+    <!-- PAGE 4: TOURNAMENTS -->
+    <section id="page-tournaments" class="page-section py-12 bg-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+            TOURNAMENT REGISTRATION
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="sec1_title">ပြိုင်ပွဲ စာရင်းသွင်းရန်</h2>
+          <p class="mt-2 text-sm text-gray-600" data-i18n="sec1_desc">သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။</p>
+        </div>
 
-        <!-- Activity 2 -->
-        <button
-          type="button"
-          data-activity-index="1"
-          class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        >
-          <img id="ps2" src="PS-2.jpg" alt="Activity-2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 flex items-center justify-end gap-2 text-white">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white shadow-xs group-hover:bg-emerald-400 transition shrink-0 whitespace-nowrap">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <span data-i18n="view_detail">ကြည့်ရန်</span>
-            </span>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">MLBB</span>
+              <h3 class="mt-3 text-xl font-black text-gray-900">Mobile Legends: Bang Bang</h3>
+              <p class="mt-1.5 text-sm text-gray-600" data-i18n="mlbb_desc">MLBB ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။</p>
+            </div>
+            <div class="mt-6">
+              <a id="mlbbFormLink" href="REPLACE_WITH_MLBB_FORM_LINK" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition" data-i18n="register_now">စာရင်းသွင်းရန်</a>
+            </div>
           </div>
-        </button>
 
-        <!-- Activity 3 -->
-        <button
-          type="button"
-          data-activity-index="2"
-          class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        >
-          <img id="ps3" src="PS-3.jpg" alt="Activity-3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 flex items-center justify-end gap-2 text-white">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white shadow-xs group-hover:bg-emerald-400 transition shrink-0 whitespace-nowrap">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <span data-i18n="view_detail">ကြည့်ရန်</span>
-            </span>
+          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">PUBG MOBILE</span>
+              <h3 class="mt-3 text-xl font-black text-gray-900">PUBG Mobile</h3>
+              <p class="mt-1.5 text-sm text-gray-600" data-i18n="pubg_desc">PUBG Mobile ပြိုင်ပွဲအတွက် Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။</p>
+            </div>
+            <div class="mt-6">
+              <a id="pubgFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSfmgA-rHylRKm98cQA7yuEaIVKHZx0PfQjtllB3vgE6dqFrfg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition" data-i18n="register_now">စာရင်းသွင်းရန်</a>
+            </div>
           </div>
-        </button>
 
-        <!-- Activity 4 -->
-        <button
-          type="button"
-          data-activity-index="3"
-          class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        >
-          <img id="ps4" src="PS-4.jpg" alt="Activity-4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 flex items-center justify-end gap-2 text-white">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white shadow-xs group-hover:bg-emerald-400 transition shrink-0 whitespace-nowrap">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <span data-i18n="view_detail">ကြည့်ရန်</span>
-            </span>
+          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">MAGIC CHESS: GO GO</span>
+              <h3 class="mt-3 text-xl font-black text-gray-900">Magic Chess: Go Go</h3>
+              <p class="mt-1.5 text-sm text-gray-600" data-i18n="mcgg_desc">Magic Chess: Go Go ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။</p>
+            </div>
+            <div class="mt-6">
+              <a id="mcggFormLink" href="REPLACE_WITH_MAGIC_CHESS_FORM_LINK" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition" data-i18n="register_now">စာရင်းသွင်းရန်</a>
+            </div>
           </div>
-        </button>
 
-        <!-- Activity 5 -->
-        <button
-          type="button"
-          data-activity-index="4"
-          class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        >
-          <img id="ps5" src="PS-5.jpg" alt="Activity-5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 flex items-center justify-end gap-2 text-white">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white shadow-xs group-hover:bg-emerald-400 transition shrink-0 whitespace-nowrap">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <span data-i18n="view_detail">ကြည့်ရန်</span>
-            </span>
+          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">EFOOTBALL</span>
+              <h3 class="mt-3 text-xl font-black text-gray-900">eFootball</h3>
+              <p class="mt-1.5 text-sm text-gray-600" data-i18n="efootball_desc">eFootball ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။</p>
+            </div>
+            <div class="mt-6">
+              <a id="efootballFormLink" href="REPLACE_WITH_EFOOTBALL_FORM_LINK" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition" data-i18n="register_now">စာရင်းသွင်းရန်</a>
+            </div>
           </div>
-        </button>
 
-        <!-- Activity 6 -->
-        <button
-          type="button"
-          data-activity-index="5"
-          class="activity-card group relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-gray-900 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        >
-          <img id="ps6" src="PS-6.jpg" alt="Activity-6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 flex items-center justify-end gap-2 text-white">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/90 text-white shadow-xs group-hover:bg-emerald-400 transition shrink-0 whitespace-nowrap">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <span data-i18n="view_detail">ကြည့်ရန်</span>
-            </span>
+          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">HONOR OF KINGS</span>
+              <h3 class="mt-3 text-xl font-black text-gray-900">Honor of Kings</h3>
+              <p class="mt-1.5 text-sm text-gray-600" data-i18n="hok_desc">Honor of Kings ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။</p>
+            </div>
+            <div class="mt-6">
+              <a id="hokFormLink" href="REPLACE_WITH_HOK_FORM_LINK" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition" data-i18n="register_now">စာရင်းသွင်းရန်</a>
+            </div>
           </div>
-        </button>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Activity Modal (Appears only when clicking a photo) -->
-  <div
-    id="activityModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalDescText"
-  >
-    <div id="activityModalCard" class="relative w-full max-w-2xl rounded-3xl bg-white overflow-hidden shadow-2xl border border-emerald-100">
-      <button
-        id="closeModalBtn"
-        type="button"
-        aria-label="Close"
-        class="absolute top-3.5 right-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 backdrop-blur-xs transition"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+    <!-- PAGE 5: RECRUITMENT -->
+    <section id="page-recruit" class="page-section bg-emerald-50/70 py-12">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="text-center mb-8">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-full">
+            JOIN OUR TEAM • STAFF RECRUITMENT
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="sec2_title">မန်ဘာ Role လျှောက်ထားရန်</h2>
+          <p class="mt-2 text-sm text-gray-600" data-i18n="sec2_desc">ဖြည့်သွင်းလိုက်သော အချက်အလက်များသည် Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းတင်သွားပါမည်။</p>
+        </div>
+
+        <form id="memberRoleForm" class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_name">Name</label>
+              <input type="text" name="name" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="နာမည်" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_major">Major</label>
+              <input type="text" name="major" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="ဥပမာ - Chemistry (2nd Year)" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_contact">Contact</label>
+              <input type="text" name="contact" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Telegram / ဖုန်းနံပါတ်" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_role">Role</label>
+              <select name="role" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="" disabled selected>Role ရွေးချယ်ပါ</option>
+                <option value="Event Management">Event Management</option>
+                <option value="Caster / Shoutcaster">Caster / Shoutcaster</option>
+                <option value="Media / Design">Media / Design</option>
+                <option value="Referee / Admin">Referee / Admin</option>
+                <option value="Stream / Tech">Stream / Tech</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_exp">Experience</label>
+            <textarea name="experience" rows="3" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="အတွေ့အကြုံ သို့မဟုတ် ပါဝင်လိုသည့် အကြောင်းရင်း"></textarea>
+          </div>
+
+          <button id="submitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition disabled:opacity-60" data-i18n="btn_submit">
+            လျှောက်လွှာတင်ရန်
+          </button>
+          <p id="formStatus" class="text-sm font-semibold text-center hidden"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Activity Modal -->
+  <div id="activityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white overflow-hidden shadow-2xl border border-emerald-100">
+      <button id="closeModalBtn" type="button" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
-
       <div class="aspect-video w-full bg-gray-950 overflow-hidden">
         <img id="modalImg" src="" alt="" class="w-full h-full object-contain" />
       </div>
-
       <div class="p-6 bg-white border-t border-emerald-100">
-        <span id="modalBadge" class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-          Activity-1
-        </span>
-        <p id="modalDescText" class="mt-3 text-sm sm:text-base font-medium text-gray-800 leading-relaxed">
-          WYU CAMPUS CLASH WINNER TEAM
-        </p>
+        <span id="modalBadge" class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Activity-1</span>
+        <p id="modalDescText" class="mt-3 text-sm sm:text-base font-medium text-gray-800 leading-relaxed"></p>
       </div>
     </div>
   </div>
 
-  <!-- Section 1: Tournament Registrations -->
-  <section id="tournaments" class="py-16 bg-white">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-10">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-          TOURNAMENT REGISTRATION
-        </span>
-        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="sec1_title">
-          ပြိုင်ပွဲ စာရင်းသွင်းရန်
-        </h2>
-        <p class="mt-2 text-sm text-gray-600" data-i18n="sec1_desc">
-          သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- MLBB Card -->
-        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              MLBB
-            </span>
-            <h3 class="mt-3 text-xl font-black text-gray-900">Mobile Legends: Bang Bang</h3>
-            <p class="mt-1.5 text-sm text-gray-600" data-i18n="mlbb_desc">
-              MLBB ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။
-            </p>
-          </div>
-          <div class="mt-6">
-            <a
-              id="mlbbFormLink"
-              href="REPLACE_WITH_MLBB_FORM_LINK"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
-              data-i18n="register_now"
-            >
-              စာရင်းသွင်းရန်
-            </a>
-          </div>
-        </div>
-
-        <!-- PUBG Mobile Card -->
-        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              PUBG MOBILE
-            </span>
-            <h3 class="mt-3 text-xl font-black text-gray-900">PUBG Mobile</h3>
-            <p class="mt-1.5 text-sm text-gray-600" data-i18n="pubg_desc">
-              PUBG Mobile ပြိုင်ပွဲအတွက် Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။
-            </p>
-          </div>
-          <div class="mt-6">
-            <a
-              id="pubgFormLink"
-              href="https://docs.google.com/forms/d/e/1FAIpQLSfmgA-rHylRKm98cQA7yuEaIVKHZx0PfQjtllB3vgE6dqFrfg/viewform?usp=dialog"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
-              data-i18n="register_now"
-            >
-              စာရင်းသွင်းရန်
-            </a>
-          </div>
-        </div>
-
-        <!-- Magic Chess: Go Go Card -->
-        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              MAGIC CHESS: GO GO
-            </span>
-            <h3 class="mt-3 text-xl font-black text-gray-900">Magic Chess: Go Go</h3>
-            <p class="mt-1.5 text-sm text-gray-600" data-i18n="mcgg_desc">
-              Magic Chess: Go Go ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။
-            </p>
-          </div>
-          <div class="mt-6">
-            <a
-              id="mcggFormLink"
-              href="REPLACE_WITH_MAGIC_CHESS_FORM_LINK"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
-              data-i18n="register_now"
-            >
-              စာရင်းသွင်းရန်
-            </a>
-          </div>
-        </div>
-
-        <!-- eFootball Card -->
-        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              EFOOTBALL
-            </span>
-            <h3 class="mt-3 text-xl font-black text-gray-900">eFootball</h3>
-            <p class="mt-1.5 text-sm text-gray-600" data-i18n="efootball_desc">
-              eFootball ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။
-            </p>
-          </div>
-          <div class="mt-6">
-            <a
-              id="efootballFormLink"
-              href="REPLACE_WITH_EFOOTBALL_FORM_LINK"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
-              data-i18n="register_now"
-            >
-              စာရင်းသွင်းရန်
-            </a>
-          </div>
-        </div>
-
-        <!-- Honor of Kings Card -->
-        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              HONOR OF KINGS
-            </span>
-            <h3 class="mt-3 text-xl font-black text-gray-900">Honor of Kings</h3>
-            <p class="mt-1.5 text-sm text-gray-600" data-i18n="hok_desc">
-              Honor of Kings ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။
-            </p>
-          </div>
-          <div class="mt-6">
-            <a
-              id="hokFormLink"
-              href="REPLACE_WITH_HOK_FORM_LINK"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
-              data-i18n="register_now"
-            >
-              စာရင်းသွင်းရန်
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 2: Member Role Recruitment -->
-  <section id="member-role" class="bg-emerald-50/70 py-16 border-t border-emerald-100">
-    <div class="max-w-3xl mx-auto px-4">
-      <div class="text-center mb-8">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-full">
-          JOIN OUR TEAM • STAFF RECRUITMENT
-        </span>
-        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="sec2_title">
-          မန်ဘာ Role လျှောက်ထားရန်
-        </h2>
-        <p class="mt-2 text-sm text-gray-600" data-i18n="sec2_desc">
-          ဖြည့်သွင်းလိုက်သော အချက်အလက်များသည် Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းတင်သွားပါမည်။
-        </p>
-      </div>
-
-      <form id="memberRoleForm" class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_name">Name</label>
-            <input type="text" name="name" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="နာမည်" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_major">Major</label>
-            <input type="text" name="major" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="ဥပမာ - Chemistry (2nd Year)" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_contact">Contact</label>
-            <input type="text" name="contact" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Telegram / ဖုန်းနံပါတ်" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_role">Role</label>
-            <select name="role" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              <option value="" disabled selected>Role ရွေးချယ်ပါ</option>
-              <option value="Event Management">Event Management</option>
-              <option value="Caster / Shoutcaster">Caster / Shoutcaster</option>
-              <option value="Media / Design">Media / Design</option>
-              <option value="Referee / Admin">Referee / Admin</option>
-              <option value="Stream / Tech">Stream / Tech</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold text-gray-800 mb-1" data-i18n="lbl_exp">Experience</label>
-          <textarea name="experience" rows="3" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="အတွေ့အကြုံ သို့မဟုတ် ပါဝင်လိုသည့် အကြောင်းရင်း"></textarea>
-        </div>
-
-        <button
-          id="submitBtn"
-          type="submit"
-          class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition disabled:opacity-60"
-          data-i18n="btn_submit"
-        >
-          လျှောက်လွှာတင်ရန်
-        </button>
-
-        <p id="formStatus" class="text-sm font-semibold text-center hidden"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- Footer / Socials with Telegram & TikTok Logos -->
-  <footer id="socials" class="bg-white border-t border-emerald-100 py-10">
-    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+  <!-- Footer -->
+  <footer class="bg-white border-t border-emerald-100 py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-600">
       <div>
         <span class="font-black text-emerald-800">WYU E-Sports Association</span> • Unity, Strength, Respect
       </div>
-
-      <div class="flex items-center gap-4 font-semibold">
-        <!-- Telegram -->
-        <a
-          href="https://t.me/wyuesports"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-100 bg-emerald-50/50 text-gray-800 hover:text-emerald-700 hover:border-emerald-200 transition"
-        >
-          <svg class="w-5 h-5 text-[#26A5E4]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
-          </svg>
+      <div class="flex items-center gap-3 font-semibold">
+        <a href="https://t.me/wyuesports" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-100 bg-emerald-50/50 text-gray-800 hover:text-emerald-700 transition">
+          <svg class="w-4 h-4 text-[#26A5E4]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" /></svg>
           <span>Telegram</span>
         </a>
-
-        <!-- TikTok -->
-        <a
-          href="https://www.tiktok.com/@wyuea2026"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-100 bg-emerald-50/50 text-gray-800 hover:text-emerald-700 hover:border-emerald-200 transition"
-        >
-          <svg class="w-5 h-5 text-gray-900" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
-          </svg>
+        <a href="https://www.tiktok.com/@wyuea2026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-100 bg-emerald-50/50 text-gray-800 hover:text-emerald-700 transition">
+          <svg class="w-4 h-4 text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
           <span>TikTok</span>
         </a>
       </div>
@@ -555,8 +548,12 @@
   </footer>
 
   <script>
-    // Links & Logo Configuration
-    const WYU_LOGO_URL = "wyulogo.png";
+    // =========================================================================
+    // EDITABLE COUNT: Change this number anytime to update joined teams count
+    // =========================================================================
+    const JOINED_TEAMS_COUNT = 12;
+
+    // Links & Forms
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqcQ9T6nk9ioUMAdn0U9v0kD0_jjfi3ewPtbiED2QRkHq-HhMPZespvJoOLeTubs1N/exec";
     const MLBB_FORM_URL = "REPLACE_WITH_MLBB_FORM_LINK";
     const PUBG_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfmgA-rHylRKm98cQA7yuEaIVKHZx0PfQjtllB3vgE6dqFrfg/viewform?usp=dialog";
@@ -564,7 +561,72 @@
     const EFOOTBALL_FORM_URL = "REPLACE_WITH_EFOOTBALL_FORM_LINK";
     const HOK_FORM_URL = "REPLACE_WITH_HOK_FORM_LINK";
 
-    // Activities (PS-1 to PS-6 & DP-1 to DP-6)
+    document.getElementById("mlbbFormLink").href = MLBB_FORM_URL;
+    document.getElementById("pubgFormLink").href = PUBG_FORM_URL;
+    document.getElementById("mcggFormLink").href = MAGIC_CHESS_FORM_URL;
+    document.getElementById("efootballFormLink").href = EFOOTBALL_FORM_URL;
+    document.getElementById("hokFormLink").href = HOK_FORM_URL;
+
+    function syncJoinedTeamsCount() {
+      const val = String(JOINED_TEAMS_COUNT);
+      const displayEl = document.getElementById("joinedTeamsCountDisplay");
+      const badgeEl = document.getElementById("submenuTeamsBadge");
+      const actBtnEl = document.getElementById("actSubBtnCount");
+      if (displayEl) displayEl.textContent = val;
+      if (badgeEl) badgeEl.textContent = val;
+      if (actBtnEl) actBtnEl.textContent = val;
+    }
+
+    // Executive Committee Data
+    const EC_MEMBERS = [
+      { role: "Patron", roleMm: "နာယက", name: "Name Here", photo: "patron.jpg", initials: "PT" },
+      { role: "President", roleMm: "ဥက္ကဋ္ဌ", name: "Name Here", photo: "president.jpg", initials: "PR" },
+      { role: "Vice President", roleMm: "ဒုတိယဥက္ကဋ္ဌ", name: "Name Here", photo: "vice-president.jpg", initials: "VP" },
+      { role: "Secretary", roleMm: "အတွင်းရေးမှူး", name: "Name Here", photo: "secretary.jpg", initials: "SC" },
+      { role: "Treasurer", roleMm: "ဘဏ္ဍာရေးမှူး", name: "Name Here", photo: "treasurer.jpg", initials: "TR" },
+      { role: "Event Coordinator", roleMm: "ပွဲစီစဉ်သူ", name: "Name Here", photo: "event-coordinator.jpg", initials: "EC" },
+      { role: "Graphic Designer", roleMm: "ဂရပ်ဖစ်ဒီဇိုင်းနာ", name: "Name Here", photo: "graphic-designer.jpg", initials: "GD" },
+      { role: "Club Captain", roleMm: "ကလပ်အားကစားမှူး", name: "Name Here", photo: "club-captain.jpg", initials: "CC" },
+      { role: "Arena Manager", roleMm: "အားကစားခန်းမမန်နေဂျာ", name: "Name Here", photo: "arena-manager.jpg", initials: "AM" }
+    ];
+
+    function renderEC() {
+      const grid = document.getElementById("ecGrid");
+      grid.innerHTML = EC_MEMBERS.map((m) => `
+        <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm flex items-center gap-4">
+          <div class="relative w-16 h-16 rounded-2xl overflow-hidden bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-lg shrink-0">
+            <img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden">${m.initials}</span>
+          </div>
+          <div class="min-w-0">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              ${currentLang === "en" ? m.role : m.roleMm}
+            </span>
+            <h3 class="mt-1.5 text-base font-black text-gray-900 truncate">${m.name}</h3>
+            <p class="text-xs text-gray-500">${m.role}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // SPA Tab Switching Logic
+    function showPage(pageName) {
+      document.querySelectorAll(".page-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `page-${pageName}`);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const target = btn.getAttribute("data-page");
+        const isMatch = target === pageName || (pageName === "joined-teams" && target === "activities");
+        btn.classList.toggle("active", isMatch);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-page]").forEach((el) => {
+      el.addEventListener("click", () => showPage(el.getAttribute("data-page")));
+    });
+
+    // Activities & Modal
     const ACTIVITY_ITEMS = [
       { label: "Activity-1", photo: "PS-1.jpg", desc: "WYU CAMPUS CLASH WINNER TEAM" },
       { label: "Activity-2", photo: "PS-2.jpg", desc: "WYU CAMPUS CLASH Playing In Canteen" },
@@ -574,73 +636,40 @@
       { label: "Activity-6", photo: "PS-6.jpg", desc: "DP-6" }
     ];
 
-    document.getElementById("wyuLogo").src = WYU_LOGO_URL;
-    document.getElementById("mlbbFormLink").href = MLBB_FORM_URL;
-    document.getElementById("pubgFormLink").href = PUBG_FORM_URL;
-    document.getElementById("mcggFormLink").href = MAGIC_CHESS_FORM_URL;
-    document.getElementById("efootballFormLink").href = EFOOTBALL_FORM_URL;
-    document.getElementById("hokFormLink").href = HOK_FORM_URL;
-
-    ACTIVITY_ITEMS.forEach((item, idx) => {
-      const imgEl = document.getElementById(`ps${idx + 1}`);
-      if (imgEl) {
-        imgEl.src = item.photo;
-        imgEl.alt = item.label;
-      }
-    });
-
-    // Modal Logic (Description shows only when clicking a photo card)
     const activityModal = document.getElementById("activityModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalImg = document.getElementById("modalImg");
     const modalBadge = document.getElementById("modalBadge");
     const modalDescText = document.getElementById("modalDescText");
 
-    function openActivityModal(index) {
-      const item = ACTIVITY_ITEMS[index];
-      if (!item) return;
-      modalImg.src = item.photo;
-      modalImg.alt = item.label;
-      modalBadge.textContent = item.label;
-      modalDescText.textContent = item.desc;
-      activityModal.classList.remove("hidden");
-      activityModal.classList.add("flex");
-      document.body.classList.add("overflow-hidden");
-    }
+    document.querySelectorAll(".activity-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const item = ACTIVITY_ITEMS[Number(card.getAttribute("data-activity-index"))];
+        if (!item) return;
+        modalImg.src = item.photo;
+        modalImg.alt = item.label;
+        modalBadge.textContent = item.label;
+        modalDescText.textContent = item.desc;
+        activityModal.classList.remove("hidden");
+        activityModal.classList.add("flex");
+      });
+    });
 
     function closeActivityModal() {
       activityModal.classList.add("hidden");
       activityModal.classList.remove("flex");
-      document.body.classList.remove("overflow-hidden");
     }
-
-    document.querySelectorAll(".activity-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        const idx = Number(card.getAttribute("data-activity-index"));
-        openActivityModal(idx);
-      });
-    });
-
     closeModalBtn.addEventListener("click", closeActivityModal);
+    activityModal.addEventListener("click", (e) => { if (e.target === activityModal) closeActivityModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeActivityModal(); });
 
-    activityModal.addEventListener("click", (e) => {
-      if (e.target === activityModal) closeActivityModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !activityModal.classList.contains("hidden")) {
-        closeActivityModal();
-      }
-    });
-
-    // Member Role Form Submission to Google Apps Script
+    // Member Role Form Submission
     const form = document.getElementById("memberRoleForm");
     const submitBtn = document.getElementById("submitBtn");
     const statusEl = document.getElementById("formStatus");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-
       const formData = new FormData(form);
       const payload = {
         name: formData.get("name")?.toString().trim() || "",
@@ -649,11 +678,9 @@
         role: formData.get("role")?.toString().trim() || "",
         experience: formData.get("experience")?.toString().trim() || ""
       };
-
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting...";
-      statusEl.classList.remove("hidden", "text-red-600", "text-emerald-700");
-      statusEl.classList.add("text-gray-600");
+      statusEl.className = "text-sm font-semibold text-center text-gray-600";
       statusEl.textContent = "ပေးပို့နေပါသည်...";
 
       try {
@@ -663,14 +690,11 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-
         form.reset();
-        statusEl.classList.remove("hidden", "text-gray-600", "text-red-600");
-        statusEl.classList.add("text-emerald-700");
+        statusEl.className = "text-sm font-semibold text-center text-emerald-700";
         statusEl.textContent = "လျှောက်လွှာလက်ခံရရှိပါပြီ! Google Sheet ထဲ မှတ်တမ်းတင်ပြီးပါပြီ။";
       } catch (err) {
-        statusEl.classList.remove("hidden", "text-gray-600", "text-emerald-700");
-        statusEl.classList.add("text-red-600");
+        statusEl.className = "text-sm font-semibold text-center text-red-600";
         statusEl.textContent = "ပေးပို့ရာတွင် အမှားအယွင်းရှိနေပါသည်။ ထပ်မံကြိုးစားကြည့်ပါ။";
       } finally {
         submitBtn.disabled = false;
@@ -678,18 +702,20 @@
       }
     });
 
-    // MM / ENG Toggle with Flag Highlight
+    // MM / ENG Toggle
     let currentLang = "my";
     const flagMM = document.getElementById("flagMM");
     const flagEN = document.getElementById("flagEN");
 
     const translations = {
       en: {
-        nav_about: "About Us",
+        nav_home: "Home",
+        nav_ec: "Executive Committee",
         nav_activities: "Activities",
+        sub_gallery: "Activity Gallery",
+        sub_joined_teams: "Joined Teams",
         nav_tournaments: "Tournaments",
         nav_recruit: "Recruitment",
-        nav_socials: "Socials",
         hero_title: "WYU E-Sports Association",
         hero_motto: "Unity, Strength, Respect",
         hero_desc: "Organizing campus esports tournaments and recruiting dedicated members.",
@@ -703,9 +729,17 @@
         val_strength_desc: "Competing at our best with strategy, skill, and discipline.",
         val_respect_title: "Respect",
         val_respect_desc: "Upholding mutual respect toward teammates, opponents, officials, and fans.",
+        ec_title: "Executive Committee",
+        ec_desc: "Executive members leading the WYU E-Sports Association.",
         act_title: "Activities",
         act_desc: "Click any photo to view its description.",
         view_detail: "View",
+        joined_page_title: "Joined Teams & Campus Recruitment",
+        joined_label: "TOTAL JOINED TEAMS",
+        teams_unit: "Teams",
+        joined_sentence: "Teams have joined WYU E-Sports Association across our events and activities so far.",
+        campus_need_title: "We Need More Members Across Our Campus!",
+        campus_need_desc: "West Yangon University students are warmly invited to step up and strengthen our team in tournament operations, Media/Design, casting, refereeing, and administration.",
         sec1_title: "Tournament Registration",
         sec1_desc: "Register for tournaments through the official Google Forms.",
         mlbb_desc: "MLBB registration form link will be added soon.",
@@ -724,11 +758,13 @@
         btn_submit: "Submit Application"
       },
       my: {
-        nav_about: "ကျွန်ုပ်တို့အကြောင်း",
+        nav_home: "ပင်မ",
+        nav_ec: "အမှုဆောင်အဖွဲ့",
         nav_activities: "လှုပ်ရှားမှုများ",
+        sub_gallery: "ပုံမှတ်တမ်းများ",
+        sub_joined_teams: "ပါဝင်ခဲ့သော အသင်းများ",
         nav_tournaments: "ပြိုင်ပွဲများ",
         nav_recruit: "မန်ဘာခေါ်ယူခြင်း",
-        nav_socials: "ဆက်သွယ်ရန်",
         hero_title: "WYU E-Sports Association",
         hero_motto: "Unity, Strength, Respect",
         hero_desc: "ကျောင်းတွင်း Esports ပြိုင်ပွဲများ ကျင်းပခြင်းနှင့် အသင်းသားသစ်များ ခေါ်ယူခြင်းများကို တရားဝင် ဆောင်ရွက်လျက်ရှိပါသည်။",
@@ -742,9 +778,17 @@
         val_strength_desc: "ဗျူဟာ၊ စွမ်းဆောင်ရည်နှင့် စည်းကမ်းကောင်းများဖြင့် ပြိုင်ပွဲများတွင် အကောင်းဆုံး ယှဉ်ပြိုင်ခြင်း။",
         val_respect_title: "Respect (လေးစားမှု)",
         val_respect_desc: "ပြိုင်ဘက်များ၊ ဒိုင်လူကြီးများ၊ ပရိသတ်များနှင့် အသင်းဖော်များအပေါ် အပြန်အလှန် လေးစားမှု ထားရှိခြင်း။",
+        ec_title: "အမှုဆောင်အဖွဲ့",
+        ec_desc: "WYU E-Sports Association ကို ဦးဆောင်တာဝန်ယူနေသော အမှုဆောင်အဖွဲ့ဝင်များ။",
         act_title: "လှုပ်ရှားမှုများ",
         act_desc: "ပုံကို နှိပ်လိုက်မှ အသေးစိတ် မှတ်တမ်း (Description) ပေါ်လာပါမည်။",
         view_detail: "ကြည့်ရန်",
+        joined_page_title: "ပါဝင်ခဲ့သော အသင်းများ",
+        joined_label: "TOTAL JOINED TEAMS",
+        teams_unit: "သင်း",
+        joined_sentence: "ကျွန်ုပ်တို့ WYU E-Sports Association ဆီသို့ ပြိုင်ပွဲ/လှုပ်ရှားမှုများတွင် ပါဝင် Join ခဲ့သော အသင်းပေါင်း ဖြစ်ပါသည်။",
+        campus_need_title: "ကျောင်းတော်အတွင်း မန်ဘာအင်အား လိုအပ်နေပါသည်",
+        campus_need_desc: "အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအနေဖြင့် ပြိုင်ပွဲများ၊ Media/Design၊ Caster၊ Referee နှင့် စီမံခန့်ခွဲမှု ကဏ္ဍများတွင် အင်တိုက်အားတိုက် ပါဝင်အားဖြည့်ပေးကြရန် ဖိတ်ခေါ်အပ်ပါသည်။",
         sec1_title: "ပြိုင်ပွဲ စာရင်းသွင်းရန်",
         sec1_desc: "သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။",
         mlbb_desc: "MLBB ပြိုင်ပွဲ ဖောင်လင့်ခ်ကို မကြာမီ ထည့်သွင်းပေးပါမည်။",
@@ -782,9 +826,12 @@
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
+      renderEC();
     });
 
     updateFlagState();
+    syncJoinedTeamsCount();
+    renderEC();
   </script>
 </body>
 </html>
