@@ -287,7 +287,7 @@
           </h1>
 
           <p class="text-zinc-300 text-base sm:text-lg leading-relaxed" data-i18n="home_desc">
-            အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအကြား အီလက်ထရောနစ်အားကစား (Esports) ကို စည်းကမ်းစနစ်တကျ ဖွံ့ဖြိုးလာစေရန်၊ ပြိုင်ပွဲများနှင့် Live ထုတ်လွှင့်မှုများမှတစ်ဆင့် စည်းလုံးညီညွတ်မှုနှင့် ကျွမ်းကျင်မှုများ မြှင့်တင်ပေးနေသော တက္ကသိုလ်ကျောင်းသားအဖွဲ့အစည်းတစ်ခု ဖြစ်ပါသည်။
+            အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအကြား အီလက်ထရောနစ်အားကစား (Esports) ကို စည်းကမ်းစနစ်တကျ ဖွံ့ဖြိုးလာစေရန်၊ ပြိုင်ပွဲများနှင့် Live ထုတ်လွှင့်မှုများမှတစ်ဆင့် စည်းလုံးညီညွတ်မှုနှင့် ကျွမ်းကျင်မှုများ မြှင့်တင်ပေးနေသော တက္ကသိုလ်ကျောင်းသားအသင်း ဖြစ်ပါသည်။
           </p>
 
           <div class="pt-3 flex flex-wrap gap-3">
@@ -403,7 +403,6 @@
               rel="noopener noreferrer"
               class="neon-btn inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl text-zinc-950 font-extrabold text-sm"
             >
-              <!-- Telegram Logo SVG -->
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.48 1.02-.73 3.98-1.73 6.64-2.88 7.97-3.44 3.8-1.58 4.59-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.4-.01.06.01.24 0 .37z" />
               </svg>
@@ -477,10 +476,7 @@
         </div>
       </div>
 
-      <!-- Game Filter Chips (Full Game Names) -->
       <div id="lineupGameFilters" class="flex flex-wrap gap-2"></div>
-
-      <!-- Separate Box Per Game -->
       <div id="lineupsContainer" class="grid md:grid-cols-2 gap-6"></div>
     </section>
 
@@ -489,7 +485,7 @@
       <div class="glass-card rounded-3xl p-6 sm:p-8">
         <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400" data-i18n="tour_kicker">TOURNAMENTS</span>
         <h2 class="text-2xl sm:text-3xl font-black text-white mt-1" data-i18n="tour_title">ပြိုင်ပွဲများ (၅ မျိုး)</h2>
-        <p class="text-sm text-zinc-400 mt-1" data-i18n="tour_desc">Active / Soon / Ended အခြေအနေအလိုက် ပြိုင်ပွဲများကို ကြည့်ရှုပြီး Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။</p>
+        <p class="text-sm text-zinc-400 mt-1" data-i18n="tour_desc">စာရင်းသွင်းရန် ခလုတ်နှိပ်လိုက်တာနဲ့ သက်ဆိုင်ရာ ဂိမ်း Google Form ထဲသို့ တိုက်ရိုက်သွားပါမည်။</p>
       </div>
 
       <div id="tournamentGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -627,134 +623,98 @@
     </div>
   </footer>
 
-  <!-- Tournament Registration Modal (Fallback when no Google Form URL is set) -->
-  <div id="regModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="glass-card rounded-3xl max-w-md w-full p-6 space-y-4 border border-emerald-400/35">
-      <div class="flex items-center justify-between">
-        <h3 id="regModalTitle" class="text-lg font-black text-white">ပြိုင်ပွဲ စာရင်းသွင်းရန်</h3>
-        <button type="button" id="closeRegModal" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
-      </div>
-
-      <div id="externalRegBanner" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-3 text-xs text-emerald-200 flex items-center justify-between gap-2">
-        <span data-i18n="ext_reg_hint">ပြင်ပ Registration Form ဖြင့် တိုက်ရိုက် ဖြည့်သွင်းလိုပါက:</span>
-        <a id="externalRegLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-400 text-zinc-950 font-extrabold shrink-0">Form ↗</a>
-      </div>
-
-      <form id="regForm" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="reg_game">ပြိုင်ပွဲဂိမ်း</label>
-          <input type="text" id="regGame" readonly class="w-full rounded-xl bg-emerald-950/40 border border-emerald-500/30 px-3 py-2 text-sm font-bold text-emerald-300" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="reg_team">အသင်းအမည် / ကစားသမားအမည် *</label>
-          <input type="text" id="regTeam" required class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-zinc-300 mb-1" data-i18n="reg_captain">ခေါင်းဆောင် / ဆက်သွယ်ရန် *</label>
-          <input type="text" id="regCaptain" required placeholder="@username / 09xxxxxxxxx" class="w-full rounded-xl bg-zinc-950/80 border border-zinc-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400" />
-        </div>
-        <div class="pt-2 flex items-center justify-end gap-2">
-          <button type="button" id="cancelRegModal" class="px-4 py-2 rounded-xl border border-zinc-700 text-xs font-bold text-zinc-300 hover:bg-zinc-800 cursor-pointer" data-i18n="btn_cancel">ပိတ်ရန်</button>
-          <button type="submit" class="neon-btn px-4 py-2 rounded-xl text-xs font-extrabold text-zinc-950 cursor-pointer" data-i18n="btn_confirm_reg">စာရင်းသွင်းမည်</button>
-        </div>
-        <p id="regFeedback" class="text-xs font-semibold text-emerald-400"></p>
-      </form>
-    </div>
-  </div>
-
   <script>
     // =========================================================================
-    // CENTRAL CONFIG & REPLACEMENTS (All Editable Links & Data in One Place)
+    // CENTRAL CONFIG & REPLACEMENTS
     // =========================================================================
 
-    // [A] Sponsor Admin Telegram Contact (Decoupled from Footer Club Telegram/TikTok)
-    const SPONSOR_TELEGRAM_HANDLE = "@Rex_dei"; // <-- REPLACE WITH Sponsor Admin Telegram Handle
-    const SPONSOR_TELEGRAM_LINK = "https://t.me/Rex_dei"; // <-- REPLACE WITH Sponsor Admin Telegram URL
+    // [A] Sponsor Admin Telegram Contact
+    const SPONSOR_TELEGRAM_HANDLE = "@Rex_dei"; // Replace sponsor telegram handle
+    const SPONSOR_TELEGRAM_LINK = "https://t.me/Rex_dei"; // Replace sponsor telegram link
 
-    // [B] Auto Google Sheet Endpoint & Form Links
-    const AUTO_SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqcQ9T6nk9ioUMAdn0U9v0kD0_jjfi3ewPtbiED2QRkHq-HhMPZespvJoOLeTubs1N/exec"; // <-- REPLACE WITH Auto Sheet Apps Script URL
-    const TOURNAMENT_REG_FORM_URL = ""; // <-- REPLACE WITH Default Tournament Google Form URL (optional fallback)
-    const RECRUITMENT_FORM_URL = ""; // <-- REPLACE WITH External Member Role Google Form URL (optional)
+    // [B] Auto Google Sheet Endpoint & Recruitment Form Link
+    const AUTO_SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqcQ9T6nk9ioUMAdn0U9v0kD0_jjfi3ewPtbiED2QRkHq-HhMPZespvJoOLeTubs1N/exec"; // Replace sheet script URL
+    const RECRUITMENT_FORM_URL = ""; // Replace recruitment form link
 
-    // [B-2] Game Google Form Links (MLBB, PUBG, EFB, HOK, MCGG)
-    const GAME_GOOGLE_FORMS = {
-      MLBB: "", // <-- REPLACE WITH MLBB Google Form URL
-      PUBG: "", // <-- REPLACE WITH PUBG Google Form URL
-      EFB: "",  // <-- REPLACE WITH EFB (eFootball) Google Form URL
-      HOK: "",  // <-- REPLACE WITH HOK (Honor of Kings) Google Form URL
-      MCGG: ""  // <-- REPLACE WITH MCGG (Magic Chess: Go Go) Google Form URL
+    // [B-2] Game Google Form Links (Direct Link Switch on Button Click)
+    const TOURNAMENT_GOOGLE_FORMS = {
+      MLBB: "", // Replace MLBB form
+      PUBG: "", // Replace PUBG form
+      EFB: "",  // Replace EFB form
+      HOK: "",  // Replace HOK form
+      MCGG: ""  // Replace MCGG form
     };
 
     // [C] Official Club Footer Links
     const SOCIAL_LINKS = {
-      telegram: "https://t.me/wyuesports", // <-- REPLACE WITH Official Club Telegram URL
-      tiktok: "https://www.tiktok.com/@wyuea2026" // <-- REPLACE WITH Official Club TikTok URL
+      telegram: "https://t.me/wyuesports", // Replace club telegram link
+      tiktok: "https://www.tiktok.com/@wyuea2026" // Replace club tiktok link
     };
 
     // [D] Executive Committee Roster (9 Roles)
     const EC_MEMBERS = [
       {
         role: { my: "နာယက", en: "Patron" },
-        name: "Pending", // <-- REPLACE WITH Patron Name (or keep "Pending")
+        name: "Pending", // Replace patron name
         sub: { my: "နာယက ရာထူး", en: "Patron Position" },
         initials: "PT",
-        photo: "patron.jpg" // <-- REPLACE WITH Patron Image Filename/URL
+        photo: "patron.jpg" // Replace patron photo
       },
       {
         role: { my: "ဥက္ကဋ္ဌ", en: "President" },
-        name: "Mya Thidar Aung", // <-- REPLACE WITH President Name
+        name: "Mya Thidar Aung", // Replace president name
         sub: { my: "အသင်းဦးဆောင်မှုနှင့် ညှိနှိုင်းရေး", en: "Leadership & Coordination" },
         initials: "PR",
-        photo: "president.jpg" // <-- REPLACE WITH President Image Filename/URL
+        photo: "president.jpg" // Replace president photo
       },
       {
         role: { my: "ဒုတိယဥက္ကဋ္ဌ", en: "Vice President" },
-        name: "Myat Min Thaw", // <-- REPLACE WITH Vice President Name
+        name: "Myat Min Thaw", // Replace vice president name
         sub: { my: "လုပ်ငန်းစီမံခန့်ခွဲမှုနှင့် ကြီးကြပ်ရေး", en: "Operations & Oversight" },
         initials: "VP",
-        photo: "vice-president.jpg" // <-- REPLACE WITH Vice President Image Filename/URL
+        photo: "vice-president.jpg" // Replace vice president photo
       },
       {
         role: { my: "အတွင်းရေးမှူး", en: "Secretary" },
-        name: "May Thara Phu", // <-- REPLACE WITH Secretary Name
+        name: "May Thara Phu", // Replace secretary name
         sub: { my: "မှတ်တမ်း၊ စာရွက်စာတမ်းနှင့် ဆက်သွယ်ရေး", en: "Records, Admin & Comms" },
         initials: "SC",
-        photo: "secretary.jpg" // <-- REPLACE WITH Secretary Image Filename/URL
+        photo: "secretary.jpg" // Replace secretary photo
       },
       {
         role: { my: "ဘဏ္ဍာရေးမှူး", en: "Treasurer" },
-        name: "Poe Theingi Kyaw", // <-- REPLACE WITH Treasurer Name
+        name: "Poe Theingi Kyaw", // Replace treasurer name
         sub: { my: "ဘဏ္ဍာငွေနှင့် ငွေစာရင်းထိန်းသိမ်းမှု", en: "Finance & Accounting" },
         initials: "TR",
-        photo: "treasurer.jpg" // <-- REPLACE WITH Treasurer Image Filename/URL
+        photo: "treasurer.jpg" // Replace treasurer photo
       },
       {
         role: { my: "ပွဲစီစဉ်သူ", en: "Event Coordinator" },
-        name: "Oak Soe Khant", // <-- REPLACE WITH Event Coordinator Name
+        name: "OG,KADE", // Replace event coordinator name
         sub: { my: "ပြိုင်ပွဲနှင့် ပွဲအစီအစဉ် စီစဉ်ရေး", en: "Events & Tournament Ops" },
         initials: "EC",
-        photo: "event-coordinator.jpg" // <-- REPLACE WITH Event Coordinator Image Filename/URL
+        photo: "event-coordinator.jpg" // Replace event coordinator photo
       },
       {
         role: { my: "ဂရပ်ဖစ်ဒီဇိုင်နာ", en: "Graphic Designer" },
-        name: "Pyae Phyoe Kyaw", // <-- REPLACE WITH Graphic Designer Name
+        name: "Pyae Phyoe Kyaw", // Replace graphic designer name
         sub: { my: "ပိုစတာ၊ Banner နှင့် Visual Design", en: "Posters, Banners & Visuals" },
         initials: "GD",
-        photo: "graphic-designer.jpg" // <-- REPLACE WITH Graphic Designer Image Filename/URL
+        photo: "graphic-designer.jpg" // Replace graphic designer photo
       },
       {
         role: { my: "ကလပ်အားကစားမှူး", en: "Club Captain" },
-        name: "Pending", // <-- REPLACE WITH Club Captain Name (or keep "Pending")
+        name: "Pending", // Replace club captain name
         sub: { my: "ကစားသမားနှင့် အသင်းလေ့ကျင့်ရေး", en: "Roster & Team Captaincy" },
         initials: "CC",
-        photo: "club-captain.jpg" // <-- REPLACE WITH Club Captain Image Filename/URL
+        photo: "club-captain.jpg" // Replace club captain photo
       },
       {
         role: { my: "အားကစားခန်းမမန်နေဂျာ", en: "Arena Manager" },
-        name: "Pending", // <-- REPLACE WITH Arena Manager Name (or keep "Pending")
+        name: "Pending", // Replace arena manager name
         sub: { my: "ပွဲနေရာနှင့် Server/Match Setup", en: "Match Setup & Venue Ops" },
         initials: "AM",
-        photo: "arena-manager.jpg" // <-- REPLACE WITH Arena Manager Image Filename/URL
+        photo: "arena-manager.jpg" // Replace arena manager photo
       }
     ];
 
@@ -763,78 +723,78 @@
       {
         id: "live-tiktok",
         platform: "TikTok Live",
-        status: "offline", // <-- REPLACE WITH "live" or "offline"
+        status: "offline", // Replace live status ("live" or "offline")
         title: { my: "TikTok Official Broadcast", en: "TikTok Official Broadcast" },
         desc: { my: "ပြိုင်ပွဲ Highlights၊ Clip များနှင့် Live Stream အစီအစဉ်များ", en: "Match highlights, short clips, and live stream sessions on TikTok" },
-        url: "https://www.tiktok.com/@wyuea2026" // <-- REPLACE WITH TikTok Live/Channel URL
+        url: "https://www.tiktok.com/@wyuea2026" // Replace TikTok URL
       },
       {
         id: "live-telegram",
         platform: "Telegram Live",
-        status: "offline", // <-- REPLACE WITH "live" or "offline"
+        status: "offline", // Replace live status ("live" or "offline")
         title: { my: "Telegram Community Stream", en: "Telegram Community Stream" },
         desc: { my: "အသင်းဝင်များနှင့် ပရိသတ်များအတွက် တိုက်ရိုက် Live Room / Stream", en: "Direct live stream and voice/video room updates on Telegram" },
-        url: "https://t.me/wyuesports" // <-- REPLACE WITH Telegram Live/Channel URL
+        url: "https://t.me/wyuesports" // Replace Telegram URL
       },
       {
         id: "live-youtube",
         platform: "YouTube Live",
-        status: "offline", // <-- REPLACE WITH "live" or "offline"
+        status: "offline", // Replace live status ("live" or "offline")
         title: { my: "YouTube Tournament Stream", en: "YouTube Tournament Stream" },
         desc: { my: "ပြိုင်ပွဲအပြည့်အစုံ Cast နှင့် Broadcast ထုတ်လွှင့်မှုများ", en: "Full match casts and tournament stream broadcasts on YouTube" },
-        url: "https://www.youtube.com/@wyuesports" // <-- REPLACE WITH YouTube Live/Channel URL
+        url: "https://www.youtube.com/@wyuesports" // Replace YouTube URL
       },
       {
         id: "live-facebook",
         platform: "Facebook Live",
-        status: "offline", // <-- REPLACE WITH "live" or "offline"
+        status: "offline", // Replace live status ("live" or "offline")
         title: { my: "Facebook Page Live", en: "Facebook Page Live" },
         desc: { my: "ကျောင်းတွင်း/အွန်လိုင်း ပွဲကြေညာချက်များနှင့် Live Coverage", en: "Campus tournament coverage and community live broadcasts" },
-        url: "https://facebook.com" // <-- REPLACE WITH Facebook Page/Live URL
+        url: "https://facebook.com" // Replace Facebook URL
       }
     ];
 
-    // [F] Tournaments (status: "active" | "soon" | "ended", googleFormKey: "MLBB" | "PUBG" | "EFB" | "HOK" | "MCGG")
+    // [F] Tournaments (status: "active" | "soon" | "ended", formKey: "MLBB" | "PUBG" | "EFB" | "HOK" | "MCGG")
     const TOURNAMENTS = [
       {
         game: "Mobile Legends: Bang Bang",
-        googleFormKey: "MLBB",
-        status: "active", // <-- REPLACE WITH "active" | "soon" | "ended"
+        formKey: "MLBB", // Replace MLBB form
+        status: "active",
         format: { my: "5v5 Team", en: "5v5 Team" },
         desc: { my: "Draft Pick စနစ်ဖြင့် ယှဉ်ပြိုင်မည့် 5v5 MLBB ပြိုင်ပွဲ။", en: "5v5 competitive matches played under draft pick rules." },
-        regFormUrl: "" // <-- REPLACE WITH MLBB Google Form URL (optional override)
+        formUrl: "" // Replace MLBB form
       },
       {
         game: "PUBG Mobile",
-        googleFormKey: "PUBG",
-        status: "soon", // <-- REPLACE WITH "active" | "soon" | "ended"
+        formKey: "PUBG", // Replace PUBG form
+        status: "soon",
         format: { my: "Squad (4 + 1 Sub)", en: "Squad (4 + 1 Sub)" },
         desc: { my: "Points / Bracket စနစ်ဖြင့် ယှဉ်ပြိုင်မည့် PUBG Mobile ပြိုင်ပွဲ။", en: "Competitive squad tournament with points or bracket format." },
-        regFormUrl: "" // <-- REPLACE WITH PUBG Google Form URL (optional override)
+        formUrl: "" // Replace PUBG form
       },
       {
         game: "eFootball",
-        googleFormKey: "EFB",
-        status: "ended", // <-- REPLACE WITH "active" | "soon" | "ended"
+        formKey: "EFB", // Replace EFB form
+        status: "ended",
         format: { my: "1v1 / Team", en: "1v1 / Team" },
         desc: { my: "ပြီးဆုံးခဲ့သော eFootball ပြိုင်ပွဲမှတ်တမ်းနှင့် ယှဉ်ပြိုင်မှုပုံစံ။", en: "1v1 or team football esports competition archive." },
-        regFormUrl: "" // <-- REPLACE WITH EFB Google Form URL (optional override)
+        formUrl: "" // Replace EFB form
       },
       {
         game: "Honor of Kings",
-        googleFormKey: "HOK",
-        status: "soon", // <-- REPLACE WITH "active" | "soon" | "ended"
+        formKey: "HOK", // Replace HOK form
+        status: "soon",
         format: { my: "5v5 Team", en: "5v5 Team" },
         desc: { my: "ကျောင်းသား/အသင်းများ ပါဝင်ယှဉ်ပြိုင်နိုင်မည့် Honor of Kings ပြိုင်ပွဲ။", en: "5v5 team tournament open to eligible student rosters." },
-        regFormUrl: "" // <-- REPLACE WITH HOK Google Form URL (optional override)
+        formUrl: "" // Replace HOK form
       },
       {
         game: "Magic Chess: Go Go",
-        googleFormKey: "MCGG",
-        status: "soon", // <-- REPLACE WITH "active" | "soon" | "ended"
+        formKey: "MCGG", // Replace MCGG form
+        status: "soon",
         format: { my: "Lobby / Solo", en: "Lobby / Solo" },
         desc: { my: "ဗျူဟာမြောက် Lobby ယှဉ်ပြိုင်မှုပုံစံ Magic Chess: Go Go ပြိုင်ပွဲ။", en: "Strategic lobby competition for Magic Chess: Go Go players." },
-        regFormUrl: "" // <-- REPLACE WITH MCGG Google Form URL (optional override)
+        formUrl: "" // Replace MCGG form
       }
     ];
 
@@ -849,7 +809,7 @@
         },
         statusBadge: null,
         teams: [
-          "Soon" // <-- REPLACE WITH eFootball Representative Player Name
+          "Soon" // Replace eFootball lineup name
         ]
       },
       {
@@ -861,7 +821,7 @@
         },
         statusBadge: null,
         teams: [
-          "Soon" // <-- REPLACE WITH Magic Chess: Go Go Representative Player Name
+          "Soon" // Replace Magic Chess: Go Go lineup name
         ]
       },
       {
@@ -873,13 +833,13 @@
         },
         statusBadge: null,
         teams: [
-          "Soon", // <-- REPLACE WITH MLBB Player 1 Name
-          "Soon", // <-- REPLACE WITH MLBB Player 2 Name
-          "Soon", // <-- REPLACE WITH MLBB Player 3 Name
-          "Soon", // <-- REPLACE WITH MLBB Player 4 Name
-          "Soon", // <-- REPLACE WITH MLBB Player 5 Name
-          "Soon", // <-- REPLACE WITH MLBB Player 6 Name
-          "Soon"  // <-- REPLACE WITH MLBB Player 7 Name
+          "Soon", // Replace MLBB lineup name 1
+          "Soon", // Replace MLBB lineup name 2
+          "Soon", // Replace MLBB lineup name 3
+          "Soon", // Replace MLBB lineup name 4
+          "Soon", // Replace MLBB lineup name 5
+          "Soon", // Replace MLBB lineup name 6
+          "Soon"  // Replace MLBB lineup name 7
         ]
       },
       {
@@ -891,12 +851,12 @@
         },
         statusBadge: null,
         teams: [
-          "Soon", // <-- REPLACE WITH PUBG Mobile Player 1 Name
-          "Soon", // <-- REPLACE WITH PUBG Mobile Player 2 Name
-          "Soon", // <-- REPLACE WITH PUBG Mobile Player 3 Name
-          "Soon", // <-- REPLACE WITH PUBG Mobile Player 4 Name
-          "Soon", // <-- REPLACE WITH PUBG Mobile Player 5 Name
-          "Soon"  // <-- REPLACE WITH PUBG Mobile Player 6 Name
+          "Soon", // Replace PUBG Mobile lineup name 1
+          "Soon", // Replace PUBG Mobile lineup name 2
+          "Soon", // Replace PUBG Mobile lineup name 3
+          "Soon", // Replace PUBG Mobile lineup name 4
+          "Soon", // Replace PUBG Mobile lineup name 5
+          "Soon"  // Replace PUBG Mobile lineup name 6
         ]
       },
       {
@@ -906,8 +866,8 @@
           my: "Honor of Kings — ပါဝင်ခဲ့သော အသင်းများ",
           en: "Honor of Kings — Representative Line Up"
         },
-        statusBadge: "soon", // <-- REPLACE WITH null or "soon"
-        teams: [] // <-- REPLACE WITH Honor of Kings Lineup Names when ready
+        statusBadge: "soon",
+        teams: [] // Replace Honor of Kings lineup names
       }
     ];
 
@@ -954,7 +914,7 @@
       { q: { my: "၃၀။ ဖွဲ့စည်းပုံစည်းမျဉ်း ပြင်ဆင်ဖြည့်စွက်ချက်များ", en: "30. Amendments to Club Rules" }, a: { my: "မန်ဘာစည်းမျဉ်းနှင့် ဖွဲ့စည်းပုံစည်းမျဉ်း ပြင်ဆင်ချက်များကို သတ်မှတ်ထားသော လုပ်ထုံးလုပ်နည်းနှင့်အညီ တရားဝင် ကြေညာအတည်ပြုပါမည်။", en: "Amendments to club rules and the constitution take effect upon formal adoption and announcement." } }
     ];
 
-    // [J] General FAQ (40 Questions — Includes Gaming Lounge, Lineups, Tournaments, Live, Sponsor, etc.)
+    // [J] General FAQ (40 Questions — Player/Student-Focused)
     const GENERAL_FAQ = [
       { q: { my: "၁။ WYU E-Sports Association မှာ သီးသန့် Gaming Lounge ဒါမှမဟုတ် ရုံးခန်း ရှိပါသလား?", en: "1. Does WYU E-Sports Association have a dedicated Gaming Lounge or physical office?" }, a: { my: "လက်ရှိတွင် အသင်းအနေဖြင့် သီးသန့် ရုပ်ပိုင်းဆိုင်ရာ Gaming Lounge သို့မဟုတ် ရုံးခန်း မရှိသေးပါ။ အစည်းအဝေးများ၊ ပြိုင်ပွဲညှိနှိုင်းမှုများနှင့် လှုပ်ရှားမှုအများစုကို အွန်လိုင်းချန်နယ်များနှင့် လိုအပ်သည့် စီစဉ်ထားသော နေရာများမှတစ်ဆင့် စနစ်တကျ ဆောင်ရွက်လျက်ရှိပါသည်။ နောင်တစ်ချိန် သီးသန့်နေရာ/Lounge စီစဉ်နိုင်သည့် အခြေအနေရှိပါက တရားဝင် ထပ်မံကြေညာပေးသွားပါမည်။", en: "Currently, the association does not have a dedicated physical Gaming Lounge or office. Most coordination, meetings, and activities are carried out through online channels and arranged venues as needed, and any future lounge or space updates will be officially announced." } },
       { q: { my: "၂။ WYU E-Sports Association ဆိုတာ ဘယ်တက္ကသိုလ်က အသင်းလဲ။", en: "2. Which university is WYU E-Sports Association from?" }, a: { my: "အနောက်ရန်ကုန်တက္ကသိုလ် (West Yangon University) မှ ကျောင်းသား/ကျောင်းသူများဖြင့် ဖွဲ့စည်းထားသော ကျောင်းသားအသင်း ဖြစ်ပါသည်။", en: "It is a student esports organization at West Yangon University." } },
@@ -970,7 +930,7 @@
       { q: { my: "၁၂။ ပြိုင်ပွဲ Status မှာ Active ဆိုတာ ဘာကို ဆိုလိုလဲ။", en: "12. What does Active mean in tournament status?" }, a: { my: "လက်ရှိ ဖွင့်လှစ်ထားပြီး လှုပ်ရှားနေသော / စာရင်းသွင်းနိုင်သော ပြိုင်ပွဲအခြေအနေကို ဆိုလိုပါသည်။", en: "It means the tournament is currently active or open." } },
       { q: { my: "၁၃။ ပြိုင်ပွဲ Status မှာ Soon ဆိုတာ ဘာကို ဆိုလိုလဲ။", en: "13. What does Soon mean in tournament status?" }, a: { my: "မကြာမီ စတင်/ကြေညာတော့မည့် ပြိုင်ပွဲအခြေအနေကို ဆိုလိုပါသည်။", en: "It means the tournament is upcoming and will launch soon." } },
       { q: { my: "၁၄။ ပြိုင်ပွဲ Status မှာ Ended ဆိုတာ ဘာကို ဆိုလိုလဲ။", en: "14. What does Ended mean in tournament status?" }, a: { my: "ပြီးဆုံးသွားပြီ ဖြစ်သော ပြိုင်ပွဲမှတ်တမ်းကို ဆိုလိုပါသည်။", en: "It indicates a tournament that has already concluded." } },
-      { q: { my: "၁၅။ ပြိုင်ပွဲစာရင်းသွင်းဖို့ ဘယ်လို လုပ်ရမလဲ။", en: "15. How do I register for a tournament?" }, a: { my: "ပြိုင်ပွဲများ စာမျက်နှာရှိ ဂိမ်းကတ်မှ “စာရင်းသွင်းရန်” ခလုတ်ကို နှိပ်ပြီး သက်ဆိုင်ရာ ဂိမ်း Google Form သို့ တိုက်ရိုက်သွားရောက် ဖြည့်သွင်းနိုင်ပါသည်။", en: "Click “Register” on a game card on the Tournaments page to go directly to that game's Google Form." } },
+      { q: { my: "၁၅။ ပြိုင်ပွဲစာရင်းသွင်းဖို့ ဘယ်လို လုပ်ရမလဲ။", en: "15. How do I register for a tournament?" }, a: { my: "ပြိုင်ပွဲများ စာမျက်နှာရှိ ဂိမ်းကတ်မှ “စာရင်းသွင်းရန်” ခလုတ်ကို နှိပ်လိုက်တာနဲ့ သက်ဆိုင်ရာ ဂိမ်း Google Form link ဆီ တိုက်ရိုက်သွားပါမည်။", en: "Clicking “Register” on a tournament card navigates directly to that game's Google Form link." } },
       { q: { my: "၁၆။ ပါဝင်ခဲ့သော အသင်းများ 40+ မှာ ဘယ်နှခု ရှိလဲ။", en: "16. How many representative lineups are featured?" }, a: { my: "စုစုပေါင်း 40+ အဖြစ် ဖော်ပြထားပြီး ဂိမ်းအလိုက် Box သီးသန့်စီ ခွဲပြထားပါသည်။", en: "It is highlighted as 40+ across dedicated game boxes." } },
       { q: { my: "၁၇။ eFootball ကိုယ်စားပြု Line Up မှာ ဘယ်နှယောက် ပါလဲ။", en: "17. How many players are in the eFootball representative lineup?" }, a: { my: "eFootball ကိုယ်စားပြု Line Up တွင် ၁ ဦး ပါဝင်ပါသည်။", en: "The eFootball representative lineup lists 1 player." } },
       { q: { my: "၁၈။ Magic Chess: Go Go ကိုယ်စားပြု Line Up မှာ ဘယ်နှယောက် ပါလဲ။", en: "18. How many players are in the Magic Chess: Go Go representative lineup?" }, a: { my: "Magic Chess: Go Go ကိုယ်စားပြု Line Up တွင် ၁ ဦး ပါဝင်ပါသည်။", en: "The Magic Chess: Go Go representative lineup lists 1 player." } },
@@ -984,11 +944,11 @@
       { q: { my: "၂၆။ စပွန်ဆာ Contact နဲ့ Footer က Telegram/TikTok Link တွေ မတူဘူးလား။", en: "26. Are sponsor contact and footer social links separate?" }, a: { my: "ဟုတ်ကဲ့၊ စပွန်ဆာ ဆက်သွယ်ရန် @Rex_dei ကို သီးခြား config ဖြင့် ခွဲထားပြီး Footer တွင် အသင်း၏ Telegram နှင့် TikTok link များကို ထားရှိပါသည်။", en: "Yes, the sponsor Telegram contact (@Rex_dei) is separate from the club's footer Telegram and TikTok links." } },
       { q: { my: "၂၇။ Sponsor / Partner ဖြစ်ရင် ဘယ်လို အကျိုးကျေးဇူး/ဖော်ပြမှု ရရှိနိုင်လဲ။", en: "27. What visibility can sponsors or partners receive?" }, a: { my: "ပြိုင်ပွဲကြေညာချက်များ၊ ပိုစတာ၊ Banner နှင့် Live Broadcast အစီအစဉ်များတွင် Brand Logo နှင့် သင့်လျော်သော ဖော်ပြမှုများ ရရှိနိုင်ပါသည်။", en: "Brand logos and visibility can be featured across event announcements, posters, banners, and live broadcasts." } },
       { q: { my: "၂၈။ Website ဘာသာစကားကို မြန်မာနဲ့ အင်္ဂလိပ် ပြောင်းလို့ရလား။", en: "28. Can I switch the website between Burmese and English?" }, a: { my: "ဟုတ်ကဲ့၊ Header ညာဘက်အပေါ်ရှိ ENG / မြန်မာ ခလုတ်ကို နှိပ်ပြီး နှစ်ဘာသာ ပြောင်းလဲကြည့်ရှုနိုင်ပါသည်။", en: "Yes, use the language toggle button in the top-right header to switch between Burmese and English." } },
-      { q: { my: "၂၉။ ဝက်ဘ်ဆိုဒ်ထဲက အချက်အလက်တွေကို ဘယ်နေရာမှာ အလွယ်တကူ ပြင်လို့ရလဲ။", en: "29. Where can site links, lineups, and statuses be edited easily?" }, a: { my: "Script ထဲက CENTRAL CONFIG & REPLACEMENTS block ထဲတွင် `// <-- REPLACE WITH` comment များဖြင့် တစ်နေရာတည်း စုစည်းထားပါသည်။", en: "All editable links, statuses, rosters, and lineups are grouped in CENTRAL CONFIG & REPLACEMENTS with // <-- REPLACE WITH comments." } },
-      { q: { my: "၃၀။ အသင်းသစ် Lineup နာမည်တွေကို ဘယ်မှာ အစားထိုးရမလဲ။", en: "30. Where do I replace placeholder lineup names?" }, a: { my: "CENTRAL CONFIG ထဲက REPRESENTATIVE_LINEUPS array ထဲရှိ သက်ဆိုင်ရာ ဂိမ်း box ထဲတွင် အစားထိုးနိုင်ပါသည်။", en: "Replace them inside the corresponding game entry in the REPRESENTATIVE_LINEUPS array." } },
-      { q: { my: "၃၁။ EC Member ပုံတွေကို ဘယ်လို ထည့်ရမလဲ။", en: "31. How do I add EC member photos?" }, a: { my: "EC_MEMBERS array ထဲက `photo` field တွင် ပုံဖိုင်နာမည် သို့မဟုတ် URL ထည့်ပေးနိုင်ပြီး ပုံမရှိသေးပါက initials fallback ပေါ်ပါမည်။", en: "Set each member's `photo` filename or URL in EC_MEMBERS; initials show automatically if an image is unavailable." } },
-      { q: { my: "၃၂။ ပြိုင်ပွဲ Reg Form ကို Google Form Link ဖြင့် ချိတ်လို့ရလား။", en: "32. Can tournament registration use a Google Form link?" }, a: { my: "ရပါတယ်၊ GAME_GOOGLE_FORMS ထဲက MLBB, PUBG, EFB, HOK, MCGG နေရာတွေမှာ Google Form Link ထည့်ပေးထားရင် ခလုတ်နှိပ်တာနဲ့ တန်းသွားပါမယ်။", en: "Yes, setting Google Form URLs under GAME_GOOGLE_FORMS (MLBB, PUBG, EFB, HOK, MCGG) opens the form directly on click." } },
-      { q: { my: "၃၃။ မန်ဘာ Role လျှောက်လွှာကို ပြင်ပ Form Link ထပ်ထည့်လို့ရလား။", en: "33. Can I also add an external form link on the recruitment page?" }, a: { my: "ရပါတယ်၊ RECRUITMENT_FORM_URL တွင် link ထည့်ပေးပါက External Form ခလုတ် ပေါ်လာပါမည်။", en: "Yes, setting RECRUITMENT_FORM_URL displays an External Form button alongside the built-in form." } },
+      { q: { my: "၂၉။ ပြိုင်ပွဲပွဲစဉ် အချိန်ဇယား (Match Schedule) တွေကို ဘယ်လို အသိပေးမလဲ။", en: "29. How are match schedules announced?" }, a: { my: "ပြိုင်ပွဲအချိန်ဇယားများ၊ Check-in အချိန်နှင့် Bracket/Group အသေးစိတ်များကို သက်ဆိုင်ရာ ပြိုင်ပွဲကြေညာချက်များနှင့် တရားဝင် Telegram / TikTok ချန်နယ်များမှတစ်ဆင့် ကြိုတင်အသိပေး ကြေညာပါမည်။", en: "Match schedules, check-in times, and bracket/group details are announced in advance through official tournament notices and Telegram/TikTok channels." } },
+      { q: { my: "၃၀။ 5v5 ဒါမှမဟုတ် Squad ပြိုင်ပွဲတွေမှာ အရန်ကစားသမား (Substitute) ထည့်လို့ ရလား။", en: "30. Can we include substitute players in 5v5 or Squad tournaments?" }, a: { my: "ပြိုင်ပွဲအလိုက် သတ်မှတ်ထားသော Rulebook နှင့် Roster စည်းမျဉ်းအတိုင်း ခွင့်ပြုထားသော အရန်ကစားသမား (Sub) များကို စာရင်းသွင်းချိန်တွင် သတ်မှတ်ထည့်သွင်းနိုင်ပါသည်။", en: "Substitute players allowed under each tournament's rulebook and roster limits can be registered during the registration window." } },
+      { q: { my: "၃၁။ ပွဲပြီးသွားရင် ရလဒ် (Score / Screenshot) ကို ဘယ်သူ့ဆီ ပို့ရမလဲ။", en: "31. Who do we send match results (Score / Screenshot) to after a game?" }, a: { my: "ပွဲပြီးဆုံးသည်နှင့် သက်ဆိုင်ရာ Match Referee / Admin ထံ အသင်းအမည်၊ ပွဲစဉ်အမှတ်၊ ရလဒ်နှင့် ရှင်းလင်းသော Screenshot များကို သတ်မှတ်အချိန်အတွင်း တင်ပြပေးရပါမည်။", en: "Submit team names, match ID, score, and clear screenshots to the assigned Referee/Admin within the specified time after the match." } },
+      { q: { my: "၃၂။ စာရင်းသွင်းပြီးမှ အသင်းနာမည် ဒါမှမဟုတ် Roster ပြောင်းလို့ ရလား။", en: "32. Can we change our team name or roster after registering?" }, a: { my: "စာရင်းပိတ်ချိန် (Registration Deadline) မတိုင်မီ သို့မဟုတ် ပြိုင်ပွဲစည်းမျဉ်း ခွင့်ပြုသည့် အချိန်အတွင်း သက်ဆိုင်ရာ Admin / Referee ထံ ကြိုတင်ညှိနှိုင်းတင်ပြ၍ ပြောင်းလဲခွင့်ရှိမရှိ စိစစ်နိုင်ပါသည်။", en: "Before the registration deadline or within allowed rulebook windows, you may request changes through an Admin/Referee subject to tournament rules." } },
+      { q: { my: "၃၃။ ပြိုင်ပွဲပြီးရင် ဆုကြေး သို့မဟုတ် ပါဝင်မှု အသိအမှတ်ပြုလက်မှတ် ဘယ်လို ရရှိနိုင်မလဲ။", en: "33. How are prize pools or certificates received after a tournament?" }, a: { my: "ပြိုင်ပွဲအလိုက် သတ်မှတ်ထားသော ဆုကြေး (Prize Pool) သို့မဟုတ် အသိအမှတ်ပြုလက်မှတ်များကို ပြိုင်ပွဲအပြီး စိစစ်အတည်ပြုမှုများ ဆောင်ရွက်ပြီးနောက် သက်ဆိုင်ရာ အနိုင်ရ/ပါဝင်သည့် အသင်းများထံ ဆက်သွယ်ပေးအပ်သွားပါမည်။", en: "Prize pools or participation/winner certificates are distributed after post-match verification according to each tournament's terms." } },
       { q: { my: "၃၄။ Cheat သို့မဟုတ် စည်းကမ်းဖောက်ဖျက်မှု တွေ့ရင် ဘယ်လို တိုင်ကြားနိုင်လဲ။", en: "34. How can cheating or rule violations be reported?" }, a: { my: "ပြိုင်ပွဲ Referee / Admin သို့မဟုတ် EC အဖွဲ့ဝင်များထံ သက်သေအထောက်အထားများဖြင့် တိုက်ရိုက် တင်ပြတိုင်ကြားနိုင်ပါသည်။", en: "Report directly to match referees/admins or EC members with supporting evidence." } },
       { q: { my: "၃၅။ ပြိုင်ပွဲအတွင်း Internet ပြတ်တောက်မှု ဖြစ်ရင် ဘယ်လို လုပ်ရမလဲ။", en: "35. What happens if a connection drops during a match?" }, a: { my: "ပြိုင်ပွဲအလိုက် သတ်မှတ်ထားသော Rulebook နှင့် Admin/Referee ဆုံးဖြတ်ချက်အတိုင်း ဆောင်ရွက်ပါမည်။", en: "It is handled according to the specific tournament's rulebook and admin/referee ruling." } },
       { q: { my: "၃၆။ လေ့ကျင့်မှု/Scrim တွေကို ပုံမှန် လုပ်ဖြစ်လား။", en: "36. Are practices or scrims held regularly?" }, a: { my: "ပြိုင်ပွဲကာလများနှင့် အသင်းလိုအပ်ချက်အလိုက် သက်ဆိုင်ရာ ဂိမ်း/Line Up အလိုက် ညှိနှိုင်းစီစဉ်ပါသည်။", en: "Practice and scrim sessions are scheduled as needed for upcoming events and lineups." } },
@@ -1025,7 +985,7 @@
         about_kicker: "ABOUT US",
         about_title: "ကျွန်ုပ်တို့၏ အကြောင်း",
         about_faq_link: "မေးခွန်းများ (FAQ 40) ကြည့်ရန် →",
-        about_p1: "WYU E-Sports Association သည် အနောက်ရန်ကုန်တက္ကသိုလ် (West Yangon University) ကျောင်းသား/ကျောင်းသူများအကြား အီလက်ထရောနစ်အားကစား (Esports) ကို စည်းကမ်းစနစ်တကျနှင့် အပြုသဘောဆောင်စွာ ဖွံ့ဖြိုးတိုးတက်စေရန် ဖွဲ့စည်းထားသော ကျောင်းသားအဖွဲ့အစည်းတစ်ခု ဖြစ်ပါသည်။",
+        about_p1: "WYU E-Sports Association သည် အနောက်ရန်ကုန်တက္ကသိုလ် (West Yangon University) ကျောင်းသား/ကျောင်းသူများအကြား အီလက်ထရောနစ်အားကစား (Esports) ကို စည်းကမ်းစနစ်တကျနှင့် အပြုသဘောဆောင်စွာ ဖွံ့ဖြိုးတိုးတက်စေရန် ဖွဲ့စည်းထားသော ကျောင်းသားအသင်း ဖြစ်ပါသည်။",
         about_p2: "ကျွန်ုပ်တို့သည် Unity (စည်းလုံးညီညွတ်မှု)၊ Strength (အင်အားနှင့် စွမ်းဆောင်ရည်) နှင့် Respect (လေးစားမှု) ဟူသော အခြေခံတန်ဖိုးများဖြင့် ပြိုင်ပွဲများ ကျင်းပခြင်း၊ Live ထုတ်လွှင့်ခြင်းနှင့် ကျောင်းသားလူငယ်များ၏ အသင်းအဖွဲ့လုပ်ဆောင်မှု၊ ဦးဆောင်မှုနှင့် နည်းပညာပိုင်းဆိုင်ရာ စွမ်းရည်များကို မြှင့်တင်ပေးလျက်ရှိပါသည်။ လက်ရှိတွင် အွန်လိုင်းချန်နယ်များနှင့် လိုအပ်သည့် စီစဉ်မှုများမှတစ်ဆင့် လှုပ်ရှားမှုများကို စနစ်တကျ ညှိနှိုင်းဆောင်ရွက်လျက်ရှိပြီး ပညာရေးကို ဦးစားပေးသည့် စည်းကမ်းကောင်းသော Esports အသိုင်းအဝိုင်းတစ်ခုအဖြစ် ရပ်တည်လျက်ရှိပါသည်။",
         val1_title: "Unity (စည်းလုံးညီညွတ်မှု)",
         val1_desc: "ကျောင်းသား/ကျောင်းသူများနှင့် အသင်းများအကြား ရင်းနှီးပူးပေါင်းမှုနှင့် စည်းလုံးညီညွတ်သော Esports အသိုင်းအဝိုင်း တည်ဆောက်ခြင်း။",
@@ -1060,7 +1020,7 @@
         btn_back_live: "← ကျွန်ုပ်တို့၏ Live သို့ ပြန်သွားရန်",
         tour_kicker: "TOURNAMENTS",
         tour_title: "ပြိုင်ပွဲများ (၅ မျိုး)",
-        tour_desc: "Active / Soon / Ended အခြေအနေအလိုက် ပြိုင်ပွဲများကို ကြည့်ရှုပြီး Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။",
+        tour_desc: "စာရင်းသွင်းရန် ခလုတ်နှိပ်လိုက်တာနဲ့ သက်ဆိုင်ရာ ဂိမ်း Google Form ထဲသို့ တိုက်ရိုက်သွားပါမည်။",
         rec_kicker: "RECRUITMENT",
         rec_title: "မန်ဘာ Role လျှောက်ရန်",
         rec_desc: "လျှောက်လွှာတင်ပြီးသည်နှင့် Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းရောက်ရှိပါမည်။",
@@ -1082,12 +1042,6 @@
         faq_title: "မကြာခဏ မေးလေ့ရှိသော မေးခွန်းများ (FAQ ၄၀)",
         faq_desc: "Gaming Lounge၊ ပါဝင်ခဲ့သော အသင်းများ 40+၊ ပြိုင်ပွဲများ၊ Live ထုတ်လွှင့်မှုများနှင့် အထွေထွေ မေးခွန်း ၄၀ ခု။",
         footer_sub: "West Yangon University • Unity • Strength • Respect",
-        reg_game: "ပြိုင်ပွဲဂိမ်း",
-        reg_team: "အသင်းအမည် / ကစားသမားအမည် *",
-        reg_captain: "ခေါင်းဆောင် / ဆက်သွယ်ရန် *",
-        ext_reg_hint: "ပြင်ပ Registration Form ဖြင့် တိုက်ရိုက် ဖြည့်သွင်းလိုပါက:",
-        btn_cancel: "ပိတ်ရန်",
-        btn_confirm_reg: "စာရင်းသွင်းမည်",
         btn_register: "စာရင်းသွင်းရန်",
         btn_open_channel: "Channel ဖွင့်ရန် ↗",
         live_now: "LIVE",
@@ -1156,7 +1110,7 @@
         btn_back_live: "← Back to Our Live",
         tour_kicker: "TOURNAMENTS",
         tour_title: "Tournaments (5 Titles)",
-        tour_desc: "Check Active, Soon, and Ended tournament statuses and register via Google Form.",
+        tour_desc: "Clicking Register switches directly to each game's Google Form link.",
         rec_kicker: "RECRUITMENT",
         rec_title: "Apply for a Role",
         rec_desc: "Applications are automatically sent to the connected Google Sheet upon submission.",
@@ -1178,12 +1132,6 @@
         faq_title: "Frequently Asked Questions (FAQ 40)",
         faq_desc: "40 questions covering Gaming Lounge, representative lineups, tournaments, live broadcasts, and more.",
         footer_sub: "West Yangon University • Unity • Strength • Respect",
-        reg_game: "Game Title",
-        reg_team: "Team Name / Player Name *",
-        reg_captain: "Captain / Contact *",
-        ext_reg_hint: "Open the external registration form directly:",
-        btn_cancel: "Cancel",
-        btn_confirm_reg: "Confirm Registration",
         btn_register: "Register",
         btn_open_channel: "Open Channel ↗",
         live_now: "LIVE",
@@ -1200,19 +1148,30 @@
     let selectedRole = ROLES[0].my;
     let selectedLineupGameFilter = "all";
 
-    function getTournamentGoogleFormUrl(tournament) {
-      if (tournament.regFormUrl && tournament.regFormUrl.trim()) {
-        return tournament.regFormUrl.trim();
+    function getTournamentFormUrl(t) {
+      if (t.formUrl && t.formUrl.trim()) {
+        return t.formUrl.trim();
       }
-      if (tournament.googleFormKey && GAME_GOOGLE_FORMS[tournament.googleFormKey]) {
-        const keyUrl = GAME_GOOGLE_FORMS[tournament.googleFormKey].trim();
-        if (keyUrl) return keyUrl;
-      }
-      if (TOURNAMENT_REG_FORM_URL && TOURNAMENT_REG_FORM_URL.trim()) {
-        return TOURNAMENT_REG_FORM_URL.trim();
+      if (t.formKey && TOURNAMENT_GOOGLE_FORMS[t.formKey]) {
+        return TOURNAMENT_GOOGLE_FORMS[t.formKey].trim();
       }
       return "";
     }
+
+    window.goToTournamentGoogleForm = function(index) {
+      const t = TOURNAMENTS[index];
+      if (!t) return;
+      const targetUrl = getTournamentFormUrl(t);
+      if (targetUrl) {
+        window.location.href = targetUrl;
+      } else {
+        alert(
+          currentLang === "my"
+            ? `${t.game} အတွက် Google Form Link မထည့်ရသေးပါ။ TOURNAMENT_GOOGLE_FORMS ထဲတွင် ထည့်ပေးပါ။`
+            : `No Google Form link set for ${t.game} yet. Add it in TOURNAMENT_GOOGLE_FORMS.`
+        );
+      }
+    };
 
     function applyCentralLinks() {
       const sponsorBtn = document.getElementById("sponsorTelegramBtn");
@@ -1386,24 +1345,13 @@
       return `<span class="text-[11px] font-extrabold text-amber-300 bg-amber-500/15 border border-amber-400/40 px-2.5 py-0.5 rounded-full">${I18N[currentLang].status_soon}</span>`;
     }
 
-    window.handleTournamentRegisterClick = function(index) {
-      const t = TOURNAMENTS[index];
-      if (!t) return;
-      const formUrl = getTournamentGoogleFormUrl(t);
-      if (formUrl) {
-        window.open(formUrl, "_blank", "noopener,noreferrer");
-      } else {
-        openRegModal(t.game, "");
-      }
-    };
-
     function renderTournaments() {
       const grid = document.getElementById("tournamentGrid");
       grid.innerHTML = TOURNAMENTS.map((t, i) => `
         <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-gaming font-extrabold text-emerald-400">0${i + 1} • ${t.googleFormKey}</span>
+              <span class="text-xs font-gaming font-extrabold text-emerald-400">0${i + 1} • ${t.formKey}</span>
               <div class="flex items-center gap-1.5">
                 ${getTournamentStatusBadge(t.status)}
                 <span class="text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">${t.format[currentLang]}</span>
@@ -1414,7 +1362,7 @@
           </div>
           <button
             type="button"
-            onclick="handleTournamentRegisterClick(${i})"
+            onclick="goToTournamentGoogleForm(${i})"
             class="neon-btn w-full py-2.5 rounded-xl text-xs font-extrabold text-zinc-950 cursor-pointer"
           >
             ${I18N[currentLang].btn_register}
@@ -1508,66 +1456,6 @@
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    // Modal handlers
-    const regModal = document.getElementById("regModal");
-    window.openRegModal = function(gameName, customFormUrl = "") {
-      document.getElementById("regGame").value = gameName;
-      document.getElementById("regFeedback").textContent = "";
-
-      const banner = document.getElementById("externalRegBanner");
-      const extLink = document.getElementById("externalRegLink");
-      if (customFormUrl && customFormUrl.trim()) {
-        extLink.href = customFormUrl.trim();
-        banner.classList.remove("hidden");
-      } else {
-        banner.classList.add("hidden");
-      }
-
-      regModal.classList.remove("hidden");
-      regModal.classList.add("flex");
-    };
-    function closeModal() {
-      regModal.classList.add("hidden");
-      regModal.classList.remove("flex");
-    }
-    document.getElementById("closeRegModal").addEventListener("click", closeModal);
-    document.getElementById("cancelRegModal").addEventListener("click", closeModal);
-    regModal.addEventListener("click", (e) => {
-      if (e.target === regModal) closeModal();
-    });
-
-    document.getElementById("regForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const feedback = document.getElementById("regFeedback");
-      const payload = {
-        formType: "Tournament Registration",
-        game: document.getElementById("regGame").value.trim(),
-        team: document.getElementById("regTeam").value.trim(),
-        contact: document.getElementById("regCaptain").value.trim(),
-        status: "Pending"
-      };
-
-      if (AUTO_SHEET_SCRIPT_URL.trim()) {
-        try {
-          await fetch(AUTO_SHEET_SCRIPT_URL.trim(), {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-        } catch (err) {
-          // Handled below
-        }
-      }
-
-      feedback.textContent =
-        currentLang === "my"
-          ? "ပြိုင်ပွဲစာရင်းသွင်းမှုကို မှတ်တမ်းတင်ပြီးပါပြီ။"
-          : "Tournament registration has been submitted.";
-      e.target.reset();
-      document.getElementById("regGame").value = TOURNAMENTS[0].game;
-    });
 
     document.getElementById("recruitmentForm").addEventListener("submit", async (e) => {
       e.preventDefault();
