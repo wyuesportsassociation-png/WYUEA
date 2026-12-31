@@ -7,15 +7,51 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+      background-color: #060b0a;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(20, 184, 166, 0.12), transparent 38%),
+        linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      color: #f4f4f5;
+    }
+    .font-gaming {
+      font-family: "Orbitron", "Plus Jakarta Sans", "Noto Sans Myanmar", sans-serif;
+      letter-spacing: 0.03em;
     }
     .font-stylish-num {
-      font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", sans-serif;
+      font-family: "Orbitron", "Plus Jakarta Sans", sans-serif;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
+    }
+    .glass-card {
+      background: rgba(15, 23, 21, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      transition: all 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.18), 0 12px 36px rgba(0, 0, 0, 0.55);
+      transform: translateY(-2px);
+    }
+    .neon-text {
+      text-shadow: 0 0 18px rgba(16, 185, 129, 0.5);
+    }
+    .neon-btn {
+      background: linear-gradient(135deg, #10b981 0%, #059669 55%, #0d9488 100%);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+    }
+    .neon-btn:hover {
+      box-shadow: 0 0 26px rgba(52, 211, 153, 0.55);
+      transform: translateY(-1px);
     }
     .page-section {
       display: none;
@@ -25,13 +61,15 @@
       display: block;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .nav-btn.active {
-      background-color: #d1fae5;
-      color: #065f46;
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
       font-weight: 800;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
     }
     .act-dropdown:hover .act-submenu,
     .act-dropdown:focus-within .act-submenu {
@@ -40,43 +78,52 @@
       transform: translateY(0);
     }
     .role-chip.active {
-      background-color: #059669;
-      color: #ffffff;
-      border-color: #059669;
-      box-shadow: 0 4px 12px -2px rgba(5, 150, 105, 0.28);
+      background-color: #10b981;
+      color: #022c22;
+      border-color: #34d399;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+    }
+    .faq-body {
+      display: none;
+    }
+    .faq-item.open .faq-body {
+      display: block;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
     }
   </style>
 </head>
-<body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-100">
+  <header class="sticky top-0 z-40 bg-[#060b0a]/85 backdrop-blur-xl border-b border-emerald-500/20">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <button type="button" data-page="home" class="flex items-center gap-2.5 font-black text-base sm:text-lg tracking-tight text-emerald-800 cursor-pointer">
+      <button type="button" data-page="home" class="flex items-center gap-2.5 font-black text-sm sm:text-base tracking-tight text-white cursor-pointer group">
         <img
           id="wyuLogo"
           src="wyulogo.png"
           alt="WYU Logo"
-          class="h-10 w-10 rounded-xl object-contain border border-emerald-200 bg-white p-0.5 shrink-0"
+          class="h-10 w-10 rounded-xl object-contain border border-emerald-500/40 bg-zinc-900/90 p-0.5 shrink-0 shadow-[0_0_12px_rgba(16,185,129,0.25)]"
           onerror="this.classList.add('hidden'); document.getElementById('wyuLogoFallback').classList.remove('hidden');"
         />
-        <span id="wyuLogoFallback" class="hidden inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white font-black text-sm shrink-0">
+        <span id="wyuLogoFallback" class="hidden inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950 font-gaming font-black text-xs shrink-0 shadow-[0_0_15px_rgba(16,185,129,0.4)]">
           WYU
         </span>
-        <span class="truncate">WYU E-Sports Association</span>
+        <span class="truncate font-gaming tracking-wider group-hover:text-emerald-300 transition">WYU E-Sports Association</span>
       </button>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1.5 text-sm font-semibold text-gray-700">
-        <button type="button" data-page="home" class="nav-btn active px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_home">ပင်မ</button>
-        <button type="button" data-page="ec" class="nav-btn px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_ec">အမှုဆောင်အဖွဲ့</button>
+      <nav class="hidden md:flex items-center gap-1.5 text-sm font-semibold text-zinc-300">
+        <button type="button" data-page="home" class="nav-btn active px-3.5 py-2 rounded-xl border border-transparent hover:bg-emerald-500/10 hover:text-emerald-300 transition" data-i18n="nav_home">ပင်မ</button>
+        <button type="button" data-page="ec" class="nav-btn px-3.5 py-2 rounded-xl border border-transparent hover:bg-emerald-500/10 hover:text-emerald-300 transition" data-i18n="nav_ec">အမှုဆောင်အဖွဲ့</button>
 
         <!-- Live with Sub Menu -->
         <div class="act-dropdown relative">
           <button
             type="button"
             data-page="activities"
-            class="nav-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition"
+            class="nav-btn inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-transparent hover:bg-emerald-500/10 hover:text-emerald-300 transition"
           >
             <span data-i18n="nav_activities">ကျွန်ုပ်တို့၏ Live</span>
             <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -84,30 +131,30 @@
             </svg>
           </button>
 
-          <div class="act-submenu opacity-0 invisible translate-y-1 transition-all duration-200 absolute left-0 top-full pt-2 w-56 z-50">
-            <div class="rounded-2xl bg-white border border-emerald-100 shadow-xl p-1.5 space-y-1">
+          <div class="act-submenu opacity-0 invisible translate-y-1 transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+            <div class="rounded-2xl bg-[#0b1311]/95 backdrop-blur-xl border border-emerald-500/30 shadow-[0_12px_36px_rgba(0,0,0,0.65)] p-1.5 space-y-1">
               <button
                 type="button"
                 data-page="activities"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition flex items-center justify-between"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-300 transition flex items-center justify-between"
               >
                 <span data-i18n="sub_live">ကျွန်ုပ်တို့၏ Live</span>
-                <span id="navSubLiveBadge" class="text-[11px] font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Live</span>
+                <span id="navSubLiveBadge" class="text-[11px] font-extrabold text-red-400 bg-red-500/15 border border-red-500/30 px-2 py-0.5 rounded-full">Live</span>
               </button>
               <button
                 type="button"
                 data-page="joined-teams"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition flex items-center justify-between"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-300 transition flex items-center justify-between"
               >
                 <span data-i18n="sub_joined_teams">ပါဝင်ခဲ့သော အသင်းများ</span>
-                <span id="submenuTeamsBadge" class="font-stylish-num text-xs font-extrabold text-white bg-emerald-600 px-2 py-0.5 rounded-full">30+</span>
+                <span id="submenuTeamsBadge" class="font-stylish-num text-xs font-extrabold text-zinc-950 bg-emerald-400 px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(52,211,153,0.4)]">30+</span>
               </button>
             </div>
           </div>
         </div>
 
-        <button type="button" data-page="tournaments" class="nav-btn px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_tournaments">ပြိုင်ပွဲများ</button>
-        <button type="button" data-page="recruit" class="nav-btn px-3.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition" data-i18n="nav_recruit">မန်ဘာခေါ်ယူခြင်း</button>
+        <button type="button" data-page="tournaments" class="nav-btn px-3.5 py-2 rounded-xl border border-transparent hover:bg-emerald-500/10 hover:text-emerald-300 transition" data-i18n="nav_tournaments">ပြိုင်ပွဲများ</button>
+        <button type="button" data-page="recruit" class="nav-btn px-3.5 py-2 rounded-xl border border-transparent hover:bg-emerald-500/10 hover:text-emerald-300 transition" data-i18n="nav_recruit">မန်ဘာခေါ်ယူခြင်း</button>
       </nav>
 
       <!-- Language Toggle -->
@@ -115,10 +162,10 @@
         id="langToggle"
         type="button"
         aria-label="Toggle Language MM / ENG"
-        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100 transition shadow-2xs shrink-0"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-950/40 hover:bg-emerald-900/50 transition shrink-0"
       >
-        <span id="flagMM" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-900">
-          <svg class="w-5 h-3.5 rounded-[2px] shadow-2xs shrink-0" viewBox="0 0 30 20" aria-hidden="true">
+        <span id="flagMM" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-300">
+          <svg class="w-5 h-3.5 rounded-[2px] shrink-0" viewBox="0 0 30 20" aria-hidden="true">
             <rect width="30" height="6.67" y="0" fill="#FECB00" />
             <rect width="30" height="6.67" y="6.67" fill="#34B233" />
             <rect width="30" height="6.66" y="13.34" fill="#EA2839" />
@@ -126,9 +173,9 @@
           </svg>
           <span>MM</span>
         </span>
-        <span class="text-emerald-300 font-bold">/</span>
-        <span id="flagEN" class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 opacity-60">
-          <svg class="w-5 h-3.5 rounded-[2px] shadow-2xs shrink-0" viewBox="0 0 30 20" aria-hidden="true">
+        <span class="text-emerald-700 font-bold">/</span>
+        <span id="flagEN" class="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-400 opacity-60">
+          <svg class="w-5 h-3.5 rounded-[2px] shrink-0" viewBox="0 0 30 20" aria-hidden="true">
             <rect width="30" height="20" fill="#012169" />
             <path d="M0,0 L30,20 M30,0 L0,20" stroke="#FFFFFF" stroke-width="3.6" />
             <path d="M0,0 L30,20 M30,0 L0,20" stroke="#C8102E" stroke-width="2" />
@@ -141,7 +188,7 @@
     </div>
 
     <!-- Mobile Nav -->
-    <div class="md:hidden border-t border-emerald-100/80 bg-white px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-xs font-semibold text-gray-700">
+    <div class="md:hidden border-t border-emerald-500/15 bg-[#060b0a]/95 px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-xs font-semibold text-zinc-300">
       <button type="button" data-page="home" class="nav-btn active px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_home">ပင်မ</button>
       <button type="button" data-page="ec" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_ec">အမှုဆောင်အဖွဲ့</button>
       <button type="button" data-page="activities" class="nav-btn px-3 py-1.5 rounded-lg shrink-0" data-i18n="nav_activities">ကျွန်ုပ်တို့၏ Live</button>
@@ -156,52 +203,57 @@
 
     <!-- PAGE 1: HOME & ABOUT -->
     <section id="page-home" class="page-section active">
-      <div class="bg-gradient-to-b from-emerald-50/80 to-white py-14 sm:py-20 border-b border-emerald-100/70">
-        <div class="max-w-5xl mx-auto px-4 text-center">
-          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
+      <div class="relative py-16 sm:py-24 border-b border-emerald-500/15 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+          <span class="inline-flex items-center gap-2 text-[11px] font-gaming font-bold uppercase tracking-[0.18em] text-emerald-300 bg-emerald-500/10 border border-emerald-500/35 px-4 py-1.5 rounded-full shadow-[0_0_16px_rgba(16,185,129,0.2)]">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             EST. 2025 • WEST YANGON UNIVERSITY
           </span>
-          <h1 class="mt-4 text-3xl sm:text-5xl font-black tracking-tight text-gray-900" data-i18n="hero_title">
+          <h1 class="mt-6 font-gaming text-3xl sm:text-5xl md:text-6xl font-black tracking-wide text-white neon-text" data-i18n="hero_title">
             WYU E-Sports Association
           </h1>
-          <p class="mt-3 text-base sm:text-lg font-bold text-emerald-700" data-i18n="hero_motto">
+          <p class="mt-4 font-gaming text-sm sm:text-lg font-bold tracking-widest uppercase text-emerald-400" data-i18n="hero_motto">
             Unity, Strength, Respect
           </p>
-          <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-gray-600 leading-relaxed" data-i18n="hero_desc">
+          <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-zinc-300 leading-relaxed" data-i18n="hero_desc">
             ကျောင်းတွင်း Esports ပြိုင်ပွဲများ ကျင်းပခြင်းနှင့် အသင်းသားသစ်များ ခေါ်ယူခြင်းများကို တရားဝင် ဆောင်ရွက်လျက်ရှိပါသည်။
           </p>
-          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <button type="button" data-page="tournaments" class="px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition shadow-sm" data-i18n="cta_tournaments">
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <button type="button" data-page="tournaments" class="neon-btn px-6 py-3.5 rounded-xl text-zinc-950 text-sm font-extrabold tracking-wide cursor-pointer" data-i18n="cta_tournaments">
               ပြိုင်ပွဲစာရင်းသွင်းရန်
             </button>
-            <button type="button" data-page="recruit" class="px-5 py-3 rounded-xl bg-white text-emerald-800 border border-emerald-200 text-sm font-bold hover:bg-emerald-50 transition" data-i18n="cta_recruit">
+            <button type="button" data-page="recruit" class="px-6 py-3.5 rounded-xl bg-zinc-900/80 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/15 text-sm font-extrabold transition cursor-pointer" data-i18n="cta_recruit">
               မန်ဘာ Role လျှောက်ရန်
             </button>
           </div>
         </div>
       </div>
 
-      <div class="py-12 bg-emerald-50/30">
+      <div class="py-14">
         <div class="max-w-5xl mx-auto px-4">
-          <div class="text-center mb-8">
-            <h2 class="text-2xl sm:text-3xl font-black text-gray-900" data-i18n="about_title">ကျွန်ုပ်တို့အကြောင်း</h2>
-            <p class="mt-2 max-w-2xl mx-auto text-sm text-gray-600 leading-relaxed" data-i18n="about_desc">
+          <div class="text-center mb-10">
+            <span class="font-gaming text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400">CORE VALUES</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-black text-white" data-i18n="about_title">ကျွန်ုပ်တို့အကြောင်း</h2>
+            <p class="mt-3 max-w-2xl mx-auto text-sm text-zinc-400 leading-relaxed" data-i18n="about_desc">
               WYU E-Sports Association ကို ၂၀၂၅ ခုနှစ်တွင် တည်ထောင်ခဲ့ပြီး အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအကြား စည်းလုံးညီညွတ်မှု၊ အရည်အချင်းနှင့် အပြန်အလှန် လေးစားမှုတို့ဖြင့် Esports အသိုင်းအဝိုင်းတစ်ခု တည်ဆောက်ရန် ရည်ရွယ်ပါသည်။
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
-              <h3 class="text-lg font-black text-emerald-800" data-i18n="val_unity_title">Unity (စည်းလုံးညီညွတ်မှု)</h3>
-              <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_unity_desc">အသင်းအဖွဲ့ စိတ်ဓာတ်ဖြင့် အချင်းချင်း ညီညီညွတ်ညွတ် ပူးပေါင်းဆောင်ရွက်ခြင်း။</p>
+            <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+              <div class="h-0.5 w-12 bg-emerald-400 mb-4 shadow-[0_0_8px_#34d399]"></div>
+              <h3 class="text-lg font-black text-emerald-300" data-i18n="val_unity_title">Unity (စည်းလုံးညီညွတ်မှု)</h3>
+              <p class="mt-2 text-sm text-zinc-300 leading-relaxed" data-i18n="val_unity_desc">အသင်းအဖွဲ့ စိတ်ဓာတ်ဖြင့် အချင်းချင်း ညီညီညွတ်ညွတ် ပူးပေါင်းဆောင်ရွက်ခြင်း။</p>
             </div>
-            <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
-              <h3 class="text-lg font-black text-emerald-800" data-i18n="val_strength_title">Strength (အင်အားနှင့် ကြံ့ခိုင်မှု)</h3>
-              <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_strength_desc">ဗျူဟာ၊ စွမ်းဆောင်ရည်နှင့် စည်းကမ်းကောင်းများဖြင့် ပြိုင်ပွဲများတွင် အကောင်းဆုံး ယှဉ်ပြိုင်ခြင်း။</p>
+            <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+              <div class="h-0.5 w-12 bg-teal-400 mb-4 shadow-[0_0_8px_#2dd4bf]"></div>
+              <h3 class="text-lg font-black text-emerald-300" data-i18n="val_strength_title">Strength (အင်အားနှင့် ကြံ့ခိုင်မှု)</h3>
+              <p class="mt-2 text-sm text-zinc-300 leading-relaxed" data-i18n="val_strength_desc">ဗျူဟာ၊ စွမ်းဆောင်ရည်နှင့် စည်းကမ်းကောင်းများဖြင့် ပြိုင်ပွဲများတွင် အကောင်းဆုံး ယှဉ်ပြိုင်ခြင်း။</p>
             </div>
-            <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">
-              <h3 class="text-lg font-black text-emerald-800" data-i18n="val_respect_title">Respect (လေးစားမှု)</h3>
-              <p class="mt-2 text-sm text-gray-600 leading-relaxed" data-i18n="val_respect_desc">ပြိုင်ဘက်များ၊ ဒိုင်လူကြီးများ၊ ပရိသတ်များနှင့် အသင်းဖော်များအပေါ် အပြန်အလှန် လေးစားမှု ထားရှိခြင်း။</p>
+            <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+              <div class="h-0.5 w-12 bg-emerald-500 mb-4 shadow-[0_0_8px_#10b981]"></div>
+              <h3 class="text-lg font-black text-emerald-300" data-i18n="val_respect_title">Respect (လေးစားမှု)</h3>
+              <p class="mt-2 text-sm text-zinc-300 leading-relaxed" data-i18n="val_respect_desc">ပြိုင်ဘက်များ၊ ဒိုင်လူကြီးများ၊ ပရိသတ်များနှင့် အသင်းဖော်များအပေါ် အပြန်အလှန် လေးစားမှု ထားရှိခြင်း။</p>
             </div>
           </div>
         </div>
@@ -209,16 +261,16 @@
     </section>
 
     <!-- PAGE 2: EXECUTIVE COMMITTEE -->
-    <section id="page-ec" class="page-section py-12 bg-gradient-to-b from-emerald-50/40 to-white">
+    <section id="page-ec" class="page-section py-14">
       <div class="max-w-6xl mx-auto px-4">
         <div class="text-center mb-10">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
+          <span class="font-gaming text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1 rounded-full">
             EXECUTIVE COMMITTEE
           </span>
-          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="ec_title">
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-white neon-text" data-i18n="ec_title">
             အမှုဆောင်အဖွဲ့
           </h2>
-          <p class="mt-2 text-sm text-gray-600" data-i18n="ec_desc">
+          <p class="mt-2 text-sm text-zinc-400" data-i18n="ec_desc">
             WYU E-Sports Association ကို ဦးဆောင်တာဝန်ယူနေသော အမှုဆောင်အဖွဲ့ဝင်များ။
           </p>
         </div>
@@ -228,16 +280,16 @@
     </section>
 
     <!-- PAGE 3: ကျွန်ုပ်တို့၏ LIVE -->
-    <section id="page-activities" class="page-section py-12 bg-gradient-to-b from-emerald-50/50 via-white to-emerald-50/30">
+    <section id="page-activities" class="page-section py-14">
       <div class="max-w-5xl mx-auto px-4">
         <div class="text-center mb-6">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
+          <span class="font-gaming text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1 rounded-full">
             LIVE BROADCAST CHANNELS
           </span>
-          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="live_page_title">
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-white neon-text" data-i18n="live_page_title">
             ကျွန်ုပ်တို့၏ Live
           </h2>
-          <p class="mt-2 text-sm text-gray-600" data-i18n="live_page_desc">
+          <p class="mt-2 text-sm text-zinc-400" data-i18n="live_page_desc">
             လွှင့်နေသော Platform ဘေးတွင် Live ဟု ပြသထားပြီး သက်ဆိုင်ရာ Channel ကို နှိပ်၍ ကြည့်ရှုနိုင်ပါသည်။
           </p>
         </div>
@@ -247,7 +299,7 @@
           <button
             type="button"
             data-page="activities"
-            class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-xs"
+            class="neon-btn px-4 py-2 rounded-xl text-zinc-950 text-xs sm:text-sm font-extrabold cursor-pointer"
             data-i18n="sub_live"
           >
             ကျွန်ုပ်တို့၏ Live
@@ -255,10 +307,10 @@
           <button
             type="button"
             data-page="joined-teams"
-            class="px-4 py-2 rounded-xl bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50 text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-2"
+            class="px-4 py-2 rounded-xl bg-zinc-900/80 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/15 text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-2 cursor-pointer"
           >
             <span data-i18n="sub_joined_teams">ပါဝင်ခဲ့သော အသင်းများ</span>
-            <span id="actSubBtnCount" class="font-stylish-num px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-black">30+</span>
+            <span id="actSubBtnCount" class="font-stylish-num px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black">30+</span>
           </button>
         </div>
 
@@ -266,21 +318,21 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
           <!-- 1. YouTube -->
-          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3.5">
-                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600 border border-red-100 shrink-0">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-500/15 text-red-400 border border-red-500/30 shrink-0">
                   <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                   </svg>
                 </span>
                 <div>
-                  <h3 class="text-lg font-black text-gray-900">YouTube</h3>
-                  <p class="text-xs text-gray-500">WYU E-Sports Live</p>
+                  <h3 class="text-lg font-black text-white">YouTube</h3>
+                  <p class="text-xs text-zinc-400">WYU E-Sports Live</p>
                 </div>
               </div>
-              <span id="status-youtube" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
-                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+              <span id="status-youtube" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-zinc-800 text-zinc-400 border border-zinc-700 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-zinc-500"></span>
                 <span class="status-text">Offline</span>
               </span>
             </div>
@@ -290,7 +342,7 @@
               href="REPLACE_YOUTUBE_LINK"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              class="neon-btn inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
               data-i18n="watch_live_btn"
             >
               Live ကြည့်ရန်နှိပ်ပါ
@@ -298,21 +350,21 @@
           </div>
 
           <!-- 2. Telegram -->
-          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3.5">
-                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-[#26A5E4] border border-sky-100 shrink-0">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 text-[#38bdf8] border border-sky-500/30 shrink-0">
                   <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
                   </svg>
                 </span>
                 <div>
-                  <h3 class="text-lg font-black text-gray-900">Telegram</h3>
-                  <p class="text-xs text-gray-500">@wyuesports</p>
+                  <h3 class="text-lg font-black text-white">Telegram</h3>
+                  <p class="text-xs text-zinc-400">@wyuesports</p>
                 </div>
               </div>
-              <span id="status-telegram" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
-                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+              <span id="status-telegram" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-zinc-800 text-zinc-400 border border-zinc-700 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-zinc-500"></span>
                 <span class="status-text">Offline</span>
               </span>
             </div>
@@ -322,7 +374,7 @@
               href="REPLACE_TELEGRAM_LINK"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              class="neon-btn inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
               data-i18n="watch_live_btn"
             >
               Live ကြည့်ရန်နှိပ်ပါ
@@ -330,21 +382,21 @@
           </div>
 
           <!-- 3. Facebook -->
-          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3.5">
-                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#1877F2] border border-blue-100 shrink-0">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-400 border border-blue-500/30 shrink-0">
                   <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
                   </svg>
                 </span>
                 <div>
-                  <h3 class="text-lg font-black text-gray-900">Facebook</h3>
-                  <p class="text-xs text-gray-500">WYU E-Sports Page</p>
+                  <h3 class="text-lg font-black text-white">Facebook</h3>
+                  <p class="text-xs text-zinc-400">WYU E-Sports Page</p>
                 </div>
               </div>
-              <span id="status-facebook" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
-                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+              <span id="status-facebook" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-zinc-800 text-zinc-400 border border-zinc-700 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-zinc-500"></span>
                 <span class="status-text">Offline</span>
               </span>
             </div>
@@ -354,7 +406,7 @@
               href="REPLACE_FACEBOOK_LINK"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              class="neon-btn inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
               data-i18n="watch_live_btn"
             >
               Live ကြည့်ရန်နှိပ်ပါ
@@ -362,21 +414,21 @@
           </div>
 
           <!-- 4. Twitch -->
-          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3.5">
-                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 shrink-0">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-400 border border-purple-500/30 shrink-0">
                   <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" />
                   </svg>
                 </span>
                 <div>
-                  <h3 class="text-lg font-black text-gray-900">Twitch</h3>
-                  <p class="text-xs text-gray-500">WYU E-Sports Stream</p>
+                  <h3 class="text-lg font-black text-white">Twitch</h3>
+                  <p class="text-xs text-zinc-400">WYU E-Sports Stream</p>
                 </div>
               </div>
-              <span id="status-twitch" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
-                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+              <span id="status-twitch" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-zinc-800 text-zinc-400 border border-zinc-700 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-zinc-500"></span>
                 <span class="status-text">Offline</span>
               </span>
             </div>
@@ -386,7 +438,7 @@
               href="REPLACE_TWITCH_LINK"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              class="neon-btn inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
               data-i18n="watch_live_btn"
             >
               Live ကြည့်ရန်နှိပ်ပါ
@@ -394,21 +446,21 @@
           </div>
 
           <!-- 5. TikTok -->
-          <div class="rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3.5">
-                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-900 border border-gray-200 shrink-0">
+                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-800 text-white border border-zinc-600 shrink-0">
                   <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                   </svg>
                 </span>
                 <div>
-                  <h3 class="text-lg font-black text-gray-900">TikTok</h3>
-                  <p class="text-xs text-gray-500">@wyuea2026</p>
+                  <h3 class="text-lg font-black text-white">TikTok</h3>
+                  <p class="text-xs text-zinc-400">@wyuea2026</p>
                 </div>
               </div>
-              <span id="status-tiktok" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0">
-                <span class="status-dot w-2 h-2 rounded-full bg-gray-500"></span>
+              <span id="status-tiktok" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-zinc-800 text-zinc-400 border border-zinc-700 shrink-0">
+                <span class="status-dot w-2 h-2 rounded-full bg-zinc-500"></span>
                 <span class="status-text">Offline</span>
               </span>
             </div>
@@ -418,7 +470,7 @@
               href="REPLACE_TIKTOK_LINK"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white hover:bg-emerald-700 transition"
+              class="neon-btn inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
               data-i18n="watch_live_btn"
             >
               Live ကြည့်ရန်နှိပ်ပါ
@@ -430,13 +482,13 @@
     </section>
 
     <!-- PAGE 3B: SUB MENU — JOINED TEAMS & CAMPUS MEMBER NEED -->
-    <section id="page-joined-teams" class="page-section py-12 bg-gradient-to-b from-emerald-50/60 to-white">
+    <section id="page-joined-teams" class="page-section py-14">
       <div class="max-w-4xl mx-auto px-4">
         <div class="text-center mb-6">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-white border border-emerald-200 px-3.5 py-1 rounded-full">
+          <span class="font-gaming text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1 rounded-full">
             LIVE • JOINED TEAMS
           </span>
-          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="joined_page_title">
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-white neon-text" data-i18n="joined_page_title">
             ပါဝင်ခဲ့သော အသင်းများ
           </h2>
         </div>
@@ -446,7 +498,7 @@
           <button
             type="button"
             data-page="activities"
-            class="px-4 py-2 rounded-xl bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50 text-xs sm:text-sm font-extrabold transition"
+            class="px-4 py-2 rounded-xl bg-zinc-900/80 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/15 text-xs sm:text-sm font-extrabold transition cursor-pointer"
             data-i18n="sub_live"
           >
             ကျွန်ုပ်တို့၏ Live
@@ -454,7 +506,7 @@
           <button
             type="button"
             data-page="joined-teams"
-            class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-xs"
+            class="neon-btn px-4 py-2 rounded-xl text-zinc-950 text-xs sm:text-sm font-extrabold cursor-pointer"
             data-i18n="sub_joined_teams"
           >
             ပါဝင်ခဲ့သော အသင်းများ
@@ -462,37 +514,37 @@
         </div>
 
         <!-- Stylish Counter Card -->
-        <div class="rounded-3xl bg-white border border-emerald-100 shadow-lg p-8 sm:p-10 text-center">
-          <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-600" data-i18n="joined_label">
+        <div class="glass-card rounded-3xl p-8 sm:p-10 text-center">
+          <p class="font-gaming text-xs font-extrabold uppercase tracking-[0.22em] text-emerald-400" data-i18n="joined_label">
             TOTAL JOINED TEAMS
           </p>
 
-          <div class="mt-3 inline-flex items-baseline justify-center gap-3">
+          <div class="mt-4 inline-flex items-baseline justify-center gap-3">
             <span
               id="joinedTeamsCountDisplay"
-              class="font-stylish-num text-6xl sm:text-7xl font-black italic bg-gradient-to-r from-emerald-700 via-emerald-500 to-teal-600 bg-clip-text text-transparent"
+              class="font-stylish-num text-6xl sm:text-7xl font-black italic bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 bg-clip-text text-transparent neon-text"
             >
               30+
             </span>
-            <span class="text-xl sm:text-2xl font-extrabold text-gray-800" data-i18n="teams_unit">
+            <span class="text-xl sm:text-2xl font-extrabold text-zinc-200" data-i18n="teams_unit">
               သင်း
             </span>
           </div>
 
-          <p class="mt-3 text-base sm:text-lg font-bold text-gray-800" data-i18n="joined_sentence">
+          <p class="mt-3 text-base sm:text-lg font-bold text-zinc-300" data-i18n="joined_sentence">
             ကျွန်ုပ်တို့ WYU E-Sports Association ဆီသို့ ပြိုင်ပွဲ/လှုပ်ရှားမှုများတွင် ပါဝင် Join ခဲ့သော အသင်းပေါင်း ဖြစ်ပါသည်။
           </p>
 
           <!-- Campus Member Recruitment Callout -->
-          <div class="mt-8 rounded-2xl bg-emerald-50/90 border border-emerald-200 p-5 sm:p-6 text-left sm:flex items-center justify-between gap-4">
-            <div class="space-y-1">
-              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full">
+          <div class="mt-8 rounded-2xl bg-emerald-950/50 border border-emerald-500/30 p-5 sm:p-6 text-left sm:flex items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="inline-block font-gaming text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
                 CAMPUS RECRUITMENT
               </span>
-              <h3 class="text-base sm:text-lg font-black text-gray-900" data-i18n="campus_need_title">
+              <h3 class="text-base sm:text-lg font-black text-white" data-i18n="campus_need_title">
                 ကျောင်းတော်အတွင်း မန်ဘာအင်အား လိုအပ်နေပါသည်
               </h3>
-              <p class="text-sm text-gray-700 leading-relaxed" data-i18n="campus_need_desc">
+              <p class="text-sm text-zinc-300 leading-relaxed" data-i18n="campus_need_desc">
                 အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအနေဖြင့် ပြိုင်ပွဲများ၊ Media/Design၊ Caster၊ Referee နှင့် စီမံခန့်ခွဲမှု ကဏ္ဍများတွင် အင်တိုက်အားတိုက် ပါဝင်အားဖြည့်ပေးကြရန် ဖိတ်ခေါ်အပ်ပါသည်။
               </p>
             </div>
@@ -500,7 +552,7 @@
             <button
               type="button"
               data-page="recruit"
-              class="mt-4 sm:mt-0 shrink-0 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-extrabold hover:bg-emerald-700 transition shadow-sm"
+              class="neon-btn mt-4 sm:mt-0 shrink-0 px-5 py-3 rounded-xl text-zinc-950 text-sm font-extrabold cursor-pointer"
               data-i18n="cta_recruit"
             >
               မန်ဘာ Role လျှောက်ရန်
@@ -510,24 +562,29 @@
       </div>
     </section>
 
-    <!-- PAGE 4: TOURNAMENTS -->
-    <section id="page-tournaments" class="page-section py-12 bg-white">
+    <!-- PAGE 4: TOURNAMENTS + FAQ UNDER TOURNAMENTS -->
+    <section id="page-tournaments" class="page-section py-14">
       <div class="max-w-6xl mx-auto px-4">
         <div class="text-center mb-10">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+          <span class="font-gaming text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1 rounded-full">
             TOURNAMENT REGISTRATION
           </span>
-          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-gray-900" data-i18n="sec1_title">ပြိုင်ပွဲ စာရင်းသွင်းရန်</h2>
-          <p class="mt-2 text-sm text-gray-600" data-i18n="sec1_desc">သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။</p>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-black text-white neon-text" data-i18n="sec1_title">ပြိုင်ပွဲ စာရင်းသွင်းရန်</h2>
+          <p class="mt-2 text-sm text-zinc-400" data-i18n="sec1_desc">သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
           <!-- 1. PUBG MOBILE -->
-          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xl font-black text-gray-900">PUBG Mobile</h3>
-              <span id="badge-pubg" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white">Active</span>
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xl font-black text-white">PUBG Mobile</h3>
+                <span id="badge-pubg" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-zinc-950 shrink-0">Active</span>
+              </div>
+              <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="t_pubg_note">
+                ကျောင်းတွင်း Squad ပြိုင်ပွဲများအတွက် စာရင်းဖွင့်ထားပါသည်။
+              </p>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -536,20 +593,25 @@
                 href="REPLACE_PUBG_FORM_LINK"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+                class="neon-btn flex-1 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
                 data-i18n="register_now"
               >
                 စာရင်းသွင်းရန်
               </a>
-              <span id="next-to-btn-pubg" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">Active</span>
+              <span id="next-to-btn-pubg" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shrink-0">Active</span>
             </div>
           </div>
 
           <!-- 2. MLBB -->
-          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xl font-black text-gray-900">Mobile Legends: Bang Bang</h3>
-              <span id="badge-mlbb" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white">End</span>
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xl font-black text-white">Mobile Legends: Bang Bang</h3>
+                <span id="badge-mlbb" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white shrink-0">End</span>
+              </div>
+              <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="t_mlbb_note">
+                လက်ရှိ ရာသီ/အဆင့် စာရင်းသွင်း ပြီးဆုံးထားပါသည်။
+              </p>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -558,20 +620,25 @@
                 href="REPLACE_MLBB_FORM_LINK"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+                class="neon-btn flex-1 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
                 data-i18n="register_now"
               >
                 စာရင်းသွင်းရန်
               </a>
-              <span id="next-to-btn-mlbb" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-red-100 text-red-700 border border-red-200 shrink-0">End</span>
+              <span id="next-to-btn-mlbb" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-red-500/15 text-red-400 border border-red-500/40 shrink-0">End</span>
             </div>
           </div>
 
           <!-- 3. HONOR OF KINGS -->
-          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xl font-black text-gray-900">Honor of Kings</h3>
-              <span id="badge-hok" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xl font-black text-white">Honor of Kings</h3>
+                <span id="badge-hok" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-zinc-950 shrink-0">Soon</span>
+              </div>
+              <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="t_hok_note">
+                မကြာမီ ကျင်းပမည့် ပြိုင်ပွဲအတွက် အသေးစိတ် ထပ်မံကြေညာပါမည်။
+              </p>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -580,20 +647,25 @@
                 href="REPLACE_HOK_FORM_LINK"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+                class="neon-btn flex-1 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
                 data-i18n="register_now"
               >
                 စာရင်းသွင်းရန်
               </a>
-              <span id="next-to-btn-hok" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-amber-100 text-amber-900 border border-amber-300 shrink-0">Soon</span>
+              <span id="next-to-btn-hok" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-500/40 shrink-0">Soon</span>
             </div>
           </div>
 
           <!-- 4. MAGIC CHESS: GO GO -->
-          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xl font-black text-gray-900">Magic Chess: Go Go</h3>
-              <span id="badge-mcgg" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xl font-black text-white">Magic Chess: Go Go</h3>
+                <span id="badge-mcgg" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-zinc-950 shrink-0">Soon</span>
+              </div>
+              <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="t_mcgg_note">
+                ကျောင်းတွင်း ယှဉ်ပြိုင်မှု အစီအစဉ်ကို မကြာမီ ဖွင့်လှစ်ပါမည်။
+              </p>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -602,20 +674,25 @@
                 href="REPLACE_MCGG_FORM_LINK"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+                class="neon-btn flex-1 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
                 data-i18n="register_now"
               >
                 စာရင်းသွင်းရန်
               </a>
-              <span id="next-to-btn-mcgg" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-amber-100 text-amber-900 border border-amber-300 shrink-0">Soon</span>
+              <span id="next-to-btn-mcgg" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-500/40 shrink-0">Soon</span>
             </div>
           </div>
 
           <!-- 5. EFOOTBALL -->
-          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 flex flex-col justify-between gap-6">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xl font-black text-gray-900">eFootball</h3>
-              <span id="badge-efootball" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900">Soon</span>
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xl font-black text-white">eFootball</h3>
+                <span id="badge-efootball" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-zinc-950 shrink-0">Soon</span>
+              </div>
+              <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="t_efb_note">
+                1v1 / Team match အစီအစဉ်အတွက် စည်းမျဉ်းများ ထွက်ရှိပြီးပါက ဖွင့်ပါမည်။
+              </p>
             </div>
 
             <div class="flex items-center gap-2.5">
@@ -624,58 +701,75 @@
                 href="REPLACE_EFOOTBALL_FORM_LINK"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+                class="neon-btn flex-1 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-extrabold text-zinc-950"
                 data-i18n="register_now"
               >
                 စာရင်းသွင်းရန်
               </a>
-              <span id="next-to-btn-efootball" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-amber-100 text-amber-900 border border-amber-300 shrink-0">Soon</span>
+              <span id="next-to-btn-efootball" class="inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-500/40 shrink-0">Soon</span>
             </div>
           </div>
 
         </div>
+
+        <!-- FAQ SECTION UNDER TOURNAMENTS (22 QUESTIONS) -->
+        <div class="mt-16 pt-12 border-t border-emerald-500/15 max-w-4xl mx-auto">
+          <div class="text-center mb-8">
+            <span class="font-gaming text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1 rounded-full">
+              CONSTITUTION &amp; RULES • FAQ
+            </span>
+            <h3 class="mt-3 text-2xl sm:text-3xl font-black text-white neon-text" data-i18n="faq_title">
+              မကြာခဏ မေးလေ့ရှိသော မေးခွန်းများ (FAQ)
+            </h3>
+            <p class="mt-2 text-sm text-zinc-400" data-i18n="faq_desc">
+              ဖွဲ့စည်းပုံစည်းမျဉ်းနှင့် ပြိုင်ပွဲ/အသင်းလုပ်ငန်းဆိုင်ရာ မေးခွန်းများကို အောက်ပါအတိုင်း ကြည့်ရှုနိုင်ပါသည်။
+            </p>
+          </div>
+
+          <div id="faqList" class="space-y-3"></div>
+        </div>
       </div>
     </section>
 
-    <!-- PAGE 5: RECRUITMENT (MODERN UI) -->
-    <section id="page-recruit" class="page-section bg-gradient-to-b from-emerald-50/70 via-white to-emerald-50/30 py-12 sm:py-16">
+    <!-- PAGE 5: RECRUITMENT (GAMING UI) -->
+    <section id="page-recruit" class="page-section py-14 sm:py-16">
       <div class="max-w-3xl mx-auto px-4">
         <div class="text-center mb-8">
-          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 border border-emerald-200 px-3.5 py-1 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-            JOIN OUR TEAM • STAFF RECRUITMENT
+          <span class="inline-flex items-center gap-2 font-gaming text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            JOIN OUR TEAM • RECRUITMENT
           </span>
-          <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight text-gray-900" data-i18n="sec2_title">မန်ဘာ Role လျှောက်ထားရန်</h2>
-          <p class="mt-2 max-w-xl mx-auto text-sm text-gray-600 leading-relaxed" data-i18n="sec2_desc">
+          <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight text-white neon-text" data-i18n="sec2_title">မန်ဘာ Role လျှောက်ထားရန်</h2>
+          <p class="mt-2 max-w-xl mx-auto text-sm text-zinc-400 leading-relaxed" data-i18n="sec2_desc">
             ကျောင်းတွင်း Esports လှုပ်ရှားမှုများကို အတူတကွ ဦးဆောင်ဖန်တီးရန် လျှောက်လွှာတင်နိုင်ပါသည်။ ဖြည့်သွင်းချက်များသည် Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းတင်သွားပါမည်။
           </p>
         </div>
 
-        <div class="rounded-3xl bg-white/95 backdrop-blur border border-emerald-100 shadow-xl shadow-emerald-950/5 overflow-hidden">
-          <div class="h-1.5 w-full bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-400"></div>
+        <div class="glass-card rounded-3xl overflow-hidden">
+          <div class="h-1 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-400 shadow-[0_0_12px_#10b981]"></div>
 
           <form id="memberRoleForm" class="p-6 sm:p-10 space-y-6">
             <div>
               <div class="flex items-center justify-between mb-2.5">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800" data-i18n="quick_role_hint">
+                <span class="text-xs font-gaming font-bold uppercase tracking-wider text-emerald-300" data-i18n="quick_role_hint">
                   Quick Role Select
                 </span>
-                <span class="text-[11px] font-semibold text-gray-400">Tap to pick</span>
+                <span class="text-[11px] font-semibold text-zinc-500">Tap to pick</span>
               </div>
               <div id="roleChips" class="flex flex-wrap gap-2">
-                <button type="button" data-role-val="Event Management" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-gray-200 bg-gray-50 text-gray-700 hover:border-emerald-300 hover:bg-emerald-50 transition">
+                <button type="button" data-role-val="Event Management" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition cursor-pointer">
                   Event Management
                 </button>
-                <button type="button" data-role-val="Caster / Shoutcaster" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-gray-200 bg-gray-50 text-gray-700 hover:border-emerald-300 hover:bg-emerald-50 transition">
+                <button type="button" data-role-val="Caster / Shoutcaster" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition cursor-pointer">
                   Caster / Shoutcaster
                 </button>
-                <button type="button" data-role-val="Media / Design" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-gray-200 bg-gray-50 text-gray-700 hover:border-emerald-300 hover:bg-emerald-50 transition">
+                <button type="button" data-role-val="Media / Design" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition cursor-pointer">
                   Media / Design
                 </button>
-                <button type="button" data-role-val="Referee / Admin" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-gray-200 bg-gray-50 text-gray-700 hover:border-emerald-300 hover:bg-emerald-50 transition">
+                <button type="button" data-role-val="Referee / Admin" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition cursor-pointer">
                   Referee / Admin
                 </button>
-                <button type="button" data-role-val="Stream / Tech" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-gray-200 bg-gray-50 text-gray-700 hover:border-emerald-300 hover:bg-emerald-50 transition">
+                <button type="button" data-role-val="Stream / Tech" class="role-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition cursor-pointer">
                   Stream / Tech
                 </button>
               </div>
@@ -683,23 +777,23 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div class="space-y-1.5">
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-gray-700" data-i18n="lbl_name">Name</label>
+                <label class="block text-xs font-gaming font-bold uppercase tracking-wider text-zinc-300" data-i18n="lbl_name">Name</label>
                 <input
                   type="text"
                   name="name"
                   required
-                  class="w-full rounded-2xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
+                  class="w-full rounded-2xl border border-zinc-700/80 bg-zinc-900/90 px-4 py-3 text-sm font-medium text-white placeholder:text-zinc-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition"
                   placeholder="ဥပမာ - Oak Soe Khant"
                 />
               </div>
 
               <div class="space-y-1.5">
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-gray-700" data-i18n="lbl_major">Major</label>
+                <label class="block text-xs font-gaming font-bold uppercase tracking-wider text-zinc-300" data-i18n="lbl_major">Major</label>
                 <input
                   type="text"
                   name="major"
                   required
-                  class="w-full rounded-2xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
+                  class="w-full rounded-2xl border border-zinc-700/80 bg-zinc-900/90 px-4 py-3 text-sm font-medium text-white placeholder:text-zinc-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition"
                   placeholder="ဥပမာ - Chemistry (2nd Year)"
                 />
               </div>
@@ -707,23 +801,23 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div class="space-y-1.5">
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-gray-700" data-i18n="lbl_contact">Contact</label>
+                <label class="block text-xs font-gaming font-bold uppercase tracking-wider text-zinc-300" data-i18n="lbl_contact">Contact</label>
                 <input
                   type="text"
                   name="contact"
                   required
-                  class="w-full rounded-2xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
+                  class="w-full rounded-2xl border border-zinc-700/80 bg-zinc-900/90 px-4 py-3 text-sm font-medium text-white placeholder:text-zinc-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition"
                   placeholder="Telegram (@username) / ဖုန်းနံပါတ်"
                 />
               </div>
 
               <div class="space-y-1.5">
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-gray-700" data-i18n="lbl_role">Role</label>
+                <label class="block text-xs font-gaming font-bold uppercase tracking-wider text-zinc-300" data-i18n="lbl_role">Role</label>
                 <select
                   id="roleSelect"
                   name="role"
                   required
-                  class="w-full rounded-2xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm font-semibold text-gray-900 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
+                  class="w-full rounded-2xl border border-zinc-700/80 bg-zinc-900/90 px-4 py-3 text-sm font-semibold text-white focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition"
                 >
                   <option value="" disabled selected>Role ရွေးချယ်ပါ</option>
                   <option value="Event Management">Event Management</option>
@@ -736,12 +830,12 @@
             </div>
 
             <div class="space-y-1.5">
-              <label class="block text-xs font-extrabold uppercase tracking-wider text-gray-700" data-i18n="lbl_exp">Experience</label>
+              <label class="block text-xs font-gaming font-bold uppercase tracking-wider text-zinc-300" data-i18n="lbl_exp">Experience</label>
               <textarea
                 name="experience"
                 rows="3"
                 required
-                class="w-full rounded-2xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/15 transition"
+                class="w-full rounded-2xl border border-zinc-700/80 bg-zinc-900/90 px-4 py-3 text-sm font-medium text-white placeholder:text-zinc-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition"
                 placeholder="အတွေ့အကြုံ၊ ကျွမ်းကျင်မှု သို့မဟုတ် ပါဝင်လိုသည့် အကြောင်းရင်း..."
               ></textarea>
             </div>
@@ -749,7 +843,7 @@
             <button
               id="submitBtn"
               type="submit"
-              class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-extrabold tracking-wide shadow-lg shadow-emerald-600/25 hover:shadow-xl transition-all duration-200 disabled:opacity-60 cursor-pointer"
+              class="neon-btn w-full py-3.5 px-6 rounded-2xl text-zinc-950 text-sm font-extrabold tracking-wide disabled:opacity-60 cursor-pointer"
               data-i18n="btn_submit"
             >
               လျှောက်လွှာတင်ရန်
@@ -764,18 +858,18 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-emerald-100 py-8 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-600">
+  <footer class="bg-[#050807] border-t border-emerald-500/20 py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
       <div>
-        <span class="font-black text-emerald-800">WYU E-Sports Association</span> • Unity, Strength, Respect
+        <span class="font-gaming font-black text-emerald-400">WYU E-Sports Association</span> • Unity, Strength, Respect
       </div>
       <div class="flex items-center gap-3 font-semibold">
-        <a href="https://t.me/wyuesports" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-100 bg-emerald-50/50 text-gray-800 hover:text-emerald-700 transition">
-          <svg class="w-4 h-4 text-[#26A5E4]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" /></svg>
+        <a href="https://t.me/wyuesports" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-500/25 bg-zinc-900/80 text-zinc-200 hover:border-emerald-400 hover:text-emerald-300 transition">
+          <svg class="w-4 h-4 text-[#38bdf8]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" /></svg>
           <span>Telegram</span>
         </a>
-        <a href="https://www.tiktok.com/@wyuea2026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-100 bg-emerald-50/50 text-gray-800 hover:text-emerald-700 transition">
-          <svg class="w-4 h-4 text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
+        <a href="https://www.tiktok.com/@wyuea2026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-emerald-500/25 bg-zinc-900/80 text-zinc-200 hover:border-emerald-400 hover:text-emerald-300 transition">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
           <span>TikTok</span>
         </a>
       </div>
@@ -797,7 +891,7 @@
     // =========================================================================
     // 2. LIVE STATUS CONTROL: Write "Live" or "Offline"
     // =========================================================================
-    const NAV_LIVE_MENU_STATUS = "Offline"; // Dropdown menu badge: "Live" or "Offline"
+    const NAV_LIVE_MENU_STATUS = "Live"; // Dropdown menu badge: "Live" or "Offline"
 
     const LIVE_CHANNELS = {
       youtube: "Offline",
@@ -811,7 +905,7 @@
     // 3. REPLACE TOURNAMENT FORM LINKS HERE
     // =========================================================================
     const FORM_LINKS = {
-      pubg: "https://docs.google.com/forms/d/e/1FAIpQLSfmgA-rHylRKm98cQA7yuEaIVKHZx0PfQjtllB3vgE6dqFrfg/viewform?usp=publish-editor",
+      pubg: "REPLACE_PUBG_FORM_LINK",
       mlbb: "REPLACE_MLBB_FORM_LINK",
       hok: "REPLACE_HOK_FORM_LINK",
       mcgg: "REPLACE_MCGG_FORM_LINK",
@@ -855,8 +949,8 @@
         const isMenuLive = String(NAV_LIVE_MENU_STATUS).trim().toLowerCase() === "live";
         menuBadge.textContent = isMenuLive ? "Live" : "Offline";
         menuBadge.className = isMenuLive
-          ? "text-[11px] font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full"
-          : "text-[11px] font-extrabold text-gray-600 bg-gray-200 px-2 py-0.5 rounded-full";
+          ? "text-[11px] font-extrabold text-red-400 bg-red-500/15 border border-red-500/35 px-2 py-0.5 rounded-full"
+          : "text-[11px] font-extrabold text-zinc-400 bg-zinc-800 border border-zinc-700 px-2 py-0.5 rounded-full";
       }
 
       Object.entries(LIVE_CHANNELS).forEach(([key, rawStatus]) => {
@@ -867,28 +961,34 @@
         const isLive = String(rawStatus).trim().toLowerCase() === "live";
 
         if (isLive) {
-          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white shadow-xs shrink-0";
+          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white shadow-[0_0_14px_rgba(239,68,68,0.5)] shrink-0";
           if (dot) dot.className = "status-dot w-2 h-2 rounded-full bg-white animate-pulse";
           if (textEl) textEl.textContent = "Live";
         } else {
-          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gray-200 text-gray-600 shrink-0";
-          if (dot) dot.className = "status-dot w-2 h-2 rounded-full bg-gray-500";
+          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-zinc-800 text-zinc-400 border border-zinc-700 shrink-0";
+          if (dot) dot.className = "status-dot w-2 h-2 rounded-full bg-zinc-500";
           if (textEl) textEl.textContent = "Offline";
         }
       });
     }
 
-    function applyStatusStyle(el, mode) {
+    function applyStatusStyle(el, mode, isSide) {
       if (!el) return;
       if (mode === "active") {
         el.textContent = "Active";
-        el.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white shrink-0";
+        el.className = isSide
+          ? "inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shrink-0"
+          : "inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-zinc-950 shadow-[0_0_10px_rgba(16,185,129,0.4)] shrink-0";
       } else if (mode === "end") {
         el.textContent = "End";
-        el.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white shrink-0";
+        el.className = isSide
+          ? "inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-red-500/15 text-red-400 border border-red-500/40 shrink-0"
+          : "inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white shrink-0";
       } else {
         el.textContent = "Soon";
-        el.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-gray-900 shrink-0";
+        el.className = isSide
+          ? "inline-flex items-center px-3 py-2.5 rounded-xl text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-500/40 shrink-0"
+          : "inline-flex items-center px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-zinc-950 shrink-0";
       }
     }
 
@@ -910,8 +1010,8 @@
 
         const topBadge = document.getElementById(`badge-${key}`);
         const sideBadge = document.getElementById(`next-to-btn-${key}`);
-        applyStatusStyle(topBadge, mode);
-        applyStatusStyle(sideBadge, mode);
+        applyStatusStyle(topBadge, mode, false);
+        applyStatusStyle(sideBadge, mode, true);
       });
     }
 
@@ -925,15 +1025,15 @@
       if (actBtnEl) actBtnEl.textContent = val;
     }
 
-    // Executive Committee Data
+    // Executive Committee Data (Updated from image)
     const EC_MEMBERS = [
       { role: "Patron", roleMm: "နာယက", name: "Pending", photo: "patron.jpg", initials: "PT" },
       { role: "President", roleMm: "ဥက္ကဋ္ဌ", name: "Mya Thidar Aung", photo: "president.jpg", initials: "PR" },
       { role: "Vice President", roleMm: "ဒုတိယဥက္ကဋ္ဌ", name: "Myat Min Thaw", photo: "vice-president.jpg", initials: "VP" },
-      { role: "Secretary", roleMm: "အတွင်းရေးမှူး", name: "May Tharaphu", photo: "secretary.jpg", initials: "SC" },
+      { role: "Secretary", roleMm: "အတွင်းရေးမှူး", name: "May Thara Phu", photo: "secretary.jpg", initials: "SC" },
       { role: "Treasurer", roleMm: "ဘဏ္ဍာရေးမှူး", name: "Poe Theingi Kyaw", photo: "treasurer.jpg", initials: "TR" },
       { role: "Event Coordinator", roleMm: "ပွဲစီစဉ်သူ", name: "OG,KADE", photo: "event-coordinator.jpg", initials: "EC" },
-      { role: "Graphic Designer", roleMm: "ဂရပ်ဖစ်ဒီဇိုင်းနာ", name: "Pyae Phyo Kyaw", photo: "graphic-designer.jpg", initials: "GD" },
+      { role: "Graphic Designer", roleMm: "ဂရပ်ဖစ်ဒီဇိုင်းနာ", name: "Pyae Phyoe Kyaw", photo: "graphic-designer.jpg", initials: "GD" },
       { role: "Club Captain", roleMm: "ကလပ်အားကစားမှူး", name: "Pending", photo: "club-captain.jpg", initials: "CC" },
       { role: "Arena Manager", roleMm: "အားကစားခန်းမမန်နေဂျာ", name: "Pending", photo: "arena-manager.jpg", initials: "AM" }
     ];
@@ -941,20 +1041,189 @@
     function renderEC() {
       const grid = document.getElementById("ecGrid");
       grid.innerHTML = EC_MEMBERS.map((m) => `
-        <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm flex items-center gap-4">
-          <div class="relative w-16 h-16 rounded-2xl overflow-hidden bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-lg shrink-0">
+        <div class="glass-card rounded-2xl p-6 flex items-center gap-4">
+          <div class="relative w-16 h-16 rounded-2xl overflow-hidden bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 flex items-center justify-center font-gaming font-black text-lg shrink-0">
             <img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <span class="hidden">${m.initials}</span>
           </div>
           <div class="min-w-0">
-            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
               ${currentLang === "en" ? m.role : m.roleMm}
             </span>
-            <h3 class="mt-1.5 text-base font-black text-gray-900 truncate">${m.name}</h3>
-            <p class="text-xs text-gray-500">${m.role}</p>
+            <h3 class="mt-1.5 text-base font-black text-white truncate">${m.name}</h3>
+            <p class="text-xs text-zinc-400">${m.role}</p>
           </div>
         </div>
       `).join("");
+    }
+
+    // FAQ Data (22 Items — Constitution + No Physical Office/Lounge Yet)
+    const FAQ_ITEMS = [
+      {
+        qMy: "၁။ WYU E-Sports Association ကို ဘယ်ရည်ရွယ်ချက်နဲ့ ဖွဲ့စည်းထားတာလဲ။",
+        aMy: "ကျောင်းတွင်း အီလက်ထရောနစ်အားကစား လှုပ်ရှားမှုများနှင့် မူဝါဒများကို ကြီးကြပ်ရန်၊ MESF နှင့် UES တွင် တက္ကသိုလ်ကို ကိုယ်စားပြုရန်၊ စွမ်းရည်နှင့် ကျောင်းသားအသိုင်းအဝိုင်း ပါဝင်မှုမြှင့်တင်ရန်နှင့် ကောင်းမွန်သော ဆက်ဆံရေးကို ထိန်းသိမ်းရန် ဖွဲ့စည်းထားပါသည်။",
+        qEn: "1. What is the purpose of WYU E-Sports Association?",
+        aEn: "It oversees campus esports activities and policies, represents the university with MESF and UES, promotes skill and community engagement, and fosters positive relations among students."
+      },
+      {
+        qMy: "၂။ 'အီလက်ထရောနစ်အားကစား' ဆိုရာမှာ ဘယ်ပလက်ဖောင်းတွေ ပါဝင်လဲ။",
+        aMy: "ကွန်ပျူတာ၊ တက်ဘလက်၊ console၊ မိုဘိုင်းစက်များနှင့် နည်းပညာသုံး platform မျိုးစုံကို အသုံးပြု၍ ယှဉ်ပြိုင်ခြင်းနှင့် ပြိုင်ပွဲကျင်းပခြင်းများ ပါဝင်ပါသည်။",
+        qEn: "2. Which platforms are included under 'Electronic Sports'?",
+        aEn: "It includes competitions and tournaments across computers, tablets, consoles, mobile devices, and various technology platforms."
+      },
+      {
+        qMy: "၃။ အဖွဲ့ဝင်အဖြစ် လျှောက်ထားဖို့ ဘယ်သူတွေ အရည်အချင်းပြည့်မီလဲ။",
+        aMy: "အီလက်ထရောနစ်အားကစားကို စိတ်ဝင်စားသော အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများ လျှောက်ထားနိုင်ပါသည်။",
+        qEn: "3. Who is eligible to apply for club membership?",
+        aEn: "Students of the university who are interested in electronic sports can apply."
+      },
+      {
+        qMy: "၄။ အဖွဲ့ဝင်လျှောက်ထားရာမှာ ကျောင်းတက်ရောက်မှု ဘယ်လိုရှိရမလဲ။",
+        aMy: "အဖွဲ့ဝင်အဖြစ် လျှောက်ထားရန် အတန်းတက်ရောက်မှု ၇၅% ထက်မနည်း ရှိရမည်ဖြစ်ပါသည်။",
+        qEn: "4. What is the attendance requirement for membership applicants?",
+        aEn: "Applicants must have at least 75% class attendance."
+      },
+      {
+        qMy: "၅။ အဖွဲ့ဝင်လျှောက်ထားတဲ့အခါ ဘာစာရွက်စာတမ်းတွေ လိုအပ်နိုင်လဲ။",
+        aMy: "လျှောက်လွှာပုံစံနှင့် ကျောင်းသားကတ်အပြင် လိုအပ်ပါက သက်ဆိုင်ရာဌာနမှ ဆရာ/ဆရာမ ထောက်ခံစာဖြင့် လျှောက်ထားရပါမည်။",
+        qEn: "5. What documents may be required when applying for membership?",
+        aEn: "In addition to the application form and student ID, a recommendation letter from a department faculty member may be required if needed."
+      },
+      {
+        qMy: "၆။ လက်ရှိမှာ အသင်းမှာ သီးသန့်ရုံးခန်း သို့မဟုတ် Gaming Lounge ရှိနေပြီလား။",
+        aMy: "လောလောဆယ်တွင် သီးသန့်ရုံးခန်း သို့မဟုတ် Gaming Lounge မရှိသေးဘဲ လှုပ်ရှားမှုများ၊ အစည်းအဝေးများနှင့် ပြိုင်ပွဲစီစဉ်မှုများကို အွန်လိုင်းချန်နယ်များနှင့် လိုအပ်သည့် နေရာများတွင် စနစ်တကျ ညှိနှိုင်းဆောင်ရွက်လျက်ရှိပါသည်။",
+        qEn: "6. Does the association currently have a dedicated office or gaming lounge?",
+        aEn: "We do not have a dedicated office or gaming lounge yet; operations, meetings, and tournament coordination are conducted systematically via online channels and arranged venues as needed."
+      },
+      {
+        qMy: "၇။ အဖွဲ့ဝင်ကြေးက ဘယ်လောက်လဲ၊ ဘယ်လိုပေးသွင်းရမလဲ။",
+        aMy: "အဖွဲ့ဝင်တစ်ဦးစီသည် လစဉ်ကြေးငွေ ၅,၀၀၀ ကျပ်ကို လတိုင်း အဖွဲ့သို့ ပေးသွင်းရပါမည်။",
+        qEn: "7. How much is the membership fee and how often is it paid?",
+        aEn: "Each member must pay a monthly membership fee of 5,000 MMK every month."
+      },
+      {
+        qMy: "၈။ လစဉ်ကြေး မပေးသွင်းမိရင် ဘာဖြစ်နိုင်လဲ။",
+        aMy: "လစဉ်ကြေး မပေးသွင်းပါက နှစ်ပတ်လည်အထွေထွေအစည်းအဝေးသို့ တက်ရောက်ခွင့်မရှိဘဲ တစ်လအတွင်း မပေးသွင်းပါက အဖွဲ့ဝင်အဖြစ် ရပ်ဆိုင်းထားမည်ဖြစ်ပါသည်။",
+        qEn: "8. What happens if the monthly fee is not paid?",
+        aEn: "Members who do not pay cannot attend the Annual General Meeting, and failure to pay within one month results in suspension of membership."
+      },
+      {
+        qMy: "၉။ ရပ်ဆိုင်းခံရပြီးနောက် ပြန်လည်ဝင်ရောက်လိုပါက ဘယ်လိုလုပ်ရမလဲ။",
+        aMy: "သတ်မှတ်ရက်အတွင်း ပြန်လည်မပေးဆောင်နိုင်ခဲ့ပါက ပြန်လည်လျှောက်ထားရာတွင် ဒဏ်ကြေး ၁၀,၀၀၀ ကျပ် ပေးသွင်းပြီးမှ ပြန်လည်ဝင်ရောက်ရမည်ဖြစ်ပါသည်။",
+        qEn: "9. How can a suspended member reapply?",
+        aEn: "If not settled within the period, re-entering requires paying a 10,000 MMK penalty before reapplying."
+      },
+      {
+        qMy: "၁၀။ ငွေကြေးအခက်အခဲရှိပါက အဖွဲ့ဝင်ကြေးအတွက် ဘယ်လိုတင်ပြနိုင်လဲ။",
+        aMy: "ငွေကြေးအခက်အခဲကြောင့် မပေးနိုင်ပါက အဖွဲ့သို့ အသနားခံစာတင်ပြနိုင်ပြီး အမှုဆောင်အဖွဲ့မှ ပြန်လည်သုံးသပ်ဆွေးနွေးမည်ဖြစ်ပါသည်။",
+        qEn: "10. What if a student faces financial difficulty paying the fee?",
+        aEn: "A student facing financial difficulty may submit a petition to the association for the Executive Committee to review."
+      },
+      {
+        qMy: "၁၁။ ဆန္ဒအလျောက် အဖွဲ့ဝင်အဖြစ်မှ နှုတ်ထွက်လိုပါက ဘယ်လိုဆောင်ရွက်ရမလဲ။",
+        aMy: "ကလပ်အားကစားမှူးထံ တစ်ပတ်ကြိုတင် စာဖြင့် နှုတ်ထွက်စာတင်ရမည်ဖြစ်ပြီး ပေးဆောင်ရန်ရှိသော ကြေးငွေများကို ပြည့်စုံစွာ ပေးသွင်းပြီးဖြစ်ရပါမည်။",
+        qEn: "11. How do members voluntarily resign from the club?",
+        aEn: "They must submit a written resignation to the Club Captain at least one week in advance and settle all outstanding dues."
+      },
+      {
+        qMy: "၁၂။ ဆန္ဒအလျောက်မဟုတ်ဘဲ ထုတ်ပယ်ခံရနိုင်သည့် အကြောင်းရင်းများက ဘာတွေလဲ။",
+        aMy: "ဆဲဆိုရိုင်းပြခြင်း၊ ကိုယ်ထိလက်ရောက်ကျူးလွန်ခြင်း၊ နှောင့်ယှက်ခြင်း၊ အဖွဲ့ပိုင်/ကျောင်းပိုင်ပစ္စည်း ဖျက်ဆီးခြင်း သို့မဟုတ် အကြမ်းဖက်ခြင်းကဲ့သို့ ကြီးမားသော စည်းကမ်းချိုးဖောက်မှုများ ကျူးလွန်ပါက ထုတ်ပယ်ခံရနိုင်ပါသည်။",
+        qEn: "12. What offenses can lead to involuntary dismissal?",
+        aEn: "Severe violations such as abusive language, physical assault, harassment, damaging association or university property, or violence can result in expulsion."
+      },
+      {
+        qMy: "၁၃။ စည်းကမ်းချိုးဖောက်မှု ဖြစ်ပေါ်လာပါက ဘယ်လိုလုပ်ထုံးလုပ်နည်းနဲ့ ကိုင်တွယ်လဲ။",
+        aMy: "မည်သည့်ချိုးဖောက်မှုကိုမဆို အဖွဲ့ဝင်များကို အသိပေးခြင်း၊ စုံစမ်းစစ်ဆေးခြင်းနှင့် အယူခံဝင်ခွင့်ပေးခြင်းတို့ကို ဆောင်ရွက်ပါမည်။",
+        qEn: "13. What procedure is followed for rule violations?",
+        aEn: "Any violation involves notification, investigation, and an opportunity to appeal."
+      },
+      {
+        qMy: "၁၄။ အဖွဲ့ဝင်တွေအတွက် ရရှိနိုင်မယ့် အခွင့်အရေးတွေက ဘာတွေလဲ။",
+        aMy: "ရွေးကောက်ပွဲ မဲပေးခွင့်၊ တရားဝင်ပြိုင်ပွဲများ ယှဉ်ပြိုင်ခွင့်၊ တက္ကသိုလ်အချင်းချင်း ပြိုင်ပွဲများတွင် ကိုယ်စားပြုခွင့်၊ နည်းပြလေ့ကျင့်ရေးနှင့် သင်ကြားရေးအခွင့်အလမ်းများ၊ ပညာရေးဆိုင်ရာ အရင်းအမြစ်များနှင့် merchandise လျှော့ဈေးအခွင့်အရေးများ ရရှိနိုင်ပါသည်။",
+        qEn: "14. What rights and benefits do club members receive?",
+        aEn: "Members have voting rights, eligibility to compete in official and inter-university events, coaching and training opportunities, educational resources, and merchandise discounts."
+      },
+      {
+        qMy: "၁၅။ ရွေးကောက်ပွဲမှာ မဲပေးခွင့်က ဘယ်သူတွေမှာ ရှိလဲ။",
+        aMy: "လစဉ်ကြေးငွေ ပေးသွင်းပြီးသော အဖွဲ့ဝင်အားလုံး နှစ်ပတ်လည်အထွေထွေအစည်းအဝေးတွင် တစ်ဦးလျှင် မဲတစ်မဲ ပေးပိုင်ခွင့်ရှိပြီး ၅၀% ထက်နည်းပါက ရွေးကောက်ပွဲ မကျင်းပပါ။",
+        qEn: "15. Who has voting rights in elections?",
+        aEn: "All members who have paid their monthly dues have one vote each at the Annual General Meeting; elections do not proceed if attendance is below 50%."
+      },
+      {
+        qMy: "၁၆။ နှစ်ပတ်လည်အထွေထွေအစည်းအဝေး (AGM) အတွက် ကြိုတင်လုပ်ဆောင်ရမယ့် အချက်တွေက ဘာတွေလဲ။",
+        aMy: "အမှုဆောင်ရာထူးလျှောက်လွှာများနှင့် အဆိုပြုချက်များကို အစည်းအဝေးမတိုင်မီ အနည်းဆုံး ၁၄ ရက်ကြိုတင် တင်ပြရမည်ဖြစ်ပြီး အသိပေးချက်ကို စာဖြင့် နှစ်ကြိမ်ပေးပို့ရပါမည်။",
+        qEn: "16. What are the advance requirements for the Annual General Meeting?",
+        aEn: "Executive applications and proposals must be submitted at least 14 days in advance, and written notices are sent twice."
+      },
+      {
+        qMy: "၁၇။ အမှုဆောင်အဖွဲ့ (EC) ထဲမှာ ဘယ်ရာထူးတွေ ပါဝင်လဲ။",
+        aMy: "နာယက၊ ဥက္ကဋ္ဌ၊ ဒုတိယဥက္ကဋ္ဌ၊ အတွင်းရေးမှူး၊ ဘဏ္ဍာရေးမှူး၊ ပွဲစီစဉ်သူ၊ ဂရပ်ဖစ်ဒီဇိုင်းနာ၊ ကလပ်အားကစားမှူးနှင့် အားကစားခန်းမမန်နေဂျာ စသည့် ရာထူးများ ပါဝင်ပါသည်။",
+        qEn: "17. Which positions are part of the Executive Committee?",
+        aEn: "Positions include Patron, President, Vice President, Secretary, Treasurer, Event Coordinator, Graphic Designer, Club Captain, and Arena Manager."
+      },
+      {
+        qMy: "၁၈။ အမှုဆောင်အဖွဲ့ဝင်ဖြစ်ဖို့ ဘယ်လိုအရည်အချင်းတွေ လိုအပ်လဲ။",
+        aMy: "လက်ရှိတက်ရောက်နေဆဲ ကျောင်းသားဖြစ်ရမည်၊ အသက် ၁၉ နှစ်ပြည့်ပြီးသူ ဖြစ်ရမည်၊ ကလပ်တွင် ၁ နှစ်ထက်ပို၍ ပါဝင်ခဲ့သူဖြစ်ရမည်၊ နိုင်ငံရေးအဖွဲ့အစည်းများနှင့် ကင်းရှင်းရမည်၊ ၂ နှစ်အတွင်း ပြစ်မှုကင်းရှင်းရမည်နှင့် စိတ်ပိုင်းဆိုင်ရာ ကျန်းမာရေးကောင်းမွန်ရပါမည်။",
+        qEn: "18. What qualifications are required to become an Executive Committee member?",
+        aEn: "Candidates must be a current student, at least 19 years old, active in the club for over one year, free of political affiliations, clear of offenses within two years, and mentally healthy."
+      },
+      {
+        qMy: "၁၉။ အမှုဆောင်အဖွဲ့ဝင်တစ်ဦးရဲ့ တာဝန်သက်တမ်းက ဘယ်လောက်ကြာလဲ။",
+        aMy: "တစ်ကြိမ်လျှင် နှစ်နှစ် ကြာမြင့်ပြီး အများဆုံး နှစ်ကြိမ် ဆက်တိုက် တာဝန်ထမ်းဆောင်နိုင်ပါသည်။",
+        qEn: "19. How long is an Executive Committee term?",
+        aEn: "Each term lasts two years, for a maximum of two consecutive terms."
+      },
+      {
+        qMy: "၂၀။ အမှုဆောင်အဖွဲ့ဝင်များရဲ့ အထူးအခွင့်အရေးတွေက ဘာတွေလဲ။",
+        aMy: "အဖွဲ့၏ ပစ္စည်းနှင့် အရင်းအမြစ်များကို ဝင်ရောက်အသုံးပြုခွင့်၊ အဖွဲ့ဝင်ကြေးပေးသွင်းရန် ကင်းလွတ်ခွင့်နှင့် အဖွဲ့မူဝါဒဆိုင်ရာ ပြောဆိုဆုံးဖြတ်ပိုင်ခွင့်များ ရှိပါသည်။",
+        qEn: "20. What privileges do Executive Committee members have?",
+        aEn: "They have access to club equipment and resources, exemption from membership dues, and participation in policy decisions."
+      },
+      {
+        qMy: "၂၁။ အဖွဲ့ရဲ့ ဝင်ငွေ/အမြတ်ငွေနဲ့ ကုန်ကျစရိတ်တွေကို ဘယ်ရင်းမြစ်တွေကနေ ရရှိပြီး ဘယ်လိုသုံးစွဲလဲ။",
+        aMy: "ဝင်ငွေများတွင် အဖွဲ့ဝင်ကြေး၊ စပွန်ဆာနှင့် လှူဒါန်းမှု၊ ကုန်ပစ္စည်းရောင်းချမှုနှင့် application အသုံးပြုမှုတို့ ပါဝင်ပြီး ပွဲစရိတ်၊ လေ့ကျင့်ရေးစရိတ်၊ ပြင်ဆင်မှုစရိတ်၊ ထိန်းသိမ်းမှုနှင့် လုပ်ငန်းဆောင်တာစရိတ်များအတွက် သုံးစွဲပါသည်။",
+        qEn: "21. Where does revenue come from and how are expenses used?",
+        aEn: "Revenue comes from membership fees, sponsorships/donations, merchandise sales, and app usage, funding events, training, preparation, maintenance, and operations."
+      },
+      {
+        qMy: "၂၂။ ဖွဲ့စည်းပုံစည်းမျဉ်းကို ဘယ်လိုပြင်ဆင်နိုင်လဲ။",
+        aMy: "လိုအပ်ချက်အရ အမှုဆောင်အဖွဲ့၏ အတည်ပြုချက်ဖြင့် ခြောက်လတစ်ကြိမ် တင်ပြပြင်ဆင်နိုင်ပြီး မူလအဓိပ္ပာယ်ပြောင်းလဲစေမည့် ပြင်ဆင်ချက်များကို UES မှတဆင့် ဗဟိုကော်မတီသို့ တင်ပြရပါမည်။",
+        qEn: "22. How can the constitution be amended?",
+        aEn: "Amendments can be submitted once every six months with Executive Committee approval, while changes altering core meaning are submitted through UES to the central committee."
+      }
+    ];
+
+    function renderFAQ() {
+      const list = document.getElementById("faqList");
+      if (!list) return;
+      list.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="faq-item glass-card rounded-2xl overflow-hidden">
+          <button
+            type="button"
+            class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-emerald-500/5 transition cursor-pointer"
+            aria-expanded="false"
+            data-faq-idx="${idx}"
+          >
+            <span class="text-sm sm:text-base font-extrabold text-white leading-snug">
+              ${currentLang === "en" ? item.qEn : item.qMy}
+            </span>
+            <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-body px-5 pb-4 pt-1 border-t border-emerald-500/10 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            ${currentLang === "en" ? item.aEn : item.aMy}
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll(".faq-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".faq-item");
+          const isOpen = card.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
     }
 
     // SPA Tab Switching Logic
@@ -1011,7 +1280,7 @@
       };
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting...";
-      statusEl.className = "text-sm font-bold text-center bg-gray-100 text-gray-700 rounded-xl py-2.5 px-4";
+      statusEl.className = "text-sm font-bold text-center bg-zinc-800 text-zinc-300 rounded-xl py-2.5 px-4";
       statusEl.textContent = "ပေးပို့နေပါသည်...";
 
       try {
@@ -1023,10 +1292,10 @@
         });
         form.reset();
         syncRoleChips("");
-        statusEl.className = "text-sm font-bold text-center bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl py-2.5 px-4";
+        statusEl.className = "text-sm font-bold text-center bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 rounded-xl py-2.5 px-4";
         statusEl.textContent = "လျှောက်လွှာလက်ခံရရှိပါပြီ! Google Sheet ထဲ မှတ်တမ်းတင်ပြီးပါပြီ။";
       } catch (err) {
-        statusEl.className = "text-sm font-bold text-center bg-red-50 border border-red-200 text-red-700 rounded-xl py-2.5 px-4";
+        statusEl.className = "text-sm font-bold text-center bg-red-500/15 border border-red-500/40 text-red-400 rounded-xl py-2.5 px-4";
         statusEl.textContent = "ပေးပို့ရာတွင် အမှားအယွင်းရှိနေပါသည်။ ထပ်မံကြိုးစားကြည့်ပါ။";
       } finally {
         submitBtn.disabled = false;
@@ -1074,7 +1343,14 @@
         campus_need_desc: "West Yangon University students are warmly invited to step up and strengthen our team in tournament operations, Media/Design, casting, refereeing, and administration.",
         sec1_title: "Tournament Registration",
         sec1_desc: "Register for tournaments through the official Google Forms.",
+        t_pubg_note: "Registration is open for campus squad matchups.",
+        t_mlbb_note: "Registration for the current phase has concluded.",
+        t_hok_note: "Upcoming campus competition details will be announced soon.",
+        t_mcgg_note: "Campus bracket schedule will open shortly.",
+        t_efb_note: "Match format and registration will open once rules are posted.",
         register_now: "Register Now",
+        faq_title: "Frequently Asked Questions (FAQ)",
+        faq_desc: "Key answers compiled from the constitution and tournament/association operations.",
         sec2_title: "Member Role Application",
         sec2_desc: "Step forward to build campus esports together. Submitted details are automatically recorded to Google Sheets.",
         quick_role_hint: "Quick Role Select",
@@ -1119,7 +1395,14 @@
         campus_need_desc: "အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား/ကျောင်းသူများအနေဖြင့် ပြိုင်ပွဲများ၊ Media/Design၊ Caster၊ Referee နှင့် စီမံခန့်ခွဲမှု ကဏ္ဍများတွင် အင်တိုက်အားတိုက် ပါဝင်အားဖြည့်ပေးကြရန် ဖိတ်ခေါ်အပ်ပါသည်။",
         sec1_title: "ပြိုင်ပွဲ စာရင်းသွင်းရန်",
         sec1_desc: "သက်ဆိုင်ရာ ပြိုင်ပွဲ Google Form မှတစ်ဆင့် စာရင်းသွင်းနိုင်ပါသည်။",
+        t_pubg_note: "ကျောင်းတွင်း Squad ပြိုင်ပွဲများအတွက် စာရင်းဖွင့်ထားပါသည်။",
+        t_mlbb_note: "လက်ရှိ ရာသီ/အဆင့် စာရင်းသွင်း ပြီးဆုံးထားပါသည်။",
+        t_hok_note: "မကြာမီ ကျင်းပမည့် ပြိုင်ပွဲအတွက် အသေးစိတ် ထပ်မံကြေညာပါမည်။",
+        t_mcgg_note: "ကျောင်းတွင်း ယှဉ်ပြိုင်မှု အစီအစဉ်ကို မကြာမီ ဖွင့်လှစ်ပါမည်။",
+        t_efb_note: "1v1 / Team match အစီအစဉ်အတွက် စည်းမျဉ်းများ ထွက်ရှိပြီးပါက ဖွင့်ပါမည်။",
         register_now: "စာရင်းသွင်းရန်",
+        faq_title: "မကြာခဏ မေးလေ့ရှိသော မေးခွန်းများ (FAQ)",
+        faq_desc: "ဖွဲ့စည်းပုံစည်းမျဉ်းနှင့် ပြိုင်ပွဲ/အသင်းလုပ်ငန်းဆိုင်ရာ မေးခွန်းများကို အောက်ပါအတိုင်း ကြည့်ရှုနိုင်ပါသည်။",
         sec2_title: "မန်ဘာ Role လျှောက်ထားရန်",
         sec2_desc: "ကျောင်းတွင်း Esports လှုပ်ရှားမှုများကို အတူတကွ ဦးဆောင်ဖန်တီးရန် လျှောက်လွှာတင်နိုင်ပါသည်။ ဖြည့်သွင်းချက်များသည် Google Sheet ထဲသို့ အလိုအလျောက် မှတ်တမ်းတင်သွားပါမည်။",
         quick_role_hint: "Quick Role Select",
@@ -1134,11 +1417,11 @@
 
     function updateFlagState() {
       if (currentLang === "my") {
-        flagMM.className = "inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-900 opacity-100";
-        flagEN.className = "inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 opacity-55";
+        flagMM.className = "inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 opacity-100";
+        flagEN.className = "inline-flex items-center gap-1.5 text-xs font-bold text-zinc-400 opacity-55";
       } else {
-        flagEN.className = "inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-900 opacity-100";
-        flagMM.className = "inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 opacity-55";
+        flagEN.className = "inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 opacity-100";
+        flagMM.className = "inline-flex items-center gap-1.5 text-xs font-bold text-zinc-400 opacity-55";
       }
     }
 
@@ -1151,6 +1434,7 @@
         if (dict[key]) el.textContent = dict[key];
       });
       renderEC();
+      renderFAQ();
     });
 
     updateFlagState();
@@ -1158,6 +1442,7 @@
     syncTournamentForms();
     syncJoinedTeamsCount();
     renderEC();
+    renderFAQ();
   </script>
 </body>
 </html>
