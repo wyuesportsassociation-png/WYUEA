@@ -156,23 +156,23 @@
             </svg>
           </button>
 
-          <div class="nav-submenu opacity-0 invisible translate-y-1 transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+          <div class="nav-submenu opacity-0 invisible translate-y-1 transition-all duration-200 absolute left-0 top-full pt-2 w-72 z-50">
             <div class="rounded-2xl bg-[#0b1311]/95 backdrop-blur-xl border border-emerald-500/30 shadow-[0_12px_36px_rgba(0,0,0,0.65)] p-1.5 space-y-1">
               <button
                 type="button"
                 data-page="activities"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-300 transition flex items-center justify-between"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-300 transition flex items-center justify-between gap-2"
               >
                 <span data-i18n="sub_live">ကျွန်ုပ်တို့၏ Live</span>
-                <span id="navSubLiveBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full">OFFLINE</span>
+                <span id="navSubLiveBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0">OFFLINE</span>
               </button>
               <button
                 type="button"
                 data-page="lineups"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-300 transition flex items-center justify-between"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-zinc-200 hover:bg-emerald-500/15 hover:text-emerald-300 transition flex items-center justify-between gap-2"
               >
                 <span data-i18n="sub_lineups">ပါဝင်ခဲ့သော အသင်းများ 40+</span>
-                <span class="text-[11px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">40+</span>
+                <span id="navLineupCountBadge" class="text-[11px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full shrink-0">40+</span>
               </button>
             </div>
           </div>
@@ -462,7 +462,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3.5 py-1.5 rounded-full text-xs font-stylish-num font-black bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+          <span id="pageLineupCountBadge" class="px-3.5 py-1.5 rounded-full text-xs font-stylish-num font-black bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
             40+
           </span>
           <button
@@ -627,6 +627,9 @@
     // =========================================================================
     // CENTRAL CONFIG & REPLACEMENTS
     // =========================================================================
+
+    // [0] Representative Lineup Count Label (တစ်နေရာတည်း ပြောင်းရန်)
+    const LINEUP_COUNT_LABEL = "40+"; // Replace lineup count label (e.g. "15+", "25")
 
     // [A] Sponsor Admin Telegram Contact
     const SPONSOR_TELEGRAM_HANDLE = "@Rex_dei"; // Replace sponsor telegram handle
@@ -961,14 +964,14 @@
     // =========================================================================
     // TRANSLATIONS (MM / EN)
     // =========================================================================
-    const I18N = {
+    const BASE_I18N = {
       my: {
         nav_home: "ပင်မ",
         nav_ec: "အမှုဆောင်အဖွဲ့",
         nav_activities: "ကျွန်ုပ်တို့၏ Live",
         sub_live: "ကျွန်ုပ်တို့၏ Live",
-        sub_lineups: "ပါဝင်ခဲ့သော အသင်းများ 40+",
-        sub_lineups_40: "↳ ပါဝင်ခဲ့သော အသင်းများ 40+",
+        sub_lineups: "ပါဝင်ခဲ့သော အသင်းများ {count}",
+        sub_lineups_40: "↳ ပါဝင်ခဲ့သော အသင်းများ {count}",
         nav_tournaments: "ပြိုင်ပွဲများ",
         nav_recruitment: "မန်ဘာခေါ်ယူခြင်း",
         sub_apply_role: "မန်ဘာ Role လျှောက်ရန်",
@@ -994,7 +997,7 @@
         val3_title: "Respect (လေးစားမှု)",
         val3_desc: "ပြိုင်ဘက်၊ ဒိုင်လူကြီး၊ အသင်းဖော်နှင့် ပရိသတ်များအပေါ် အားကစားစိတ်ဓာတ်နှင့် လေးစားမှု အပြည့်ထားရှိခြင်း။",
         stat_ec: "အမှုဆောင်ရာထူးများ",
-        stat_lineups: "ပါဝင်ခဲ့သော အသင်းများ 40+",
+        stat_lineups: "ပါဝင်ခဲ့သော အသင်းများ {count}",
         stat_rules: "မန်ဘာစည်းကမ်းချက်",
         stat_faq: "FAQ မေးခွန်းများ",
         partner_badge: "SPONSORSHIP & PARTNERSHIP",
@@ -1013,9 +1016,9 @@
         act_kicker: "MULTI-PLATFORM LIVE & ACTIVITIES",
         act_title: "ကျွန်ုပ်တို့၏ Live ထုတ်လွှင့်မှုများ",
         act_desc: "TikTok, Telegram, YouTube နှင့် Facebook စသည့် platform များမှ Live Broadcast အခြေအနေများ။",
-        btn_view_lineups: "ပါဝင်ခဲ့သော အသင်းများ 40+ ကြည့်ရန် →",
-        lu_kicker: "REPRESENTATIVE LINEUPS • 40+",
-        lu_title: "ပါဝင်ခဲ့သော အသင်းများ 40+",
+        btn_view_lineups: "ပါဝင်ခဲ့သော အသင်းများ {count} ကြည့်ရန် →",
+        lu_kicker: "REPRESENTATIVE LINEUPS • {count}",
+        lu_title: "ပါဝင်ခဲ့သော အသင်းများ {count}",
         lu_desc: "Mobile Legends: Bang Bang, PUBG Mobile, Magic Chess: Go Go, eFootball နှင့် Honor of Kings ကိုယ်စားပြု Line Up များ။",
         btn_back_live: "← ကျွန်ုပ်တို့၏ Live သို့ ပြန်သွားရန်",
         tour_kicker: "TOURNAMENTS",
@@ -1049,7 +1052,7 @@
         status_active: "ACTIVE",
         status_soon: "SOON",
         status_ended: "ENDED",
-        filter_all: "အားလုံး (40+)",
+        filter_all: "အားလုံး ({count})",
         empty_soon: "မကြာမီ ကြေညာမည့် Line Up ဖြစ်ပါသည်။"
       },
       en: {
@@ -1057,8 +1060,8 @@
         nav_ec: "Executive Committee",
         nav_activities: "Our Live",
         sub_live: "Our Live",
-        sub_lineups: "ပါဝင်ခဲ့သော အသင်းများ 40+",
-        sub_lineups_40: "↳ ပါဝင်ခဲ့သော အသင်းများ 40+",
+        sub_lineups: "Representative Lineups ({count})",
+        sub_lineups_40: "↳ Representative Lineups ({count})",
         nav_tournaments: "Tournaments",
         nav_recruitment: "Recruitment",
         sub_apply_role: "Apply for a Role",
@@ -1084,7 +1087,7 @@
         val3_title: "Respect",
         val3_desc: "Upholding fair play, sportsmanship, and mutual respect toward opponents, officials, and viewers.",
         stat_ec: "EC Positions",
-        stat_lineups: "ပါဝင်ခဲ့သော အသင်းများ 40+",
+        stat_lineups: "Representative Lineups",
         stat_rules: "Member Rules",
         stat_faq: "FAQ Items",
         partner_badge: "SPONSORSHIP & PARTNERSHIP",
@@ -1103,9 +1106,9 @@
         act_kicker: "MULTI-PLATFORM LIVE & ACTIVITIES",
         act_title: "Our Live Broadcasts",
         act_desc: "Live stream status across TikTok, Telegram, YouTube, and Facebook platforms.",
-        btn_view_lineups: "ပါဝင်ခဲ့သော အသင်းများ 40+ →",
-        lu_kicker: "REPRESENTATIVE LINEUPS • 40+",
-        lu_title: "ပါဝင်ခဲ့သော အသင်းများ 40+",
+        btn_view_lineups: "Representative Lineups ({count}) →",
+        lu_kicker: "REPRESENTATIVE LINEUPS • {count}",
+        lu_title: "Representative Lineups ({count})",
         lu_desc: "Representative lineups across Mobile Legends: Bang Bang, PUBG Mobile, Magic Chess: Go Go, eFootball, and Honor of Kings.",
         btn_back_live: "← Back to Our Live",
         tour_kicker: "TOURNAMENTS",
@@ -1139,14 +1142,35 @@
         status_active: "ACTIVE",
         status_soon: "SOON",
         status_ended: "ENDED",
-        filter_all: "All (40+)",
+        filter_all: "All ({count})",
         empty_soon: "Lineup announcement coming soon."
       }
+    };
+
+    const I18N = {
+      my: { ...BASE_I18N.my },
+      en: { ...BASE_I18N.en }
     };
 
     let currentLang = "my";
     let selectedRole = ROLES[0].my;
     let selectedLineupGameFilter = "all";
+
+    function syncLineupCountLabel(lang) {
+      const navBadge = document.getElementById("navLineupCountBadge");
+      const pageBadge = document.getElementById("pageLineupCountBadge");
+      if (navBadge) navBadge.textContent = LINEUP_COUNT_LABEL;
+      if (pageBadge) pageBadge.textContent = LINEUP_COUNT_LABEL;
+
+      const sourceMap = BASE_I18N[lang] || BASE_I18N.my;
+      const targetMap = I18N[lang] || I18N.my;
+
+      Object.keys(sourceMap).forEach((key) => {
+        if (typeof sourceMap[key] === "string") {
+          targetMap[key] = sourceMap[key].replace(/\{count\}/g, LINEUP_COUNT_LABEL);
+        }
+      });
+    }
 
     function getTournamentFormUrl(t) {
       if (t.formUrl && t.formUrl.trim()) {
@@ -1242,8 +1266,8 @@
       if (badge) {
         badge.textContent = anyLive ? I18N[currentLang].live_now : I18N[currentLang].offline_now;
         badge.className = anyLive
-          ? "text-[11px] font-extrabold text-red-400 bg-red-500/15 border border-red-500/30 px-2 py-0.5 rounded-full"
-          : "text-[11px] font-extrabold text-zinc-400 bg-zinc-800/90 border border-zinc-700 px-2 py-0.5 rounded-full";
+          ? "text-[11px] font-extrabold text-red-400 bg-red-500/15 border border-red-500/30 px-2 py-0.5 rounded-full shrink-0"
+          : "text-[11px] font-extrabold text-zinc-400 bg-zinc-800/90 border border-zinc-700 px-2 py-0.5 rounded-full shrink-0";
       }
 
       container.innerHTML = LIVE_STREAMS.map(s => {
@@ -1423,6 +1447,8 @@
       currentLang = lang;
       document.documentElement.lang = lang;
       document.getElementById("langLabel").textContent = lang === "my" ? "ENG" : "မြန်မာ";
+
+      syncLineupCountLabel(lang);
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
